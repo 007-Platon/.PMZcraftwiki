@@ -3429,6 +3429,10 @@
   // --- Event Listeners ---
   function setupEventListeners() {
     window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 150));
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', resizeCanvas);
+    }
     resizeCanvas();
 
     const canvas = els.canvas;
@@ -3438,6 +3442,10 @@
     window.addEventListener('mouseup', onMouseUp);
     canvas.addEventListener('wheel', onWheel, { passive: false });
     canvas.addEventListener('dblclick', onDoubleClick);
+    canvas.addEventListener('touchstart', onTouchStart, { passive: false });
+    canvas.addEventListener('touchmove', onTouchMove, { passive: false });
+    canvas.addEventListener('touchend', onTouchEnd, { passive: false });
+    canvas.addEventListener('touchcancel', onTouchEnd, { passive: false });
     canvas.addEventListener('mouseleave', () => {
       state.mouseScreenPos = { x: -100, y: -100 };
       render();
@@ -3712,7 +3720,8 @@
 
   function resizeCanvas() {
     const rect = els.viewportContainer.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const maxDpr = window.innerWidth <= 768 ? 2 : 3;
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     const physW = Math.max(1, Math.round(rect.width * dpr));
     const physH = Math.max(1, Math.round(rect.height * dpr));
     const cssW = physW / dpr;
@@ -4171,6 +4180,205 @@
       state.drawingBrush = false;
       state.lastBrushPos = null;
       saveUserData();
+    }
+  }
+
+  // --- Touch & Mobile Gesture Engine (1-finger pan/tap/edit + 2-finger pinch-zoom) ---
+  const touchState = {
+    mode: 'none', // 'none' | 'pan' | 'pinch' | 'edit'
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    lastY: 0,
+    moved: false,
+    pinchStartDist: 0,
+    pinchStartZoom: 1,
+    pinchAnchorWorldX: 0,
+    pinchAnchorWorldY: 0
+  };
+
+  function updateHudCoordsFromScreen(sx, sy) {
+    const worldPos = screenToWorld(sx, sy);
+    const mcPos = worldToMinecraft(worldPos.x, worldPos.y);
+    if (els.hudCoordinates) {
+      els.hudCoordinates.innerHTML = `<span>X: ${mcPos.x}</span><span>|</span><span>Z: ${mcPos.z}</span>`;
+    }
+  }
+
+  function startTouchPinch(t0, t1, rect) {
+    if (touchState.mode === 'edit') {
+      onMouseUp();
+    }
+    const x0 = t0.clientX - rect.left;
+    const y0 = t0.clientY - rect.top;
+    const x1 = t1.clientX - rect.left;
+    const y1 = t1.clientY - rect.top;
+    const mx = (x0 + x1) / 2;
+    const my = (y0 + y1) / 2;
+    const anchor = screenToWorld(mx, my);
+
+    touchState.mode = 'pinch';
+    touchState.moved = true;
+    touchState.pinchStartDist = Math.max(10, Math.hypot(x1 - x0, y1 - y0));
+    touchState.pinchStartZoom = state.viewport.zoom;
+    touchState.pinchAnchorWorldX = anchor.x;
+    touchState.pinchAnchorWorldY = anchor.y;
+    els.infoCard.classList.remove('open');
+  }
+
+  function onTouchStart(e) {
+    if (!e.touches || e.touches.length === 0) return;
+    e.preventDefault();
+    closeAllDropdowns();
+
+    const rect = els.canvas.getBoundingClientRect();
+
+    if (e.touches.length >= 2) {
+      startTouchPinch(e.touches[0], e.touches[1], rect);
+      return;
+    }
+
+    const t = e.touches[0];
+    const sx = t.clientX - rect.left;
+    const sy = t.clientY - rect.top;
+    state.mouseScreenPos = { x: sx, y: sy };
+    updateHudCoordsFromScreen(sx, sy);
+
+    if (state.mode === 'view' && !state.pickingMoveTarget) {
+      touchState.mode = 'pan';
+      touchState.startX = sx;
+      touchState.startY = sy;
+      touchState.lastX = sx;
+      touchState.lastY = sy;
+      touchState.moved = false;
+      return;
+    }
+
+    // Edit mode or picking move target -> delegate 1-finger touch to mouse handlers
+    touchState.mode = 'edit';
+    touchState.startX = sx;
+    touchState.startY = sy;
+    touchState.lastX = sx;
+    touchState.lastY = sy;
+    touchState.moved = false;
+    onMouseDown({
+      button: 0,
+      clientX: t.clientX,
+      clientY: t.clientY,
+      shiftKey: false,
+      ctrlKey: false
+    });
+  }
+
+  function onTouchMove(e) {
+    if (!e.touches || e.touches.length === 0) return;
+    e.preventDefault();
+    const rect = els.canvas.getBoundingClientRect();
+
+    if (e.touches.length >= 2) {
+      const t0 = e.touches[0];
+      const t1 = e.touches[1];
+      if (touchState.mode !== 'pinch') {
+        startTouchPinch(t0, t1, rect);
+        return;
+      }
+
+      const x0 = t0.clientX - rect.left;
+      const y0 = t0.clientY - rect.top;
+      const x1 = t1.clientX - rect.left;
+      const y1 = t1.clientY - rect.top;
+      const mx = (x0 + x1) / 2;
+      const my = (y0 + y1) / 2;
+      const dist = Math.max(10, Math.hypot(x1 - x0, y1 - y0));
+
+      const newZoom = clamp(
+        touchState.pinchStartZoom * (dist / touchState.pinchStartDist),
+        state.viewport.minZoom,
+        state.viewport.maxZoom
+      );
+      const viewW = state.viewport.cssWidth || els.canvas.width;
+      const viewH = state.viewport.cssHeight || els.canvas.height;
+
+      state.viewport.zoom = newZoom;
+      state.viewport.x = touchState.pinchAnchorWorldX - (mx - viewW / 2) / newZoom;
+      state.viewport.y = touchState.pinchAnchorWorldY - (my - viewH / 2) / newZoom;
+
+      state.lastZoomTime = performance.now();
+      if (state.isCustomMap) {
+        if (state.zoomIdleTimer) clearTimeout(state.zoomIdleTimer);
+        state.zoomIdleTimer = setTimeout(() => {
+          state.zoomIdleTimer = null;
+          requestRender();
+        }, ZOOM_TILE_DEBOUNCE_MS + 10);
+      }
+
+      updateHudCoordsFromScreen(mx, my);
+      updateZoomText();
+      requestRender();
+      return;
+    }
+
+    const t = e.touches[0];
+    const sx = t.clientX - rect.left;
+    const sy = t.clientY - rect.top;
+
+    if (touchState.mode === 'pan') {
+      const dx = sx - touchState.lastX;
+      const dy = sy - touchState.lastY;
+      if (!touchState.moved && Math.hypot(sx - touchState.startX, sy - touchState.startY) > 8) {
+        touchState.moved = true;
+        els.infoCard.classList.remove('open');
+      }
+      if (touchState.moved) {
+        state.viewport.x -= dx / state.viewport.zoom;
+        state.viewport.y -= dy / state.viewport.zoom;
+        requestRender();
+      }
+      touchState.lastX = sx;
+      touchState.lastY = sy;
+      updateHudCoordsFromScreen(sx, sy);
+    } else if (touchState.mode === 'edit') {
+      if (Math.hypot(sx - touchState.startX, sy - touchState.startY) > 6) {
+        touchState.moved = true;
+      }
+      touchState.lastX = sx;
+      touchState.lastY = sy;
+      onMouseMove({
+        clientX: t.clientX,
+        clientY: t.clientY
+      });
+    }
+  }
+
+  function onTouchEnd(e) {
+    const remaining = e.touches ? e.touches.length : 0;
+
+    // Smoothly transition from 2-finger pinch back to 1-finger pan without jumping or tapping
+    if (remaining === 1 && touchState.mode === 'pinch') {
+      const rect = els.canvas.getBoundingClientRect();
+      const t = e.touches[0];
+      const sx = t.clientX - rect.left;
+      const sy = t.clientY - rect.top;
+      touchState.mode = 'pan';
+      touchState.lastX = sx;
+      touchState.lastY = sy;
+      touchState.moved = true;
+      return;
+    }
+
+    if (remaining === 0) {
+      if (touchState.mode === 'pan' && !touchState.moved) {
+        const hit = hitTest(touchState.startX, touchState.startY);
+        if (hit && hit.target) {
+          showInfoCard(hit.target, touchState.startX, touchState.startY);
+        } else {
+          els.infoCard.classList.remove('open');
+        }
+      } else if (touchState.mode === 'edit') {
+        onMouseUp();
+      }
+      touchState.mode = 'none';
+      state.mouseScreenPos = { x: -100, y: -100 };
     }
   }
 
@@ -6475,10 +6683,12 @@
       els.infoCardLinkContainer.style.display = 'none';
     }
 
-    const cardW = 260;
-    const cardH = 140;
-    const posX = Math.min(window.innerWidth - cardW - 20, Math.max(20, sx - cardW / 2));
-    const posY = Math.min(window.innerHeight - cardH - 20, Math.max(70, sy - cardH - 15));
+    const viewW = els.viewportContainer ? els.viewportContainer.clientWidth : window.innerWidth;
+    const viewH = els.viewportContainer ? els.viewportContainer.clientHeight : window.innerHeight;
+    const cardW = Math.min(260, Math.max(180, viewW - 20));
+    const cardH = 145;
+    const posX = Math.min(Math.max(10, viewW - cardW - 10), Math.max(10, sx - cardW / 2));
+    const posY = Math.min(Math.max(10, viewH - cardH - 58), Math.max(10, sy - cardH - 15));
 
     els.infoCard.style.left = `${posX}px`;
     els.infoCard.style.top = `${posY}px`;
@@ -7139,15 +7349,17 @@
   }
 
   // --- Initialization ---
-  document.fonts.load('20px MinecraftSeven').then(() => {
-    glyphBitmapCache.clear();
-    textSpriteCache.clear();
-    render();
-  }).catch(() => {
-    glyphBitmapCache.clear();
-    textSpriteCache.clear();
-    render();
-  });
+  if (document.fonts && typeof document.fonts.load === 'function') {
+    document.fonts.load('20px MinecraftSeven').then(() => {
+      glyphBitmapCache.clear();
+      textSpriteCache.clear();
+      render();
+    }).catch(() => {
+      glyphBitmapCache.clear();
+      textSpriteCache.clear();
+      render();
+    });
+  }
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
       glyphBitmapCache.clear();

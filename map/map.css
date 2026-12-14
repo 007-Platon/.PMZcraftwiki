@@ -54,10 +54,13 @@
 html, body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   background-color: var(--bg-canvas);
   color: var(--text-main);
   font-family: var(--font-mc);
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* App Container */
@@ -415,6 +418,7 @@ html, body {
   position: relative;
   overflow: hidden;
   background: #000000;
+  touch-action: none;
 }
 
 #mapCanvas {
@@ -426,6 +430,9 @@ html, body {
   display: block;
   image-rendering: pixelated;
   cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 #mapCanvas:active {
@@ -1425,4 +1432,237 @@ html, body {
 [data-tooltip]:hover::after {
   opacity: 1;
   visibility: visible;
+}
+
+/* ==========================================================
+   MOBILE & TABLET RESPONSIVE LAYOUT (Zero impact on Desktop > 900px)
+   ========================================================== */
+@media (hover: none) {
+  [data-tooltip]::after {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  #top-header {
+    height: auto;
+    min-height: var(--header-height);
+    flex-wrap: wrap;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .header-left,
+  .header-center,
+  .header-right {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .header-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .app-brand {
+    font-size: 15px;
+  }
+
+  .tool-btn,
+  .mode-btn {
+    font-size: 11px;
+    padding: 3px 8px 6px;
+    gap: 4px;
+  }
+
+  .tool-btn:active,
+  .mode-btn:active {
+    padding: 5px 8px 4px !important;
+  }
+
+  .dropdown-menu {
+    position: fixed;
+    top: auto;
+    left: 8px;
+    right: 8px;
+    min-width: 0;
+    width: auto;
+    max-width: 420px;
+    margin: 6px auto 0;
+    max-height: 68dvh;
+    overflow-y: auto;
+  }
+
+  #search-container {
+    width: calc(100% - 16px);
+    max-width: 380px;
+    top: 10px;
+  }
+
+  #inspector-panel {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    max-height: 58dvh;
+  }
+
+  #inspector-panel.collapsed {
+    transform: translateY(110%);
+  }
+
+  #floating-toolbar {
+    top: 8px;
+    left: 8px;
+    padding: 4px;
+    gap: 4px;
+    max-height: calc(100% - 76px);
+    overflow-y: auto;
+  }
+
+  #floating-toolbar .mp-icon {
+    width: 48px;
+  }
+
+  #floating-toolbar .mp-icon-img {
+    height: 36px;
+  }
+
+  #floating-toolbar .mc-icon-tool {
+    width: 22px;
+    height: 22px;
+  }
+
+  #floating-toolbar .mp-icon .mp-button.mp-icon-link {
+    font-size: 9px;
+    height: 20px;
+  }
+
+  .modal-box {
+    width: calc(100% - 16px);
+    max-height: 86dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-body {
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  #top-header {
+    padding: 5px 6px;
+    gap: 5px;
+  }
+
+  .header-left {
+    gap: 4px;
+  }
+
+  .header-right {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+
+  .header-right::-webkit-scrollbar {
+    display: none;
+  }
+
+  .app-brand img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .app-brand span {
+    display: none;
+  }
+
+  .back-link span,
+  #btn-toggle-search span {
+    display: none;
+  }
+
+  .mode-btn {
+    font-size: 10px;
+    padding: 3px 7px 6px;
+    gap: 4px;
+  }
+
+  .mode-btn:active {
+    padding: 5px 7px 4px !important;
+  }
+
+  .header-right .tool-btn {
+    font-size: 10px;
+    padding: 3px 6px 6px;
+    gap: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .header-right .tool-btn:active {
+    padding: 5px 6px 4px !important;
+  }
+
+  .mc-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  #bottom-hud {
+    bottom: 8px;
+    left: 6px;
+    right: 6px;
+    padding: 4px 7px;
+    gap: 6px;
+    justify-content: space-between;
+  }
+
+  .hud-coord {
+    font-size: 10px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  .hud-zoom-controls {
+    padding-left: 6px;
+    gap: 3px;
+  }
+
+  .hud-btn {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+
+  .hud-zoom-val {
+    min-width: 34px;
+    font-size: 10px;
+  }
+
+  #minimap-box {
+    display: none !important;
+  }
+
+  #info-card {
+    width: min(260px, calc(100% - 20px));
+  }
+
+  #toast-container {
+    bottom: 52px;
+    width: calc(100% - 20px);
+    align-items: center;
+  }
+
+  .toast {
+    max-width: 100%;
+    font-size: 11px;
+    padding: 7px 12px;
+  }
 }
