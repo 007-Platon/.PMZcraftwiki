@@ -1,0 +1,121 @@
+/* ==========================================================================
+   PMZ Craft Wiki — Minecraft Fonts Theme
+   - Кнопки (Buttons): MinecraftTen
+   - Простий текст (Body & UI text): MinecraftSeven
+   Для повернення до стандартних шрифтів див. FONTS_ROLLBACK.md
+   ========================================================================== */
+
+@font-face {
+  font-family: 'MinecraftSeven';
+  src: url('MinecraftSeven.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MinecraftTen';
+  src: url('MinecraftTen.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 1. Простий текст та загальний інтерфейс — MinecraftSeven */
+html,
+body,
+.mw-body,
+.mw-body-content,
+.mw-parser-output,
+.mw-parser-output p,
+.mw-parser-output li,
+.mw-parser-output td,
+.mw-parser-output th,
+.mw-parser-output h1,
+.mw-parser-output h2,
+.mw-parser-output h3,
+.mw-parser-output h4,
+.mw-parser-output h5,
+.mw-parser-output h6,
+#firstHeading,
+.mw-first-heading,
+.mw-page-title-main,
+#siteSub,
+#mw-panel,
+#mw-head,
+#p-personal,
+#footer,
+#footer-info,
+#footer-places,
+input,
+textarea,
+select,
+dialog.pmz-modal,
+.pmz-modal-body,
+.pmz-modal-title,
+.wiki-article-body,
+.wiki-tag-pill,
+.wiki-source-note,
+.player-filter-input,
+.pmz-player-card-name,
+.pmz-player-card-nick,
+.pmz-info-key,
+.pmz-info-val,
+.pmz-skin-stage-hint {
+  font-family: 'MinecraftSeven', sans-serif !important;
+}
+
+/* Код у статтях залишаємо читабельним моноширинним із MinecraftSeven */
+.wiki-article-body pre,
+.wiki-article-body code,
+.wiki-source-note code {
+  font-family: 'MinecraftSeven', Consolas, monospace !important;
+}
+
+/* 2. Кнопки та інтерактивні вкладки — MinecraftTen */
+button,
+input[type="button"],
+input[type="submit"],
+.cdx-button,
+.mp-button,
+.mp-button a,
+.mp-button span,
+.mp-icon-link a,
+.mp-icon-link span,
+.pmz-modal-ok,
+.pmz-modal-close,
+.pmz-pill-btn,
+.pmz-ctrl-btn,
+.pmz-copy-btn,
+.pmz-action-btn,
+.pmz-player-card-cta,
+#p-associated-pages a,
+#p-associated-pages span,
+#mw-panel nav.vector-menu-portal h3,
+#mw-panel nav.vector-menu-portal h3 span {
+  font-family: 'MinecraftTen', 'MinecraftSeven', sans-serif !important;
+  font-weight: normal !important;
+  letter-spacing: 0.4px;
+}
+
+/* Невелике вирівнювання розмірів для кращої читабельності MinecraftTen на кнопках */
+.mp-button {
+  font-size: 1.05em;
+}
+.mp-icon-link {
+  font-size: 15px !important;
+}
+#p-associated-pages a span {
+  font-size: 1.05em;
+}
+#mw-panel nav.vector-menu-portal h3 .vector-menu-heading-label {
+  font-size: 1.08em;
+}
+.cdx-button,
+.pmz-pill-btn,
+.pmz-ctrl-btn,
+.pmz-copy-btn,
+.pmz-action-btn,
+.pmz-modal-ok {
+  letter-spacing: 0.5px;
+}

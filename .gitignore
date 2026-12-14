@@ -1,0 +1,16 @@
+# Temporary / working map files
+map/scratch/
+map/stuff/
+map/Нова папка/
+
+# Browser temporary download / swap files
+*.crswap
+
+# Obsidian local workspace state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

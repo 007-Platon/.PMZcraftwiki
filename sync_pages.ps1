@@ -1,0 +1,248 @@
+﻿# PMZ Craft Wiki - Obsidian Pages & Skins Sync
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
+
+$pagesDir = Join-Path $PSScriptRoot "pages"
+$skinsDir = Join-Path $pagesDir "Players\players_skin"
+$outputJs = Join-Path $PSScriptRoot "pages_data.js"
+
+if (-not (Test-Path $skinsDir)) {
+    New-Item -ItemType Directory -Path $skinsDir -Force | Out-Null
+}
+
+function Test-IsValidPng {
+    param([byte[]]$Bytes)
+    if ($null -eq $Bytes -or $Bytes.Length -lt 24) { return $false }
+    return ($Bytes[0] -eq 0x89 -and $Bytes[1] -eq 0x50 -and $Bytes[2] -eq 0x4E -and $Bytes[3] -eq 0x47)
+}
+
+function Download-MinecraftSkin {
+    param(
+        [string]$Nick,
+        [string]$TargetPath
+    )
+    if ([string]::IsNullOrWhiteSpace($Nick)) { return $false }
+    $encodedNick = [System.Uri]::EscapeDataString($Nick.Trim())
+    $urls = @(
+        "https://mc-heads.net/skin/$encodedNick",
+        "https://minotar.net/skin/$encodedNick"
+    )
+    foreach ($url in $urls) {
+        try {
+            $req = [System.Net.HttpWebRequest]::Create($url)
+            $req.Method = "GET"
+            $req.Timeout = 6000
+            $req.ReadWriteTimeout = 6000
+            $req.UserAgent = "PMZ-Craft-Wiki-Sync/1.0"
+            $resp = $req.GetResponse()
+            try {
+                $stream = $resp.GetResponseStream()
+                $ms = New-Object System.IO.MemoryStream
+                $stream.CopyTo($ms)
+                $bytes = $ms.ToArray()
+                $ms.Dispose()
+                $stream.Dispose()
+                if (Test-IsValidPng $bytes) {
+                    [System.IO.File]::WriteAllBytes($TargetPath, $bytes)
+                    return $true
+                }
+            } finally {
+                $resp.Close()
+            }
+        } catch {
+            # Try next mirror silently
+        }
+    }
+    return $false
+}
+
+$articles = @{}
+$databases = @{}
+$skins = @{}
+
+if (Test-Path $pagesDir) {
+    # Scan for .base files (Obsidian databases) in pages/ and subfolders
+    Get-ChildItem -Path $pagesDir -Filter "*.base" -Recurse | ForEach-Object {
+        $name = [System.IO.Path]::GetFileNameWithoutExtension($_.Name)
+        $content = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8)
+        
+        $filterTag = "Player"
+        if ($content -match 'file\.tags\.contains\("([^"]+)"\)') {
+            $filterTag = $matches[1]
+        }
+        
+        $relPath = $_.FullName.Substring($pagesDir.Length).TrimStart('\/')
+        $category = [System.IO.Path]::GetDirectoryName($relPath)
+
+        $databases[$name] = @{
+            name = [string]$name
+            filterTag = [string]$filterTag
+            category = [string]$category
+            relPath = [string]$relPath
+        }
+    }
+
+    # Scan for .md files (Obsidian articles) in pages/ and subfolders
+    Get-ChildItem -Path $pagesDir -Filter "*.md" -Recurse | Where-Object { $_.BaseName -notmatch '(?i)(– копія|- copy|\.bak$)' } | ForEach-Object {
+        $title = [System.IO.Path]::GetFileNameWithoutExtension($_.Name)
+        $raw = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8)
+        
+        $tags = @()
+        $body = $raw
+        $metadata = @{}
+
+        # Check for frontmatter
+        if ($raw -match '(?s)^---\r?\n(.*?)\r?\n---\r?\n?(.*)$') {
+            $frontmatter = $matches[1]
+            $body = $matches[2]
+
+            # Parse tags
+            if ($frontmatter -match '(?ms)tags:\s*\r?\n((?:\s*-\s*[^\r\n]+\r?\n?)+)') {
+                $tagLines = $matches[1] -split "\r?\n"
+                foreach ($tl in $tagLines) {
+                    if ($tl -match '-\s*([^\r\n]+)') {
+                        $tags += [string]$matches[1].Trim()
+                    }
+                }
+            } elseif ($frontmatter -match 'tags:\s*\[([^\]]+)\]') {
+                $tagList = $matches[1] -split ","
+                foreach ($t in $tagList) {
+                    $tags += [string]$t.Trim()
+                }
+            } elseif ($frontmatter -match 'tags:\s*([^\r\n]+)') {
+                $tags += [string]$matches[1].Trim()
+            }
+
+            # Parse other key: value pairs
+            $fmLines = $frontmatter -split "\r?\n"
+            foreach ($line in $fmLines) {
+                if ($line -match '^([^:]+)\s*:\s*(.*)$') {
+                    $k = $matches[1].Trim()
+                    $v = $matches[2].Trim().Trim('"`''')
+                    if ($k -ne "tags") {
+                        if ($v -match '(?i)PMZ_Wiki[\\/](.*)$') {
+                            $v = $matches[1]
+                        }
+                        if ($k -in @('skin', 'head', 'image', 'avatar', 'logo', 'banner', 'map', 'icon')) {
+                            $v = $v -replace '\\', '/'
+                        }
+                        $metadata[$k] = [string]$v
+                    }
+                }
+            }
+        }
+
+        $relPath = $_.FullName.Substring($pagesDir.Length).TrimStart('\/')
+        $category = [System.IO.Path]::GetDirectoryName($relPath)
+
+        # Auto-download Minecraft skin PNG by nick for players if no local skin file exists yet
+        $isPlayer = ($category -ieq 'Players') -or (($tags | Where-Object { $_ -imatch '^(player|гравець|гравці)$' }).Count -gt 0)
+        if ($isPlayer) {
+            $nick = ""
+            foreach ($nk in @('nick', 'nickname', 'username')) {
+                if ($metadata.ContainsKey($nk) -and -not [string]::IsNullOrWhiteSpace($metadata[$nk])) {
+                    $nick = $metadata[$nk].Trim()
+                    break
+                }
+            }
+
+            $explicitSkin = ""
+            if ($metadata.ContainsKey('skin') -and -not [string]::IsNullOrWhiteSpace($metadata['skin'])) {
+                $explicitSkin = $metadata['skin'].Trim()
+            }
+
+            $titleSkinPath = Join-Path $skinsDir ($title + ".png")
+            $nickSkinPath = if ($nick) { Join-Path $skinsDir ($nick + ".png") } else { "" }
+
+            $hasLocalSkin = $false
+            if ($explicitSkin -and -not ($explicitSkin -match '^https?://')) {
+                $cleanExplicit = ($explicitSkin -replace '^!*\[\[(.*?)\]\]$', '$1').Trim()
+                $candidatePaths = @(
+                    (Join-Path $PSScriptRoot $cleanExplicit),
+                    (Join-Path $skinsDir $cleanExplicit)
+                )
+                foreach ($cp in $candidatePaths) {
+                    if (Test-Path $cp) { $hasLocalSkin = $true; break }
+                }
+            }
+            if (-not $hasLocalSkin -and (Test-Path $titleSkinPath)) { $hasLocalSkin = $true }
+            if (-not $hasLocalSkin -and $nickSkinPath -and (Test-Path $nickSkinPath)) { $hasLocalSkin = $true }
+
+            if (-not $hasLocalSkin -and $nick) {
+                Write-Host "Downloading skin for $title ($nick)..."
+                if (Download-MinecraftSkin -Nick $nick -TargetPath $nickSkinPath) {
+                    Write-Host "  Saved: pages/Players/players_skin/$nick.png"
+                } else {
+                    Write-Host "  Could not download skin for $nick (will use fallback)"
+                }
+            }
+        }
+
+        $articles[$title] = @{
+            title = [string]$title
+            tags = $tags
+            metadata = $metadata
+            content = [string]$body
+            fileName = [string]$_.Name
+            category = [string]$category
+            relPath = [string]$relPath
+        }
+    }
+
+    # Also embed any local PNG referenced explicitly in article metadata (skin / head)
+    foreach ($artKey in $articles.Keys) {
+        $artMeta = $articles[$artKey].metadata
+        foreach ($mk in @('skin', 'head')) {
+            if ($artMeta.ContainsKey($mk) -and -not [string]::IsNullOrWhiteSpace($artMeta[$mk])) {
+                $rawRef = ($artMeta[$mk] -replace '^!*\[\[(.*?)\]\]$', '$1').Trim()
+                if ($rawRef -and -not ($rawRef -match '^https?://') -and -not $skins.ContainsKey($rawRef)) {
+                    $refPath = Join-Path $PSScriptRoot ($rawRef -replace '/', '\')
+                    if ((Test-Path $refPath) -and -not (Get-Item $refPath).PSIsContainer) {
+                        try {
+                            $bytes = [System.IO.File]::ReadAllBytes($refPath)
+                            if (Test-IsValidPng $bytes) {
+                                $dataUri = "data:image/png;base64," + [Convert]::ToBase64String($bytes)
+                                $skins[$rawRef] = $dataUri
+                            }
+                        } catch {}
+                    }
+                }
+            }
+        }
+    }
+
+    # Embed all local PNG skins from pages/Players/players_skin/ as Base64 data URIs
+    # (Prevents canvas/WebGL tainting when opening wiki locally via file://)
+    if (Test-Path $skinsDir) {
+        Get-ChildItem -Path $skinsDir -Filter "*.png" -File | ForEach-Object {
+            try {
+                $bytes = [System.IO.File]::ReadAllBytes($_.FullName)
+                if (Test-IsValidPng $bytes) {
+                    $b64 = [Convert]::ToBase64String($bytes)
+                    $dataUri = "data:image/png;base64,$b64"
+                    $relKey = ("pages/Players/players_skin/" + $_.Name)
+                    $skins[$relKey] = $dataUri
+                    $skins[$_.Name] = $dataUri
+                    $skins[$_.BaseName] = $dataUri
+                }
+            } catch {
+                Write-Host "Failed to embed skin $($_.Name): $_"
+            }
+        }
+    }
+}
+
+$jsonDatabases = $databases | ConvertTo-Json -Depth 5
+$jsonArticles = $articles | ConvertTo-Json -Depth 5
+$jsonSkins = if ($skins.Count -gt 0) { $skins | ConvertTo-Json -Depth 3 } else { "{}" }
+
+$jsContent = @"
+// Auto-generated from Obsidian files in pages/
+window.WIKI_DATABASES = $jsonDatabases;
+window.WIKI_ARTICLES = $jsonArticles;
+window.WIKI_SKINS = $jsonSkins;
+"@
+
+[System.IO.File]::WriteAllText($outputJs, $jsContent, [System.Text.Encoding]::UTF8)
+$skinFileCount = if (Test-Path $skinsDir) { (Get-ChildItem -Path $skinsDir -Filter "*.png" -File).Count } else { 0 }
+Write-Host "Synced $($databases.Count) database(s), $($articles.Count) article(s), and $skinFileCount skin(s) to pages_data.js"

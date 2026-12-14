@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Мапа сервера ПМЗ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../images/logo.png">
+  <link rel="stylesheet" href="map.css">
+</head>
+<body>
+  <div id="app-container">
+    
+    <!-- Top Header -->
+    <header id="top-header">
+      <div class="header-left">
+        <a href="../index.html" class="back-link tool-btn" title="Повернутися на головну вікі">
+          <img src="icons/mc/oak_door.png" class="mc-icon" alt="">
+          <span>PMZ Wiki</span>
+        </a>
+        <div class="app-brand">
+          <img src="../images/logo.png" alt="PMZ" onerror="this.style.display='none'">
+          <span>ПМЗ Мапа</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <!-- Mode Switcher -->
+        <div class="mode-switcher">
+          <button id="btn-mode-view" class="mode-btn active mode-view" title="Режим простого перегляду карти (Tab)">
+            <img src="icons/mc/ender_eye.png" class="mc-icon" alt="">
+            <span>Перегляд</span>
+          </button>
+          <button id="btn-mode-edit" class="mode-btn mode-edit" title="Режим редагування карти (Tab)">
+            <img src="icons/mc/writable_book.png" class="mc-icon" alt="">
+            <span>Редагування</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Search Toggle -->
+        <button id="btn-toggle-search" class="tool-btn" title="Пошук локацій (Ctrl+F)">
+          <img src="icons/mc/spyglass.png" class="mc-icon" alt="">
+          <span>Пошук</span>
+        </button>
+
+        <!-- Save to Base Map Button -->
+        <button class="tool-btn btn-primary" id="btn-save-base" title="Зберегти та перезаписати базовий файл map/base_map_data.js (Ctrl+S). Shift+клік — вибрати інший файл.">
+          <img src="icons/mc/chest.png" class="mc-icon" alt="">
+          <span>Зберегти</span>
+        </button>
+
+        <!-- Export Dropdown -->
+        <div class="dropdown" id="dropdown-export">
+          <button class="tool-btn" id="btn-export-menu">
+            <img src="icons/mc/filled_map.png" class="mc-icon" alt="">
+            <span>Експорт</span>
+            <span style="font-size: 8px; margin-left: 2px;">▼</span>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-item" id="opt-export-full-png">
+              <img src="icons/mc/painting.png" class="mc-icon" alt="">
+              <span>Завантажити повну мапу (PNG)</span>
+            </button>
+            <button class="dropdown-item" id="opt-export-clean-png">
+              <img src="icons/mc/map.png" class="mc-icon" alt="">
+              <span>Завантажити чисту основу (PNG)</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" id="opt-export-zone">
+              <img src="icons/mc/paper.png" class="mc-icon" alt="">
+              <span>Експортувати виділену зону (JSON)</span>
+            </button>
+            <button class="dropdown-item" id="opt-export-json">
+              <img src="icons/mc/enchanted_book.png" class="mc-icon" alt="">
+              <span>Зберегти всю мапу (JSON)</span>
+            </button>
+            <button class="dropdown-item" id="opt-export-base-js">
+              <img src="icons/mc/chest.png" class="mc-icon" alt="">
+              <span>Записати файл основи (base_map_data.js)</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" id="opt-export-pmzmap">
+              <img src="icons/mc/filled_map.png" class="mc-icon" alt="">
+              <span>Пакет нарізаної мапи (.pmzmap)</span>
+            </button>
+            <button class="dropdown-item" id="opt-export-base-tiles">
+              <img src="icons/mc/crafting_table.png" class="mc-icon" alt="">
+              <span>Оновити постійну основу в папці map/</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Import Dropdown -->
+        <div class="dropdown" id="dropdown-import">
+          <button class="tool-btn" id="btn-import-menu">
+            <img src="icons/mc/hopper.png" class="mc-icon" alt="">
+            <span>Імпорт</span>
+            <span style="font-size: 8px; margin-left: 2px;">▼</span>
+          </button>
+          <div class="dropdown-menu">
+            <button class="dropdown-item" id="opt-import-zone">
+              <img src="icons/mc/hopper.png" class="mc-icon" alt="">
+              <span>Імпортувати окрему зону (.json)</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" id="opt-import-json">
+              <img src="icons/mc/enchanted_book.png" class="mc-icon" alt="">
+              <span>Завантажити повну конфігурацію (JSON)</span>
+            </button>
+            <button class="dropdown-item" id="opt-import-map-image">
+              <img src="icons/mc/painting.png" class="mc-icon" alt="">
+              <span>Завантажити іншу мапу (PNG / .pmzmap)</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" id="opt-reset-default">
+              <img src="icons/mc/clock.png" class="mc-icon" alt="">
+              <span>Скинути до стандартних</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Layers & LoD Dropdown -->
+        <div class="dropdown" id="dropdown-layers">
+          <button class="tool-btn" id="btn-layers-menu" title="Шари та рівні зуму (L)">
+            <img src="icons/mc/empty_map.png" class="mc-icon" alt="">
+            <span>Шари</span>
+            <span style="font-size: 8px; margin-left: 2px;">▼</span>
+          </button>
+          <div class="dropdown-menu" id="layers-dropdown-menu" style="min-width: 280px; padding: 10px 14px;">
+            <div style="font-size: 11px; font-weight: bold; color: var(--accent-gold); text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">
+              Рівні відображення (LoD)
+            </div>
+
+            <label class="layer-toggle-row">
+              <input type="checkbox" id="layer-auto-zoom" checked>
+              <img src="icons/mc/spyglass.png" class="mc-icon" alt="">
+              <span style="font-weight: 600;">Динамічний авто-зум</span>
+            </label>
+            <div style="color: var(--text-muted); font-size: 10px; margin-left: 42px; margin-bottom: 6px;">
+              Ховає деталі при віддаленні мапи
+            </div>
+
+            <div class="dropdown-divider"></div>
+
+            <div style="font-size: 11px; font-weight: bold; color: var(--text-muted); margin-bottom: 4px;">Видимі категорії:</div>
+
+            <label class="layer-toggle-row">
+              <input type="checkbox" id="layer-show-states" checked>
+              <img src="icons/mc/golden_helmet.png" class="mc-icon" alt="">
+              <span>Держави / Альянси</span>
+            </label>
+            <label class="layer-toggle-row">
+              <input type="checkbox" id="layer-show-provinces" checked>
+              <img src="icons/mc/filled_map.png" class="mc-icon" alt="">
+              <span>Області / Регіони</span>
+            </label>
+            <label class="layer-toggle-row">
+              <input type="checkbox" id="layer-show-cities" checked>
+              <img src="icons/mc/bell.png" class="mc-icon" alt="">
+              <span>Міста та поселення</span>
+            </label>
+            <label class="layer-toggle-row">
+              <input type="checkbox" id="layer-show-districts" checked>
+              <img src="icons/mc/campfire.png" class="mc-icon" alt="">
+              <span>Райони та аванпости</span>
+            </label>
+            <label class="layer-toggle-row">
+              <input type="checkbox" id="layer-show-houses" checked>
+              <img src="icons/mc/bricks.png" class="mc-icon" alt="">
+              <span>Доми та споруди</span>
+            </label>
+
+            <div class="dropdown-divider"></div>
+
+            <label class="layer-toggle-row">
+              <input type="checkbox" id="layer-cities-over-provinces">
+              <img src="icons/mc/repeater.png" class="mc-icon" alt="">
+              <span>Міста замість областей</span>
+            </label>
+            <label class="layer-toggle-row">
+              <input type="checkbox" id="layer-pinned-only">
+              <img src="icons/mc/lead.png" class="mc-icon" alt="">
+              <span>Тільки закріплені</span>
+            </label>
+
+            <div class="dropdown-divider"></div>
+
+            <!-- Quick Action Buttons -->
+            <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px;">
+              <button class="tool-btn" id="btn-layers-hide-provinces" style="width: 100%; justify-content: center; font-size: 11px; padding: 3px 8px 7px; background: rgba(231, 76, 60, 0.18); border-color: #e74c3c; color: #ff7675;">
+                <img src="icons/mc/barrier.png" class="mc-icon" alt="">
+                <span>Вимкнути всі області</span>
+              </button>
+              <div style="display: flex; gap: 6px;">
+                <button class="tool-btn" id="btn-layers-show-all" style="flex: 1; justify-content: center; font-size: 11px; padding: 2px 6px 6px;">
+                  Увімкнути
+                </button>
+                <button class="tool-btn" id="btn-layers-hide-all" style="flex: 1; justify-content: center; font-size: 11px; padding: 2px 6px 6px;">
+                  Вимкнути
+                </button>
+                <button class="tool-btn" id="btn-layers-reset" style="flex: 1; justify-content: center; font-size: 11px; padding: 2px 6px 6px;">
+                  Скинути
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Help Button -->
+        <button id="btn-help" class="tool-btn" title="Довідка та гарячі клавіші (H)">
+          <img src="icons/mc/knowledge_book.png" class="mc-icon" alt="" style="margin: 0;">
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Viewport -->
+    <main id="viewport-container">
+      <canvas id="mapCanvas"></canvas>
+
+      <!-- Floating Search Box -->
+      <div id="search-container" style="display: none;">
+        <div class="search-input-wrap">
+          <span class="search-icon"><img src="icons/mc/spyglass.png" class="mc-icon" alt=""></span>
+          <input type="text" id="search-input" placeholder="Пошук території або точки... (Esc для закриття)" autocomplete="off">
+        </div>
+        <div id="search-results"></div>
+      </div>
+
+      <!-- Floating Toolbar (Active in Edit Mode) - Image 1 Style Dual Buttons -->
+      <div id="floating-toolbar" style="display: none;">
+        <div class="mp-icon active" id="tool-select" data-tool="select" data-tooltip="Вибір / Переміщення (V)">
+          <div class="mp-icon-img">
+            <img src="icons/mc/arrow.png" class="mc-icon-tool" alt="Вибір">
+          </div>
+          <div class="mp-button mp-icon-link">
+            <span>Вибір</span>
+          </div>
+        </div>
+
+        <div class="mp-icon" id="tool-marker" data-tool="marker" data-tooltip="Додати точку (M)">
+          <div class="mp-icon-img">
+            <img src="icons/mc/red_banner.png" class="mc-icon-tool" alt="Точка">
+          </div>
+          <div class="mp-button mp-icon-link">
+            <span>Точка</span>
+          </div>
+        </div>
+
+        <div class="mp-icon" id="tool-pixel-poly" data-tool="pixel-poly" data-tooltip="Піксельна зона (P)">
+          <div class="mp-icon-img">
+            <img src="icons/mc/shears.png" class="mc-icon-tool" alt="Зона">
+          </div>
+          <div class="mp-button mp-icon-link">
+            <span>Зона</span>
+          </div>
+        </div>
+
+        <div class="mp-icon" id="tool-brush" data-tool="brush" data-tooltip="Попіксельний пензель (B)">
+          <div class="mp-icon-img">
+            <img src="icons/mc/brush.png" class="mc-icon-tool" alt="Пензель">
+          </div>
+          <div class="mp-button mp-icon-link">
+            <span>Пензель</span>
+          </div>
+        </div>
+
+        <div class="mp-icon" id="tool-eraser" data-tool="eraser" data-tooltip="Гумка для зони (E)">
+          <div class="mp-icon-img">
+            <img src="icons/mc/sponge.png" class="mc-icon-tool" alt="Гумка">
+          </div>
+          <div class="mp-button mp-icon-link">
+            <span>Гумка</span>
+          </div>
+        </div>
+
+        <div class="mp-icon" id="tool-bucket" data-tool="bucket" data-tooltip="Заливка зони (F)">
+          <div class="mp-icon-img">
+            <img src="icons/mc/water_bucket.png" class="mc-icon-tool" alt="Заливка">
+          </div>
+          <div class="mp-button mp-icon-link">
+            <span>Заливка</span>
+          </div>
+        </div>
+
+        <div class="mp-icon" id="tool-merge" data-tooltip="Об'єднати виділені зони (Shift+M)" style="display: none;">
+          <div class="mp-icon-img">
+            <img src="icons/mc/anvil.png" class="mc-icon-tool" alt="Злити">
+          </div>
+          <div class="mp-button mp-icon-link">
+            <span>Злити</span>
+          </div>
+        </div>
+        
+        <select id="toolbar-brush-size" class="form-select" style="width: 58px; height: 26px; font-size: 11px; padding: 2px 4px; text-align: center; color: var(--accent-gold); margin: 2px 0; cursor: pointer;" title="Розмір пензля / гумки">
+          <option value="1" selected>1px</option>
+          <option value="2">2px</option>
+          <option value="4">4px</option>
+          <option value="8">8px</option>
+          <option value="16">16px</option>
+          <option value="32">32px</option>
+        </select>
+        
+        <div class="tool-sep"></div>
+
+        <div class="mp-icon" id="tool-grid" data-tooltip="Сітка чанків 16x16 (G)">
+          <div class="mp-icon-img">
+            <img src="icons/mc/iron_bars.png" class="mc-icon-tool" alt="Сітка">
+          </div>
+          <div class="mp-button mp-icon-link">
+            <span>Сітка</span>
+          </div>
+        </div>
+
+        <div class="tool-sep"></div>
+
+        <div class="mp-icon" id="tool-undo" data-tooltip="Скасувати (Ctrl+Z)">
+          <div class="mp-icon-img">
+            <img src="icons/mc/clock.png" class="mc-icon-tool" alt="Назад">
+          </div>
+          <div class="mp-button mp-icon-link">
+            <span>Назад</span>
+          </div>
+        </div>
+
+        <div class="mp-icon" id="tool-redo" data-tooltip="Повторити (Ctrl+Y)">
+          <div class="mp-icon-img">
+            <img src="icons/mc/clock.png" class="mc-icon-tool" alt="Вперед">
+          </div>
+          <div class="mp-button mp-icon-link">
+            <span>Вперед</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Inspector Panel -->
+      <aside id="inspector-panel" class="collapsed">
+        <div class="panel-header">
+          <div class="panel-title" id="panel-title">
+            <img src="icons/mc/comparator.png" class="mc-icon" alt="">
+            <span id="panel-title-text">Інспектор</span>
+          </div>
+          <button class="panel-close-btn" id="btn-close-inspector" title="Згорнути">✕</button>
+        </div>
+
+        <div class="panel-tabs">
+          <button class="panel-tab-btn active" data-tab="tab-props">
+            <img src="icons/mc/comparator.png" class="mc-icon" alt="">
+            <span>Властивості</span>
+          </button>
+          <button class="panel-tab-btn" data-tab="tab-objects">
+            <img src="icons/mc/chest.png" class="mc-icon" alt="">
+            <span>Об'єкти (<span id="obj-count">0</span>)</span>
+          </button>
+          <button class="panel-tab-btn" data-tab="tab-settings">
+            <img src="icons/mc/compass.png" class="mc-icon" alt="">
+            <span>Мапа</span>
+          </button>
+        </div>
+
+        <div class="panel-body">
+          <!-- TAB 1: PROPERTIES OF SELECTED OBJECT -->
+          <div class="panel-tab-content active" id="tab-props">
+            <div id="multi-selection-box" style="display: none; flex-direction: column; gap: 8px; padding: 10px 12px; background: rgba(52, 152, 219, 0.12); border: 2px solid rgba(52, 152, 219, 0.35); margin-bottom: 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: 600; font-size: 13px; color: #5dade2;" id="multi-selection-title">Виділено об'єктів: 2</span>
+                <span style="font-size: 10px; color: var(--text-muted);">(Shift + Клік)</span>
+              </div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button class="tool-btn btn-primary" id="btn-merge-zones" style="flex: 1; justify-content: center; min-width: 140px;">
+                  <img src="icons/mc/anvil.png" class="mc-icon" alt="">
+                  <span>Об'єднати зони</span>
+                </button>
+                <button class="tool-btn" id="btn-pixelate-multi" style="display: none; flex: 1; justify-content: center; min-width: 140px;">
+                  <img src="icons/mc/stonecutter.png" class="mc-icon" alt="">
+                  <span>Пікселізувати всі</span>
+                </button>
+                <button class="tool-btn" id="btn-export-multi" style="flex: 1; justify-content: center; min-width: 140px;">
+                  <img src="icons/mc/paper.png" class="mc-icon" alt="">
+                  <span>Експортувати виділені</span>
+                </button>
+                <button class="tool-btn btn-danger" id="btn-delete-selected-multi" style="flex: 1; justify-content: center; min-width: 140px;">
+                  <img src="icons/mc/lava_bucket.png" class="mc-icon" alt="">
+                  <span>Видалити всі</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="no-selection-msg" style="color: var(--text-muted); font-size: 12px; text-align: center; padding: 20px 0;">
+              Оберіть точку або зону на карті для редагування, або створіть нову за допомогою панелі ліворуч.
+            </div>
+
+            <div id="selection-form" style="display: none;" class="panel-tab-content active">
+              <!-- Name Input -->
+              <div class="form-group">
+                <label class="form-label">
+                  <span>Назва (шрифт MinecraftSeven)</span>
+                </label>
+                <textarea id="prop-name" class="form-textarea" placeholder="Введіть назву..."></textarea>
+                <div class="mc-preview" id="prop-name-preview">Попередній перегляд</div>
+              </div>
+
+              <!-- Wiki Page Link -->
+              <div class="form-group">
+                <label class="form-label">
+                  <span>Прив'язка до статті (.md)</span>
+                  <span style="font-size: 10px; color: var(--accent-gold);">PMZ Wiki</span>
+                </label>
+                <select id="prop-wiki-select" class="form-select">
+                  <option value="">— Без посилання —</option>
+                </select>
+                <input type="text" id="prop-wiki-custom" class="form-input" style="margin-top: 4px;" placeholder="Або введіть назву сторінки...">
+              </div>
+
+              <!-- MARKER SPECIFIC CONTROLS -->
+              <div id="marker-controls" style="display: none; flex-direction: column; gap: 12px;">
+                <div class="form-group">
+                  <label class="form-label"><span>Іконка мітки</span></label>
+                  <div class="icon-grid" id="marker-icon-grid">
+                    <!-- Populated dynamically -->
+                  </div>
+                  <button class="tool-btn" id="btn-upload-custom-icon" style="margin-top: 6px; width: 100%; justify-content: center;">
+                    <img src="icons/mc/painting.png" class="mc-icon" alt="">
+                    <span>Завантажити власну іконку</span>
+                  </button>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label"><span>Розмір шрифту назви</span></label>
+                  <div class="slider-row">
+                    <input type="range" id="prop-marker-font-size" class="slider-input" min="10" max="60" value="14">
+                    <span class="slider-val" id="val-marker-font-size">14px</span>
+                  </div>
+                  <label class="form-checkbox-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin-top: 6px;">
+                    <input type="checkbox" id="prop-marker-fixed-label" checked>
+                    <span style="font-size: 12px; color: var(--text-color);">Сталий розмір назви (не міняється від зуму)</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label"><span>Розмір банера</span></label>
+                  <div class="slider-row">
+                    <input type="range" id="prop-marker-banner-size" class="slider-input" min="50" max="400" step="10" value="100">
+                    <span class="slider-val" id="val-marker-banner-size">100%</span>
+                  </div>
+                  <label class="form-checkbox-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin-top: 6px;">
+                    <input type="checkbox" id="prop-marker-fixed-banner" checked>
+                    <span style="font-size: 12px; color: var(--text-color);">Сталий розмір банера (не міняється від зуму)</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label"><span>Колір назви</span></label>
+                  <div class="color-row">
+                    <input type="color" id="prop-marker-color" class="color-input" value="#ffffff">
+                    <input type="text" id="prop-marker-color-hex" class="form-input" style="flex: 1;" value="#ffffff" placeholder="#ffffff" maxlength="7" spellcheck="false">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label"><span>Координати Minecraft (X / Z)</span></label>
+                  <div style="display: flex; gap: 8px;">
+                    <input type="number" step="0.5" id="prop-marker-mc-x" class="form-input" style="flex: 1;" placeholder="X">
+                    <input type="number" step="0.5" id="prop-marker-mc-z" class="form-input" style="flex: 1;" placeholder="Z">
+                  </div>
+                </div>
+
+                <button class="tool-btn" id="btn-recenter-marker-label" style="width: 100%; justify-content: center;">
+                  <img src="icons/mc/target.png" class="mc-icon" alt="">
+                  <span>Центрувати текст під точкою</span>
+                </button>
+              </div>
+
+              <!-- ZONE SPECIFIC CONTROLS -->
+              <div id="zone-controls" style="display: none; flex-direction: column; gap: 12px;">
+                <div class="form-group">
+                  <label class="form-label"><span>Банер зони</span></label>
+                  <div class="icon-grid" id="zone-icon-grid">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label"><span>Колір заливки та прозорість</span></label>
+                  <div class="color-row">
+                    <input type="color" id="prop-zone-fill" class="color-input" value="#3498db">
+                    <input type="text" id="prop-zone-fill-hex" class="form-input" style="flex: 1;" value="#3498db" placeholder="#3498db" maxlength="7" spellcheck="false">
+                  </div>
+                  <div class="slider-row" style="margin-top: 6px;">
+                    <input type="range" id="prop-zone-opacity" class="slider-input" min="0" max="100" value="35">
+                    <span class="slider-val" id="val-zone-opacity">35%</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label"><span>Колір та товщина межі</span></label>
+                  <div class="color-row">
+                    <input type="color" id="prop-zone-border" class="color-input" value="#ffffff">
+                    <input type="text" id="prop-zone-border-hex" class="form-input" style="flex: 1;" value="#ffffff" placeholder="#ffffff" maxlength="7" spellcheck="false">
+                  </div>
+                  <div class="slider-row" style="margin-top: 6px;">
+                    <input type="range" id="prop-zone-border-width" class="slider-input" min="0" max="12" step="0.5" value="0.5">
+                    <span class="slider-val" id="val-zone-border-width">0.5px</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label"><span>Розмір шрифту назви зони</span></label>
+                  <div class="slider-row">
+                    <input type="range" id="prop-zone-font-size" class="slider-input" min="10" max="60" value="16">
+                    <span class="slider-val" id="val-zone-font-size">16px</span>
+                  </div>
+                  <label class="form-checkbox-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin-top: 6px;">
+                    <input type="checkbox" id="prop-zone-fixed-label" checked>
+                    <span style="font-size: 12px; color: var(--text-color);">Сталий розмір назви (не міняється від зуму)</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label"><span>Розмір банера зони</span></label>
+                  <div class="slider-row">
+                    <input type="range" id="prop-zone-banner-size" class="slider-input" min="50" max="400" step="10" value="100">
+                    <span class="slider-val" id="val-zone-banner-size">100%</span>
+                  </div>
+                  <label class="form-checkbox-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin-top: 6px;">
+                    <input type="checkbox" id="prop-zone-fixed-banner" checked>
+                    <span style="font-size: 12px; color: var(--text-color);">Сталий розмір банера (не міняється від зуму)</span>
+                  </label>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label"><span>Розмір пензля / гумки</span></label>
+                  <div class="slider-row">
+                    <select id="prop-brush-size" class="form-select" style="flex: 1;">
+                      <option value="1" selected>1 блок (1 піксель)</option>
+                      <option value="2">2x2 блоки</option>
+                      <option value="4">4x4 блоки</option>
+                      <option value="8">8x8 блоків</option>
+                      <option value="16">16x16 блоків (1 чанк)</option>
+                      <option value="32">32x32 блоки (2x2 чанки)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button class="tool-btn" id="btn-pixelate-zone" style="display: none; width: 100%; justify-content: center; margin-top: 4px;">
+                  <img src="icons/mc/stonecutter.png" class="mc-icon" alt="">
+                  <span>Пікселізувати (прибрати косі лінії)</span>
+                </button>
+
+                <div class="form-group">
+                  <label class="form-label"><span>Координати центру (Minecraft X / Z)</span></label>
+                  <div style="display: flex; gap: 8px;">
+                    <input type="number" id="prop-zone-mc-x" class="form-input" style="flex: 1;" placeholder="X">
+                    <input type="number" id="prop-zone-mc-z" class="form-input" style="flex: 1;" placeholder="Z">
+                  </div>
+                </div>
+
+                <button class="tool-btn" id="btn-recenter-label" style="width: 100%; justify-content: center;">
+                  <img src="icons/mc/target.png" class="mc-icon" alt="">
+                  <span>Центрувати назву в зоні</span>
+                </button>
+              </div>
+
+              <!-- HIERARCHY & ZOOM VISIBILITY (LoD) -->
+              <div style="border-top: 2px solid var(--section-border); padding-top: 12px; margin-top: 12px; display: flex; flex-direction: column; gap: 10px;">
+                <div style="font-size: 11px; font-weight: bold; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 0.5px;">
+                  Ієрархія та видимість (LoD)
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" style="display: flex; justify-content: space-between;">
+                    <span>Рівень об'єкта</span>
+                    <span id="prop-tier-badge" style="font-size: 11px; color: #5dade2; font-weight: 600;">Місто</span>
+                  </label>
+                  <select id="prop-tier" class="form-select">
+                    <option value="state">Держава / Альянс (видно віддалено)</option>
+                    <option value="province">Область / Регіон</option>
+                    <option value="city" selected>Місто / Поселення</option>
+                    <option value="district">Район / База / Аванпост</option>
+                    <option value="house">Дім / Споруда (видно зблизька)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">
+                    <span>Належить до (Батьківський об'єкт)</span>
+                  </label>
+                  <select id="prop-parent" class="form-select">
+                    <option value="">— Незалежний об'єкт —</option>
+                  </select>
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                  <label class="form-label" style="margin-bottom: 0; cursor: pointer;" for="prop-always-visible">
+                    <span style="display: flex; align-items: center; gap: 6px;">
+                      <img src="icons/mc/lead.png" class="mc-icon" alt="">
+                      Завжди відображати (Pinned)
+                    </span>
+                  </label>
+                  <input type="checkbox" id="prop-always-visible" style="width: 17px; height: 17px; cursor: pointer;">
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;" id="group-prop-independent">
+                  <label class="form-label" style="margin-bottom: 0; cursor: pointer;" for="prop-is-independent">
+                    <span style="display: flex; align-items: center; gap: 6px;">
+                      <img src="icons/mc/golden_helmet.png" class="mc-icon" alt="">
+                      Незалежний статус
+                    </span>
+                  </label>
+                  <input type="checkbox" id="prop-is-independent" style="width: 17px; height: 17px; cursor: pointer;">
+                </div>
+
+                <!-- Custom Zoom Range Override Toggle -->
+                <div class="form-group" style="background: rgba(0, 0, 0, 0.25); padding: 8px 10px; border: 2px solid var(--section-border);">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <label class="form-label" style="margin-bottom: 0; cursor: pointer;" for="prop-custom-zoom-toggle">
+                      <span style="display: flex; align-items: center; gap: 6px;">
+                        <img src="icons/mc/spyglass.png" class="mc-icon" alt="">
+                        Власний діапазон зуму
+                      </span>
+                    </label>
+                    <input type="checkbox" id="prop-custom-zoom-toggle" style="width: 15px; height: 15px; cursor: pointer;">
+                  </div>
+                  <div id="prop-custom-zoom-fields" style="display: none; margin-top: 8px; gap: 8px;">
+                    <div style="flex: 1;">
+                      <span style="font-size: 11px; color: var(--text-muted);">Мін. зум:</span>
+                      <input type="number" step="0.05" id="prop-custom-min-zoom" class="form-input" placeholder="0.1">
+                    </div>
+                    <div style="flex: 1;">
+                      <span style="font-size: 11px; color: var(--text-muted);">Макс. зум:</span>
+                      <input type="number" step="0.5" id="prop-custom-max-zoom" class="form-input" placeholder="10.0">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layer Order Controls in Properties tab -->
+              <div class="form-group" style="margin-top: 12px; padding-top: 8px; border-top: 2px solid var(--section-border);">
+                <label class="form-label" style="display: flex; justify-content: space-between; align-items: center;">
+                  <span>Порядок шарів (Слої)</span>
+                  <span id="prop-layer-number" style="font-size: 11px; color: var(--accent-gold); font-weight: bold;">Шар 1 з 1</span>
+                </label>
+                <div style="display: flex; gap: 5px;">
+                  <button type="button" class="tool-btn layer-action-btn" id="btn-prop-layer-top" style="flex: 1;" title="На передній план (самий верхній шар)"><span>▲▲ Верх</span></button>
+                  <button type="button" class="tool-btn layer-action-btn" id="btn-prop-layer-up" style="flex: 1;" title="Підняти на один шар вище"><span>▲ Вище</span></button>
+                  <button type="button" class="tool-btn layer-action-btn" id="btn-prop-layer-down" style="flex: 1;" title="Опустити на один шар нижче"><span>▼ Нижче</span></button>
+                  <button type="button" class="tool-btn layer-action-btn" id="btn-prop-layer-bottom" style="flex: 1;" title="На задній план (самий нижній шар)"><span>▼▼ Низ</span></button>
+                </div>
+              </div>
+
+              <!-- Common Action Buttons -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px;">
+                <button class="tool-btn btn-primary" id="btn-export-zone" style="justify-content: center;" title="Експортувати цю зону у файл .json">
+                  <img src="icons/mc/paper.png" class="mc-icon" alt="">
+                  <span>Експорт</span>
+                </button>
+                <button class="tool-btn" id="btn-duplicate-selected" style="justify-content: center;" title="Створити копію виділеного об'єкта">
+                  <img src="icons/mc/feather.png" class="mc-icon" alt="">
+                  <span>Дублювати</span>
+                </button>
+                <button class="tool-btn" id="btn-move-selected" style="justify-content: center;" title="Перемістити виділений об'єкт на карті">
+                  <img src="icons/mc/compass.png" class="mc-icon" alt="">
+                  <span>Перемістити</span>
+                </button>
+                <button class="tool-btn btn-danger" id="btn-delete-selected" style="justify-content: center;" title="Видалити виділений об'єкт">
+                  <img src="icons/mc/lava_bucket.png" class="mc-icon" alt="">
+                  <span>Видалити</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: OBJECT TREE LIST -->
+          <div class="panel-tab-content" id="tab-objects">
+            <input type="text" id="filter-objects-input" class="form-input" placeholder="Фільтр об'єктів за назвою...">
+            
+            <button class="tool-btn" id="btn-import-zone-tab" style="width: 100%; justify-content: center; margin-top: 6px; font-size: 11.5px; padding: 3px 8px 7px;">
+              <img src="icons/mc/hopper.png" class="mc-icon" alt="">
+              <span>Імпортувати зону (.json)</span>
+            </button>
+
+            <!-- Tier Filter Pills -->
+            <div id="objects-tier-filters" style="display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px; margin-top: 6px;">
+              <button class="tier-filter-pill active" data-tier="all">Всі</button>
+              <button class="tier-filter-pill" data-tier="state"><img src="icons/mc/golden_helmet.png" class="mc-icon" alt=""> Держави</button>
+              <button class="tier-filter-pill" data-tier="province"><img src="icons/mc/filled_map.png" class="mc-icon" alt=""> Області</button>
+              <button class="tier-filter-pill" data-tier="city"><img src="icons/mc/bell.png" class="mc-icon" alt=""> Міста</button>
+              <button class="tier-filter-pill" data-tier="district"><img src="icons/mc/campfire.png" class="mc-icon" alt=""> Райони</button>
+              <button class="tier-filter-pill" data-tier="house"><img src="icons/mc/bricks.png" class="mc-icon" alt=""> Доми</button>
+              <button class="tier-filter-pill" data-tier="pinned"><img src="icons/mc/lead.png" class="mc-icon" alt="" style="margin:0;"></button>
+            </div>
+
+            <!-- Tree Controls (Expand / Collapse All) -->
+            <div class="tree-controls-bar">
+              <span class="tree-hint-text">Слої та об'єкти</span>
+              <div class="tree-action-links">
+                <button type="button" id="btn-tree-expand-all" class="tree-link-btn" title="Розгорнути всі гілки">Розгорнути всі</button>
+                <span class="tree-sep">|</span>
+                <button type="button" id="btn-tree-collapse-all" class="tree-link-btn" title="Згорнути всі гілки">Згорнути всі</button>
+              </div>
+            </div>
+
+            <!-- Dedicated Layer Quick Buttons for Selected Object -->
+            <div class="layer-quick-bar">
+              <span class="layer-quick-label">
+                <img src="icons/mc/painting.png" class="mc-icon" style="width: 14px; height: 14px;" alt="">
+                <span>Шар:</span>
+              </span>
+              <div class="layer-quick-actions">
+                <button type="button" class="tool-btn layer-action-btn" id="btn-layer-top" title="На самий верхній шар (На передній план)"><span>▲▲ Верх</span></button>
+                <button type="button" class="tool-btn layer-action-btn" id="btn-layer-up" title="Підняти на один шар вище"><span>▲ Вище</span></button>
+                <button type="button" class="tool-btn layer-action-btn" id="btn-layer-down" title="Опустити на один шар нижче"><span>▼ Нижче</span></button>
+                <button type="button" class="tool-btn layer-action-btn" id="btn-layer-bottom" title="На самий нижній шар (На задній план)"><span>▼▼ Низ</span></button>
+              </div>
+            </div>
+
+            <div class="object-list" id="inspector-object-list" style="margin-top: 4px;">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- TAB 3: MAP SETTINGS -->
+          <div class="panel-tab-content" id="tab-settings">
+            <div class="form-group">
+              <label class="form-label"><span>Назва мапи</span></label>
+              <input type="text" id="setting-map-name" class="form-input" value="PMZ Server Map">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                <span>Зсув спавну (Верхній лівий кут)</span>
+              </label>
+              <div style="display: flex; gap: 8px;">
+                <div style="flex: 1;">
+                  <span style="font-size: 11px; color: var(--text-muted);">Початковий X:</span>
+                  <input type="number" id="setting-origin-x" class="form-input" value="-9728">
+                </div>
+                <div style="flex: 1;">
+                  <span style="font-size: 11px; color: var(--text-muted);">Початковий Z:</span>
+                  <input type="number" id="setting-origin-z" class="form-input" value="-5632">
+                </div>
+              </div>
+              <small style="color: var(--text-muted); font-size: 11px; margin-top: 4px;">
+                Для мапи "2026-04-03_18.19.23_x-9728_z-5632.png" зсув: X=-9728, Z=-5632.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label"><span>Відображення на мапі</span></label>
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer;">
+                <input type="checkbox" id="setting-show-labels" checked>
+                <span>Показувати назви</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer;">
+                <input type="checkbox" id="setting-show-zones" checked>
+                <span>Показувати зони</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer;">
+                <input type="checkbox" id="setting-show-markers" checked>
+                <span>Показувати мітки</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer;">
+                <input type="checkbox" id="setting-chunk-grid">
+                <span>Сітка чанків 16x16</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer;">
+                <input type="checkbox" id="setting-label-shadow" checked>
+                <span>Тінь на текстах</span>
+              </label>
+            </div>
+
+            <div class="form-group" style="margin-top: 10px;">
+              <button class="tool-btn" id="btn-load-custom-map" style="width: 100%; justify-content: center;">
+                <img src="icons/mc/painting.png" class="mc-icon" alt="">
+                <span>Завантажити іншу мапу (PNG/JPG)</span>
+              </button>
+            </div>
+
+            <div class="form-group">
+              <button class="tool-btn btn-danger" id="btn-reset-map-settings" style="width: 100%; justify-content: center;">
+                <img src="icons/mc/clock.png" class="mc-icon" alt="">
+                <span>Скинути всі зміни до початкових</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Bottom HUD: Coordinates & Zoom Controls -->
+      <div id="bottom-hud">
+        <div class="hud-coord" id="hud-coordinates">
+          <img src="icons/mc/compass.png" class="mc-icon" alt="">
+          <span>X: 0</span>
+          <span>|</span>
+          <span>Z: 0</span>
+        </div>
+        <div class="hud-zoom-controls">
+          <button class="hud-btn" id="btn-zoom-out" title="Віддалити (-)">−</button>
+          <span class="hud-zoom-val" id="hud-zoom-text">100%</span>
+          <button class="hud-btn" id="btn-zoom-in" title="Наблизити (+)">+</button>
+          <button class="hud-btn" id="btn-zoom-fit" title="Вся карта">
+            <img src="icons/mc/compass.png" class="mc-icon" alt="" style="margin:0;">
+          </button>
+          <button class="hud-btn" id="btn-zoom-center" title="Центр (0, 0)">
+            <img src="icons/mc/target.png" class="mc-icon" alt="" style="margin:0;">
+          </button>
+        </div>
+      </div>
+
+      <!-- Minimap Navigator (Bottom Right) -->
+      <div id="minimap-box" title="Міні-карта (Натисніть для переходу)">
+        <canvas id="minimapCanvas"></canvas>
+        <button id="minimap-toggle" title="Згорнути">_</button>
+      </div>
+
+      <!-- View Mode Info Card (Shown on click) -->
+      <div id="info-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+          <div class="info-card-title" id="info-card-title">Назва локації</div>
+          <button class="panel-close-btn" id="info-card-close" style="font-size: 14px;">✕</button>
+        </div>
+        <div class="info-card-coords" id="info-card-coords">X: 0, Z: 0</div>
+        <div id="info-card-link-container">
+          <a href="#" target="_self" class="info-card-link-btn tool-btn btn-primary" id="info-card-link-btn">
+            <img src="icons/mc/knowledge_book.png" class="mc-icon" alt="">
+            <span id="info-card-link-text">Читати статтю у Wiki</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="file-import-json" accept=".json" style="display:none;">
+    <input type="file" id="file-import-zone" accept=".json" style="display:none;" multiple>
+    <input type="file" id="file-import-image" accept="image/png,image/jpeg,image/webp,.pmzmap" style="display:none;">
+    <input type="file" id="file-custom-icon" accept="image/*" style="display:none;">
+
+    <!-- Modal: Export Full PNG Options -->
+    <div class="modal-overlay" id="modal-export">
+      <div class="modal-box">
+        <div class="modal-header">
+          <div class="modal-title">Експорт мапи у PNG</div>
+          <button class="panel-close-btn" id="modal-export-close">✕</button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size: 13px; color: var(--text-muted);">
+            Оберіть якість та роздільну здатність для збереження зображення мапи разом з усіма зонами, назвами та позначками:
+          </p>
+
+          <div class="form-group">
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
+              <input type="radio" name="export-scale" value="1.0" checked>
+              <span><b>100% Оригінальна якість</b> (Повний розмір ~14848x11776, максимальна деталізація)</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
+              <input type="radio" name="export-scale" value="0.5">
+              <span><b>50% Висока якість</b> (~7424x5888, швидкий рендер)</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
+              <input type="radio" name="export-scale" value="0.25">
+              <span><b>25% Компактний розмір</b> (~3712x2944)</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer;">
+              <input type="radio" name="export-scale" value="viewport">
+              <span><b>Поточний екран</b> (Знімок того, що ви зараз бачите)</span>
+            </label>
+          </div>
+
+          <div id="export-progress" style="display: none; text-align: center; color: var(--accent-gold); font-size: 13px;">
+            ⏳ Генерація зображення... Будь ласка, зачекайте кілька секунд.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="tool-btn" id="btn-cancel-export"><span>Скасувати</span></button>
+          <button class="tool-btn btn-primary" id="btn-confirm-export"><span>Завантажити PNG</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Help & Shortcuts -->
+    <div class="modal-overlay" id="modal-help">
+      <div class="modal-box">
+        <div class="modal-header">
+          <div class="modal-title">Довідка та гарячі клавіші</div>
+          <button class="panel-close-btn" id="modal-help-close">✕</button>
+        </div>
+        <div class="modal-body" style="font-size: 13px; line-height: 1.6;">
+          <h4 style="color: var(--accent-gold);">Керування картою:</h4>
+          <ul style="padding-left: 20px;">
+            <li><b>Перетягування мапи:</b> Затисніть ліву кнопку миші (або пробіл + миша) і тягніть</li>
+            <li><b>Масштабування:</b> Коліщатко миші або клавіші <code>+</code> / <code>-</code></li>
+            <li><b>Перемикання режимів:</b> Клавіша <code>Tab</code></li>
+            <li><b>Швидкий пошук:</b> <code>Ctrl + F</code></li>
+            <li><b>Шари та рівні зуму (LoD):</b> Клавіша <code>L</code></li>
+          </ul>
+
+          <h4 style="color: var(--accent-gold); margin-top: 10px;">Інструменти редагування:</h4>
+          <ul style="padding-left: 20px;">
+            <li><code>V</code> — Вибір та переміщення об'єктів (<code>Shift + Клік</code> для виділення кількох)</li>
+            <li><code>M</code> — Додавання нової точки/мітки</li>
+            <li><code>P</code> — <b>Піксельна зона (<img src="icons/mc/shears.png" class="mc-icon" alt="">)</b>: контур ведеться блоками без косих ліній</li>
+            <li><code>B</code> — Попіксельний пензель для малювання зони</li>
+            <li><code>E</code> — Гумка для стирання пікселів з зони</li>
+            <li><code>Shift + M</code> — Об'єднати виділені зони зі спільними межами</li>
+            <li><b><img src="icons/mc/stonecutter.png" class="mc-icon" alt=""> Кнопка «Пікселізувати»:</b> в Інспекторі для перетворення будь-яких косих векторних ліній на чисті блоки</li>
+            <li><code>G</code> — Увімкнути/вимкнути сітку чанків 16x16</li>
+            <li><code>Ctrl + Z</code> — Скасувати дію</li>
+            <li><code>Ctrl + Y</code> — Повторити дію</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button class="tool-btn btn-primary" id="btn-close-help"><span>Зрозуміло</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Move Zone / Object -->
+    <div class="modal-overlay" id="modal-move">
+      <div class="modal-box" style="max-width: 440px;">
+        <div class="modal-header">
+          <div class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+            <img src="icons/mc/compass.png" class="mc-icon" alt="">
+            <span>Переміщення зони</span>
+          </div>
+          <button class="panel-close-btn" id="modal-move-close">✕</button>
+        </div>
+        <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px;">
+          <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0;">
+            Оберіть зручний спосіб переміщення зони: клацніть нову точку на карті, вкажіть зсув у блоках або точні координати.
+          </p>
+
+          <!-- Way 1: Pick on Map -->
+          <button class="tool-btn btn-primary" id="btn-move-pick-map" style="width: 100%; justify-content: center; padding: 6px 12px 10px; font-size: 13px;">
+            <img src="icons/mc/target.png" class="mc-icon" alt="">
+            <span>Вказати нове місце кліком на карті</span>
+          </button>
+
+          <div class="dropdown-divider" style="margin: 0;"></div>
+
+          <!-- Way 2: Nudge by delta blocks -->
+          <div class="form-group">
+            <label class="form-label"><span>Зсув у блоках (ΔX / ΔZ)</span></label>
+            <div style="display: flex; gap: 8px;">
+              <input type="number" id="move-delta-x" class="form-input" style="flex: 1;" placeholder="ΔX (блоки)" value="0">
+              <input type="number" id="move-delta-z" class="form-input" style="flex: 1;" placeholder="ΔZ (блоки)" value="0">
+            </div>
+            <!-- Quick preset buttons -->
+            <div style="display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap;">
+              <button type="button" class="tool-btn move-quick-btn" data-dx="-16" data-dz="0">◀ -16 (Захід)</button>
+              <button type="button" class="tool-btn move-quick-btn" data-dx="16" data-dz="0">▶ +16 (Схід)</button>
+              <button type="button" class="tool-btn move-quick-btn" data-dx="0" data-dz="-16">▲ -16 (Північ)</button>
+              <button type="button" class="tool-btn move-quick-btn" data-dx="0" data-dz="16">▼ +16 (Південь)</button>
+            </div>
+          </div>
+
+          <div class="dropdown-divider" style="margin: 0;"></div>
+
+          <!-- Way 3: Target Minecraft Coordinates -->
+          <div class="form-group">
+            <label class="form-label"><span>Точні цільові координати Minecraft (X / Z)</span></label>
+            <div style="display: flex; gap: 8px;">
+              <input type="number" id="move-target-x" class="form-input" style="flex: 1;" placeholder="Цільовий X">
+              <input type="number" id="move-target-z" class="form-input" style="flex: 1;" placeholder="Цільовий Z">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="tool-btn" id="btn-cancel-move"><span>Скасувати</span></button>
+          <button class="tool-btn btn-primary" id="btn-confirm-move"><span>Застосувати</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+  </div>
+
+  <!-- Load Wiki pages dynamically if available -->
+  <script src="../pages_data.js"></script>
+  <!-- Load Embedded Offline Assets (Prevents Canvas Tainting on file://) -->
+  <script src="map_assets.js"></script>
+  <!-- Load Saved Base Map Data (Auto-loaded on startup & reload) -->
+  <script src="base_map_data.js"></script>
+  <!-- Load Base Tiles Manifest (Dynamic map dimensions & tile size) -->
+  <script src="tiles_manifest.js"></script>
+  <!-- Load Main Map Engine -->
+  <script src="map.js"></script>
+</body>
+</html>

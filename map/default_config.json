@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "mapName": "PMZ Server Map",
+  "baseImage": "overview.png",
+  "tileSource": "tiles/tile_{col}_{row}.png",
+  "tileWidth": 512,
+  "tileHeight": 512,
+  "mapWidth": 14848,
+  "mapHeight": 11776,
+  "originX": -9728,
+  "originZ": -5632,
+  "defaultView": {
+    "x": 9300,
+    "y": 5600,
+    "zoom": 0.55
+  },
+  "settings": {
+    "chunkGrid": false,
+    "showLabels": true,
+    "showZones": true,
+    "showMarkers": true,
+    "fontFamily": "MinecraftSeven",
+    "fontSize": 14,
+    "labelShadow": true
+  },
+  "markers": [],
+  "zones": []
+}

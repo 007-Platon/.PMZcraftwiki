@@ -1,0 +1,964 @@
+﻿{
+    "version":  2,
+    "mapName":  "PMZ Server Map (Full Port)",
+    "baseImage":  "overview.png",
+    "tileSource":  "tiles/tile_{col}_{row}.png",
+    "tileWidth":  512,
+    "tileHeight":  512,
+    "mapWidth":  14848,
+    "mapHeight":  11776,
+    "originX":  -9728,
+    "originZ":  -5632,
+    "defaultView":  {
+                        "x":  9408,
+                        "y":  5648,
+                        "zoom":  0.55
+                    },
+    "settings":  {
+                     "chunkGrid":  true,
+                     "showLabels":  true,
+                     "showZones":  true,
+                     "showMarkers":  true,
+                     "fontFamily":  "MinecraftSeven",
+                     "fontSize":  14,
+                     "labelShadow":  true
+                 },
+    "markers":  [
+                    {
+                        "id":  "m-spawn",
+                        "name":  "Спавн",
+                        "x":  9712,
+                        "y":  5760,
+                        "icon":  "point",
+                        "color":  "#e74c3c",
+                        "fontSize":  18,
+                        "link":  "",
+                        "tier":  "state",
+                        "alwaysVisible":  true
+                    },
+                    {
+                        "id":  "m-pmz-city",
+                        "name":  "Місто ПМЗ (PMZ city)",
+                        "x":  9952,
+                        "y":  5712,
+                        "icon":  "point",
+                        "color":  "#3498db",
+                        "fontSize":  16,
+                        "link":  "",
+                        "tier":  "state",
+                        "alwaysVisible":  true
+                    },
+                    {
+                        "id":  "m-new-pmz",
+                        "name":  "Новий ПМЗ",
+                        "x":  9856,
+                        "y":  5840,
+                        "icon":  "point",
+                        "color":  "#95a5a6",
+                        "fontSize":  16,
+                        "link":  "",
+                        "tier":  "city",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-gottland",
+                        "name":  "GottLand (План Татона)",
+                        "x":  9072,
+                        "y":  5744,
+                        "icon":  "icons/GottLand.png",
+                        "color":  "#9b59b6",
+                        "fontSize":  18,
+                        "link":  "Location\\Gottland.md",
+                        "tier":  "province",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-honey",
+                        "name":  "Honeyby",
+                        "x":  9248,
+                        "y":  5536,
+                        "icon":  "icons/Honeyby.png",
+                        "color":  "#f1c40f",
+                        "fontSize":  16,
+                        "link":  "",
+                        "tier":  "city",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-gottland"
+                    },
+                    {
+                        "id":  "m-magic",
+                        "name":  "Magic Village",
+                        "x":  9360,
+                        "y":  5440,
+                        "icon":  "icons/MagicVillage.png",
+                        "color":  "#9b59b6",
+                        "fontSize":  16,
+                        "link":  "Location\\Magic Village.md",
+                        "tier":  "city",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-gottland"
+                    },
+                    {
+                        "id":  "m-mud",
+                        "name":  "Mudchester",
+                        "x":  9360,
+                        "y":  5344,
+                        "icon":  "icons/Mudchester.png",
+                        "color":  "#b9770e",
+                        "fontSize":  16,
+                        "link":  "Location\\MudChester.md",
+                        "tier":  "city",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-gottland"
+                    },
+                    {
+                        "id":  "m-zoryan",
+                        "name":  "Зорян",
+                        "x":  9312,
+                        "y":  5664,
+                        "icon":  "icons/ZoryanFlag.png",
+                        "color":  "#3498db",
+                        "fontSize":  16,
+                        "link":  "",
+                        "tier":  "state",
+                        "alwaysVisible":  true,
+                        "isIndependent":  true
+                    },
+                    {
+                        "id":  "m-selomisk",
+                        "name":  "Село міського типу",
+                        "x":  8640,
+                        "y":  5888,
+                        "icon":  "icons/SeloMiskTypu.png",
+                        "color":  "#2ecc71",
+                        "fontSize":  16,
+                        "link":  "",
+                        "tier":  "city",
+                        "alwaysVisible":  false,
+                        "isIndependent":  true
+                    },
+                    {
+                        "id":  "m-prdnr",
+                        "name":  "ПРДНР",
+                        "x":  7776,
+                        "y":  6224,
+                        "icon":  "icons/PRDNR.png",
+                        "color":  "#e91e63",
+                        "fontSize":  16,
+                        "link":  "",
+                        "tier":  "state",
+                        "alwaysVisible":  true,
+                        "isIndependent":  true
+                    },
+                    {
+                        "id":  "m-saint",
+                        "name":  "Saint Nicolasburg",
+                        "x":  10016,
+                        "y":  5136,
+                        "icon":  "point",
+                        "color":  "#00bcd4",
+                        "fontSize":  16,
+                        "link":  "",
+                        "tier":  "city",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-misha",
+                        "name":  "Misha Town",
+                        "x":  9536,
+                        "y":  5600,
+                        "icon":  "point",
+                        "color":  "#27ae60",
+                        "fontSize":  14,
+                        "link":  "",
+                        "tier":  "city",
+                        "alwaysVisible":  false,
+                        "isIndependent":  true
+                    },
+                    {
+                        "id":  "m-japan",
+                        "name":  "Japan Village",
+                        "x":  9696,
+                        "y":  5584,
+                        "icon":  "point",
+                        "color":  "#e67e22",
+                        "fontSize":  14,
+                        "link":  "",
+                        "tier":  "city",
+                        "alwaysVisible":  false,
+                        "isIndependent":  true
+                    },
+                    {
+                        "id":  "m-light",
+                        "name":  "Маяк (Lighthouse)",
+                        "x":  9600,
+                        "y":  5440,
+                        "icon":  "point",
+                        "color":  "#f39c12",
+                        "fontSize":  14,
+                        "link":  "",
+                        "tier":  "district",
+                        "alwaysVisible":  false
+                    },
+                    {
+                        "id":  "m-hidden",
+                        "name":  "Сховане в темноті",
+                        "x":  9376,
+                        "y":  5584,
+                        "icon":  "point",
+                        "color":  "#8e44ad",
+                        "fontSize":  13,
+                        "link":  "Location\\Hidden in the Dark.md",
+                        "tier":  "district",
+                        "alwaysVisible":  false
+                    },
+                    {
+                        "id":  "m-epstein",
+                        "name":  "Epstein Island",
+                        "x":  9184,
+                        "y":  6192,
+                        "icon":  "point",
+                        "color":  "#e74c3c",
+                        "fontSize":  13,
+                        "link":  "",
+                        "tier":  "district",
+                        "alwaysVisible":  false,
+                        "isIndependent":  true
+                    },
+                    {
+                        "id":  "m-sakura",
+                        "name":  "Село Сакури",
+                        "x":  9344,
+                        "y":  5776,
+                        "icon":  "point",
+                        "color":  "#fd79a8",
+                        "fontSize":  14,
+                        "link":  "",
+                        "tier":  "city",
+                        "alwaysVisible":  false,
+                        "isIndependent":  true
+                    },
+                    {
+                        "id":  "m-matviy",
+                        "name":  "База Матвія",
+                        "x":  9232,
+                        "y":  5456,
+                        "icon":  "point",
+                        "color":  "#0984e3",
+                        "fontSize":  13,
+                        "link":  "",
+                        "tier":  "district",
+                        "alwaysVisible":  false,
+                        "isIndependent":  true
+                    },
+                    {
+                        "id":  "m-yaroslav",
+                        "name":  "Землі Ярослава",
+                        "x":  9120,
+                        "y":  5488,
+                        "icon":  "point",
+                        "color":  "#00cec9",
+                        "fontSize":  13,
+                        "link":  "",
+                        "tier":  "province",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-light-west",
+                        "name":  "Маяк",
+                        "x":  8416,
+                        "y":  5760,
+                        "icon":  "point",
+                        "color":  "#f39c12",
+                        "fontSize":  13,
+                        "link":  "",
+                        "tier":  "district",
+                        "alwaysVisible":  false
+                    },
+                    {
+                        "id":  "m-old-platon",
+                        "name":  "Старий дім Платона",
+                        "x":  10000,
+                        "y":  5728,
+                        "icon":  "point",
+                        "color":  "#e74c3c",
+                        "fontSize":  12,
+                        "link":  "",
+                        "tier":  "house",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-castle-platon",
+                        "name":  "Заброшений замок Платона",
+                        "x":  10048,
+                        "y":  5792,
+                        "icon":  "point",
+                        "color":  "#e74c3c",
+                        "fontSize":  12,
+                        "link":  "",
+                        "tier":  "house",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-brewery",
+                        "name":  "Пивоварня ПМЗ",
+                        "x":  9952,
+                        "y":  5744,
+                        "icon":  "point",
+                        "color":  "#d35400",
+                        "fontSize":  12,
+                        "link":  "",
+                        "tier":  "house",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-casino",
+                        "name":  "Казино Інджея",
+                        "x":  10016,
+                        "y":  5728,
+                        "icon":  "point",
+                        "color":  "#f1c40f",
+                        "fontSize":  12,
+                        "link":  "",
+                        "tier":  "house",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-kokosa",
+                        "name":  "Дім Кокоси Про",
+                        "x":  9984,
+                        "y":  5728,
+                        "icon":  "point",
+                        "color":  "#1abc9c",
+                        "fontSize":  12,
+                        "link":  "",
+                        "tier":  "house",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-nikolenko",
+                        "name":  "Дім Ніколенка",
+                        "x":  10016,
+                        "y":  5712,
+                        "icon":  "point",
+                        "color":  "#3498db",
+                        "fontSize":  12,
+                        "link":  "",
+                        "tier":  "house",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-martian",
+                        "name":  "Дім Martian",
+                        "x":  10032,
+                        "y":  5680,
+                        "icon":  "point",
+                        "color":  "#9b59b6",
+                        "fontSize":  12,
+                        "link":  "",
+                        "tier":  "house",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-stable",
+                        "name":  "Стара конюшня",
+                        "x":  9936,
+                        "y":  5760,
+                        "icon":  "point",
+                        "color":  "#795548",
+                        "fontSize":  12,
+                        "link":  "",
+                        "tier":  "house",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-animal-farm",
+                        "name":  "Ферми тварин",
+                        "x":  9984,
+                        "y":  5664,
+                        "icon":  "point",
+                        "color":  "#8bc34a",
+                        "fontSize":  12,
+                        "link":  "",
+                        "tier":  "house",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-ini",
+                        "name":  "Дім Іні",
+                        "x":  10000,
+                        "y":  5760,
+                        "icon":  "point",
+                        "color":  "#673ab7",
+                        "fontSize":  12,
+                        "link":  "",
+                        "tier":  "house",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-deni",
+                        "name":  "Дім Дені",
+                        "x":  9984,
+                        "y":  5808,
+                        "icon":  "point",
+                        "color":  "#ff5722",
+                        "fontSize":  12,
+                        "link":  "",
+                        "tier":  "house",
+                        "alwaysVisible":  false,
+                        "parentId":  "m-pmz-city"
+                    },
+                    {
+                        "id":  "m-scene",
+                        "name":  "Сцена",
+                        "x":  9952,
+                        "y":  5808,
+                        "icon":  "point",
+                        "color":  "#e91e63",
+                        "fontSize":  12,
+                        "link":  "",
+                        "tier":  "district",
+                        "alwaysVisible":  false
+                    }
+                ],
+    "zones":  [
+                  {
+                      "id":  "z-platon",
+                      "name":  "Зайнята територія Платоном",
+                      "fillColor":  "#95a5a6",
+                      "opacity":  0.28,
+                      "borderColor":  "#bdc3c7",
+                      "borderWidth":  2,
+                      "fontSize":  16,
+                      "textColor":  "#ffffff",
+                      "link":  "",
+                      "points":  [
+                                     {
+                                         "x":  8640,
+                                         "y":  5120
+                                     },
+                                     {
+                                         "x":  9024,
+                                         "y":  5120
+                                     },
+                                     {
+                                         "x":  9024,
+                                         "y":  5312
+                                     },
+                                     {
+                                         "x":  9312,
+                                         "y":  5312
+                                     },
+                                     {
+                                         "x":  9312,
+                                         "y":  5472
+                                     },
+                                     {
+                                         "x":  9088,
+                                         "y":  5472
+                                     },
+                                     {
+                                         "x":  9088,
+                                         "y":  5664
+                                     },
+                                     {
+                                         "x":  8864,
+                                         "y":  5664
+                                     },
+                                     {
+                                         "x":  8864,
+                                         "y":  5824
+                                     },
+                                     {
+                                         "x":  8544,
+                                         "y":  5824
+                                     },
+                                     {
+                                         "x":  8544,
+                                         "y":  5600
+                                     },
+                                     {
+                                         "x":  8640,
+                                         "y":  5600
+                                     }
+                                 ],
+                      "labelPos":  {
+                                       "x":  8848,
+                                       "y":  5600
+                                   },
+                      "tier":  "province",
+                      "alwaysVisible":  false
+                  },
+                  {
+                      "id":  "z-gottland",
+                      "name":  "GottLand (План Татона)",
+                      "fillColor":  "#8e44ad",
+                      "opacity":  0.35,
+                      "borderColor":  "#9b59b6",
+                      "borderWidth":  2,
+                      "fontSize":  16,
+                      "textColor":  "#ffffff",
+                      "link":  "Location\\Gottland.md",
+                      "points":  [
+                                     {
+                                         "x":  8992,
+                                         "y":  5696
+                                     },
+                                     {
+                                         "x":  9184,
+                                         "y":  5696
+                                     },
+                                     {
+                                         "x":  9248,
+                                         "y":  5744
+                                     },
+                                     {
+                                         "x":  9248,
+                                         "y":  5840
+                                     },
+                                     {
+                                         "x":  9136,
+                                         "y":  5904
+                                     },
+                                     {
+                                         "x":  9024,
+                                         "y":  5904
+                                     },
+                                     {
+                                         "x":  8960,
+                                         "y":  5808
+                                     }
+                                 ],
+                      "labelPos":  {
+                                       "x":  9104,
+                                       "y":  5760
+                                   },
+                      "tier":  "province",
+                      "alwaysVisible":  false,
+                      "icon":  "icons/GottLand.png"
+                  },
+                  {
+                      "id":  "z-honey",
+                      "name":  "Honeyby",
+                      "fillColor":  "#d35400",
+                      "opacity":  0.35,
+                      "borderColor":  "#e67e22",
+                      "borderWidth":  2,
+                      "fontSize":  15,
+                      "textColor":  "#ffffff",
+                      "link":  "",
+                      "points":  [
+                                     {
+                                         "x":  9184,
+                                         "y":  5488
+                                     },
+                                     {
+                                         "x":  9328,
+                                         "y":  5488
+                                     },
+                                     {
+                                         "x":  9360,
+                                         "y":  5568
+                                     },
+                                     {
+                                         "x":  9312,
+                                         "y":  5632
+                                     },
+                                     {
+                                         "x":  9184,
+                                         "y":  5632
+                                     },
+                                     {
+                                         "x":  9152,
+                                         "y":  5552
+                                     }
+                                 ],
+                      "labelPos":  {
+                                       "x":  9264,
+                                       "y":  5552
+                                   },
+                      "tier":  "city",
+                      "alwaysVisible":  false,
+                      "parentId":  "z-gottland",
+                      "icon":  "icons/Honeyby.png"
+                  },
+                  {
+                      "id":  "z-magic",
+                      "name":  "Magic Village",
+                      "fillColor":  "#6c5ce7",
+                      "opacity":  0.35,
+                      "borderColor":  "#a29bfe",
+                      "borderWidth":  2,
+                      "fontSize":  15,
+                      "textColor":  "#ffffff",
+                      "link":  "Location\\Magic Village.md",
+                      "points":  [
+                                     {
+                                         "x":  9312,
+                                         "y":  5408
+                                     },
+                                     {
+                                         "x":  9440,
+                                         "y":  5408
+                                     },
+                                     {
+                                         "x":  9440,
+                                         "y":  5520
+                                     },
+                                     {
+                                         "x":  9312,
+                                         "y":  5520
+                                     }
+                                 ],
+                      "labelPos":  {
+                                       "x":  9344,
+                                       "y":  5504
+                                   },
+                      "tier":  "city",
+                      "alwaysVisible":  false,
+                      "parentId":  "z-gottland",
+                      "icon":  "icons/MagicVillage.png"
+                  },
+                  {
+                      "id":  "z-mud",
+                      "name":  "Mudchester",
+                      "fillColor":  "#5c3d2e",
+                      "opacity":  0.40,
+                      "borderColor":  "#8d6e63",
+                      "borderWidth":  2,
+                      "fontSize":  15,
+                      "textColor":  "#ffffff",
+                      "link":  "Location\\MudChester.md",
+                      "points":  [
+                                     {
+                                         "x":  9296,
+                                         "y":  5312
+                                     },
+                                     {
+                                         "x":  9424,
+                                         "y":  5312
+                                     },
+                                     {
+                                         "x":  9424,
+                                         "y":  5408
+                                     },
+                                     {
+                                         "x":  9296,
+                                         "y":  5408
+                                     }
+                                 ],
+                      "labelPos":  {
+                                       "x":  9344,
+                                       "y":  5392
+                                   },
+                      "tier":  "city",
+                      "alwaysVisible":  false,
+                      "parentId":  "z-gottland",
+                      "icon":  "icons/Mudchester.png"
+                  },
+                  {
+                      "id":  "z-zoryan",
+                      "name":  "Королівство Зорян",
+                      "fillColor":  "#34495e",
+                      "opacity":  0.38,
+                      "borderColor":  "#5dade2",
+                      "borderWidth":  2,
+                      "fontSize":  15,
+                      "textColor":  "#ffffff",
+                      "link":  "",
+                      "points":  [
+                                     {
+                                         "x":  9360,
+                                         "y":  5520
+                                     },
+                                     {
+                                         "x":  9488,
+                                         "y":  5520
+                                     },
+                                     {
+                                         "x":  9472,
+                                         "y":  5680
+                                     },
+                                     {
+                                         "x":  9392,
+                                         "y":  5680
+                                     },
+                                     {
+                                         "x":  9360,
+                                         "y":  5600
+                                     }
+                                 ],
+                      "labelPos":  {
+                                       "x":  9424,
+                                       "y":  5504
+                                   },
+                      "tier":  "state",
+                      "alwaysVisible":  false,
+                      "isIndependent":  true,
+                      "icon":  "icons/ZoryanFlag.png"
+                  },
+                  {
+                      "id":  "z-spawn",
+                      "name":  "Спавн",
+                      "fillColor":  "#c0392b",
+                      "opacity":  0.35,
+                      "borderColor":  "#e74c3c",
+                      "borderWidth":  2,
+                      "fontSize":  16,
+                      "textColor":  "#ffffff",
+                      "link":  "",
+                      "points":  [
+                                     {
+                                         "x":  9520,
+                                         "y":  5648
+                                     },
+                                     {
+                                         "x":  9744,
+                                         "y":  5648
+                                     },
+                                     {
+                                         "x":  9744,
+                                         "y":  5824
+                                     },
+                                     {
+                                         "x":  9520,
+                                         "y":  5824
+                                     }
+                                 ],
+                      "labelPos":  {
+                                       "x":  9712,
+                                       "y":  5760
+                                   },
+                      "tier":  "state",
+                      "alwaysVisible":  true
+                  },
+                  {
+                      "id":  "z-farm-zone",
+                      "name":  "(Стара) Зона ферм",
+                      "fillColor":  "#b7950b",
+                      "opacity":  0.35,
+                      "borderColor":  "#d4ac0d",
+                      "borderWidth":  2,
+                      "fontSize":  16,
+                      "textColor":  "#ffffff",
+                      "link":  "",
+                      "points":  [
+                                     {
+                                         "x":  9472,
+                                         "y":  5856
+                                     },
+                                     {
+                                         "x":  9856,
+                                         "y":  5856
+                                     },
+                                     {
+                                         "x":  9856,
+                                         "y":  6064
+                                     },
+                                     {
+                                         "x":  9472,
+                                         "y":  6064
+                                     }
+                                 ],
+                      "labelPos":  {
+                                       "x":  9648,
+                                       "y":  5920
+                                   },
+                      "tier":  "district",
+                      "alwaysVisible":  false
+                  },
+                  {
+                      "id":  "z-new-pmz",
+                      "name":  "Новий ПМЗ",
+                      "fillColor":  "#7f8c8d",
+                      "opacity":  0.28,
+                      "borderColor":  "#95a5a6",
+                      "borderWidth":  2,
+                      "fontSize":  15,
+                      "textColor":  "#ffffff",
+                      "link":  "",
+                      "points":  [
+                                     {
+                                         "x":  9760,
+                                         "y":  5728
+                                     },
+                                     {
+                                         "x":  10048,
+                                         "y":  5728
+                                     },
+                                     {
+                                         "x":  10048,
+                                         "y":  5936
+                                     },
+                                     {
+                                         "x":  9760,
+                                         "y":  5936
+                                     }
+                                 ],
+                      "labelPos":  {
+                                       "x":  9856,
+                                       "y":  5840
+                                   },
+                      "tier":  "city",
+                      "alwaysVisible":  false
+                  },
+                  {
+                      "id":  "z-saint",
+                      "name":  "Saint Nicolasburg",
+                      "fillColor":  "#16a085",
+                      "opacity":  0.30,
+                      "borderColor":  "#1abc9c",
+                      "borderWidth":  2,
+                      "fontSize":  16,
+                      "textColor":  "#ffffff",
+                      "link":  "",
+                      "points":  [
+                                     {
+                                         "x":  9856,
+                                         "y":  4992
+                                     },
+                                     {
+                                         "x":  10176,
+                                         "y":  4992
+                                     },
+                                     {
+                                         "x":  10176,
+                                         "y":  5280
+                                     },
+                                     {
+                                         "x":  9856,
+                                         "y":  5280
+                                     }
+                                 ],
+                      "labelPos":  {
+                                       "x":  10016,
+                                       "y":  5136
+                                   },
+                      "tier":  "city",
+                      "alwaysVisible":  false
+                  },
+                  {
+                      "id":  "z-logora",
+                      "name":  "Логора",
+                      "fillColor":  "#827717",
+                      "opacity":  0.35,
+                      "borderColor":  "#9e9d24",
+                      "borderWidth":  2,
+                      "fontSize":  15,
+                      "textColor":  "#ffffff",
+                      "link":  "",
+                      "points":  [
+                                     {
+                                         "x":  8992,
+                                         "y":  5872
+                                     },
+                                     {
+                                         "x":  9184,
+                                         "y":  5872
+                                     },
+                                     {
+                                         "x":  9152,
+                                         "y":  6000
+                                     },
+                                     {
+                                         "x":  8960,
+                                         "y":  6000
+                                     }
+                                 ],
+                      "labelPos":  {
+                                       "x":  9072,
+                                       "y":  5920
+                                   },
+                      "tier":  "city",
+                      "alwaysVisible":  false
+                  },
+                  {
+                      "id":  "z-selomisk",
+                      "name":  "Село міського типу",
+                      "fillColor":  "#27ae60",
+                      "opacity":  0.35,
+                      "borderColor":  "#2ecc71",
+                      "borderWidth":  2,
+                      "fontSize":  15,
+                      "textColor":  "#ffffff",
+                      "link":  "",
+                      "points":  [
+                                     {
+                                         "x":  8528,
+                                         "y":  5824
+                                     },
+                                     {
+                                         "x":  8784,
+                                         "y":  5824
+                                     },
+                                     {
+                                         "x":  8784,
+                                         "y":  6016
+                                     },
+                                     {
+                                         "x":  8528,
+                                         "y":  6016
+                                     }
+                                 ],
+                      "labelPos":  {
+                                       "x":  8640,
+                                       "y":  5920
+                                   },
+                      "tier":  "city",
+                      "alwaysVisible":  false,
+                      "isIndependent":  true,
+                      "icon":  "icons/SeloMiskTypu.png"
+                  },
+                  {
+                      "id":  "z-prdnr",
+                      "name":  "ПРДНР",
+                      "fillColor":  "#d81b60",
+                      "opacity":  0.35,
+                      "borderColor":  "#e91e63",
+                      "borderWidth":  2,
+                      "fontSize":  16,
+                      "textColor":  "#ffffff",
+                      "link":  "",
+                      "points":  [
+                                     {
+                                         "x":  7648,
+                                         "y":  6128
+                                     },
+                                     {
+                                         "x":  7952,
+                                         "y":  6128
+                                     },
+                                     {
+                                         "x":  7952,
+                                         "y":  6368
+                                     },
+                                     {
+                                         "x":  7648,
+                                         "y":  6368
+                                     }
+                                 ],
+                      "labelPos":  {
+                                       "x":  7808,
+                                       "y":  6240
+                                   },
+                      "tier":  "state",
+                      "alwaysVisible":  false,
+                      "isIndependent":  true,
+                      "icon":  "icons/PRDNR.png"
+                  }
+              ]
+}
