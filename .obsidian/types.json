@@ -4,6 +4,7 @@
     "cssclasses": "multitext",
     "tags": "tags",
     "residents": "multitext",
-    "base": "multitext"
+    "base": "multitext",
+    "owner": "multitext"
   }
 }

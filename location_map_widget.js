@@ -62,10 +62,15 @@
 
   function normalizeIconPath(icon) {
     if (!icon) return '';
-    if (icon === 'icons/HoneyVillage1.png') return 'icons/Honeyby.png';
-    if (icon === 'icons/MagicVillage1.png') return 'icons/MagicVillage.png';
-    if (icon === 'icons/MudVillage1.png') return 'icons/Mudchester.png';
-    return icon;
+    var s = String(icon).trim().replace(/\\/g, '/');
+    if (s === 'point' || s === 'star') return s;
+    if (/^(https?:|data:)/i.test(s)) return s;
+    s = s.replace(/^\.\.\//, '').replace(/^\/+/, '');
+    if (s === 'icons/HoneyVillage1.png' || s === 'map/icons/HoneyVillage1.png') return 'images/banners/Honeyby.png';
+    if (s === 'icons/MagicVillage1.png' || s === 'map/icons/MagicVillage1.png') return 'images/banners/MagicVillage.png';
+    if (s === 'icons/MudVillage1.png' || s === 'map/icons/MudVillage1.png') return 'images/banners/Mudchester.png';
+    s = s.replace(/^(?:map\/)?icons\/(?!mc\/)/i, 'images/banners/');
+    return s;
   }
 
   function toWikiIconPath(icon) {

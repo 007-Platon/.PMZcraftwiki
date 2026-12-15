@@ -2,7 +2,7 @@
 tags:
   - location
 logo:
-banner: map\icons\GottLand.png
+banner: images/banners/GottLand.png
 owner: "[[Herr Brechender]]"
 residents:
   - "[[Herr Brechender]]"

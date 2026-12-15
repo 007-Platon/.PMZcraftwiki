@@ -4,3 +4,4 @@ views:
     filters:
       and:
         - file.tags.contains("Player")
+        - file.name != "Гравець"

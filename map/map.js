@@ -41,21 +41,26 @@
   const BUILTIN_ICONS = [
     { id: 'point', name: 'Точка мапи', url: '' },
     { id: 'star', name: 'Зірка маяка', url: '' },
-    { id: 'icons/GottLand.png', name: 'GottLand', url: 'icons/GottLand.png' },
-    { id: 'icons/Honeyby.png', name: 'Honeyby', url: 'icons/Honeyby.png' },
-    { id: 'icons/MagicVillage.png', name: 'Magic Village', url: 'icons/MagicVillage.png' },
-    { id: 'icons/Mudchester.png', name: 'Mudchester', url: 'icons/Mudchester.png' },
-    { id: 'icons/PRDNR.png', name: 'ПРДНР', url: 'icons/PRDNR.png' },
-    { id: 'icons/SeloMiskTypu.png', name: 'Село міськ. типу', url: 'icons/SeloMiskTypu.png' },
-    { id: 'icons/ZoryanFlag.png', name: 'Зорян', url: 'icons/ZoryanFlag.png' }
+    { id: 'images/banners/GottLand.png', name: 'GottLand', url: '../images/banners/GottLand.png' },
+    { id: 'images/banners/Honeyby.png', name: 'Honeyby', url: '../images/banners/Honeyby.png' },
+    { id: 'images/banners/MagicVillage.png', name: 'Magic Village', url: '../images/banners/MagicVillage.png' },
+    { id: 'images/banners/Mudchester.png', name: 'Mudchester', url: '../images/banners/Mudchester.png' },
+    { id: 'images/banners/PRDNR.png', name: 'ПРДНР', url: '../images/banners/PRDNR.png' },
+    { id: 'images/banners/SeloMiskTypu.png', name: 'Село міськ. типу', url: '../images/banners/SeloMiskTypu.png' },
+    { id: 'images/banners/ZoryanFlag.png', name: 'Зорян', url: '../images/banners/ZoryanFlag.png' }
   ];
 
   function normalizeIconPath(icon) {
     if (!icon) return '';
-    if (icon === 'icons/HoneyVillage1.png') return 'icons/Honeyby.png';
-    if (icon === 'icons/MagicVillage1.png') return 'icons/MagicVillage.png';
-    if (icon === 'icons/MudVillage1.png') return 'icons/Mudchester.png';
-    return icon;
+    let s = String(icon).trim().replace(/\\/g, '/');
+    if (s === 'point' || s === 'star') return s;
+    if (/^(https?:|data:)/i.test(s)) return s;
+    s = s.replace(/^\.\.\//, '').replace(/^\/+/, '');
+    if (s === 'icons/HoneyVillage1.png' || s === 'map/icons/HoneyVillage1.png') return 'images/banners/Honeyby.png';
+    if (s === 'icons/MagicVillage1.png' || s === 'map/icons/MagicVillage1.png') return 'images/banners/MagicVillage.png';
+    if (s === 'icons/MudVillage1.png' || s === 'map/icons/MudVillage1.png') return 'images/banners/Mudchester.png';
+    s = s.replace(/^(?:map\/)?icons\/(?!mc\/)/i, 'images/banners/');
+    return s;
   }
 
   // --- Level of Detail (LoD) Configuration ---
@@ -905,8 +910,13 @@
 
   function getAssetUrl(path) {
     if (!path) return '';
-    if (window.MAP_EMBEDDED_ASSETS && window.MAP_EMBEDDED_ASSETS[path]) {
-      return window.MAP_EMBEDDED_ASSETS[path];
+    const norm = normalizeIconPath(path);
+    if (window.MAP_EMBEDDED_ASSETS) {
+      if (window.MAP_EMBEDDED_ASSETS[norm]) return window.MAP_EMBEDDED_ASSETS[norm];
+      if (window.MAP_EMBEDDED_ASSETS[path]) return window.MAP_EMBEDDED_ASSETS[path];
+    }
+    if (/^images\//i.test(norm)) {
+      return '../' + norm;
     }
     return path;
   }
@@ -1749,7 +1759,7 @@
 
       if (item.url) {
         const img = document.createElement('img');
-        img.src = item.url;
+        img.src = getAssetUrl(item.id);
         img.alt = item.name;
         div.appendChild(img);
       } else {
@@ -1828,7 +1838,7 @@
       div.title = item.name;
 
       const img = document.createElement('img');
-      img.src = item.url;
+      img.src = getAssetUrl(item.id);
       img.alt = item.name;
       div.appendChild(img);
 

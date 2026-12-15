@@ -3,7 +3,7 @@
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
 
 $pagesDir = Join-Path $PSScriptRoot "pages"
-$skinsDir = Join-Path $pagesDir "Players\players_skin"
+$skinsDir = Join-Path $PSScriptRoot "images\skins"
 $outputJs = Join-Path $PSScriptRoot "pages_data.js"
 
 if (-not (Test-Path $skinsDir)) {
@@ -90,6 +90,11 @@ if (Test-Path $pagesDir) {
         if ($content -match 'file\.tags\.contains\("([^"]+)"\)') {
             $filterTag = $matches[1]
         }
+
+        $excludeNames = @()
+        foreach ($exMatch in [regex]::Matches($content, 'file\.name\s*!=\s*"([^"]+)"')) {
+            $excludeNames += [string]$exMatch.Groups[1].Value
+        }
         
         $relPath = $_.FullName.Substring($pagesDir.Length).TrimStart('\/')
         $category = [System.IO.Path]::GetDirectoryName($relPath)
@@ -97,13 +102,17 @@ if (Test-Path $pagesDir) {
         $databases[$name] = @{
             name = [string]$name
             filterTag = [string]$filterTag
+            excludeNames = $excludeNames
             category = [string]$category
             relPath = [string]$relPath
         }
     }
 
-    # Scan for .md files (Obsidian articles) in pages/ and subfolders
-    Get-ChildItem -Path $pagesDir -Filter "*.md" -Recurse | Where-Object { $_.BaseName -notmatch '(?i)(– копія|- copy|\.bak$)' } | ForEach-Object {
+    # Scan for .md files (Obsidian articles) in pages/ and subfolders (skipping templates/ and backup copies)
+    Get-ChildItem -Path $pagesDir -Filter "*.md" -Recurse | Where-Object {
+        $_.BaseName -notmatch '(?i)(– копія|- copy|\.bak$)' -and
+        $_.FullName -notmatch '(?i)[\\/]templates[\\/]'
+    } | ForEach-Object {
         $title = [System.IO.Path]::GetFileNameWithoutExtension($_.Name)
         $raw = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8)
         
@@ -210,7 +219,7 @@ if (Test-Path $pagesDir) {
             if (-not $hasLocalSkin -and $nick) {
                 Write-Host "Downloading skin for $title ($nick)..."
                 if (Download-MinecraftSkin -Nick $nick -TargetPath $nickSkinPath) {
-                    Write-Host "  Saved: pages/Players/players_skin/$nick.png"
+                    Write-Host "  Saved: images/skins/$nick.png"
                 } else {
                     Write-Host "  Could not download skin for $nick (will use fallback)"
                 }
@@ -250,7 +259,7 @@ if (Test-Path $pagesDir) {
         }
     }
 
-    # Embed all local PNG skins from pages/Players/players_skin/ as Base64 data URIs
+    # Embed all local PNG skins from images/skins/ as Base64 data URIs
     # (Prevents canvas/WebGL tainting when opening wiki locally via file://)
     if (Test-Path $skinsDir) {
         Get-ChildItem -Path $skinsDir -Filter "*.png" -File | ForEach-Object {
@@ -259,7 +268,7 @@ if (Test-Path $pagesDir) {
                 if (Test-IsValidPng $bytes) {
                     $b64 = [Convert]::ToBase64String($bytes)
                     $dataUri = "data:image/png;base64,$b64"
-                    $relKey = ("pages/Players/players_skin/" + $_.Name)
+                    $relKey = ("images/skins/" + $_.Name)
                     $skins[$relKey] = $dataUri
                     $skins[$_.Name] = $dataUri
                     $skins[$_.BaseName] = $dataUri

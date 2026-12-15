@@ -2,7 +2,7 @@
 tags:
   - location
 logo:
-banner: map\icons\PRDNR.png
+banner: images/banners/PRDNR.png
 map:
 owner: "[[Олександр The Great Brokul]]"
 built: "2024"

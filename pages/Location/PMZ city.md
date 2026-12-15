@@ -1,7 +1,7 @@
 ---
 tags:
   - location
-logo: images\Logos\PMZcity.png
+logo: images/logos/PMZcity.png
 banner:
 owner: "[[Платон]]"
 built: "2021"

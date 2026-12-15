@@ -3,7 +3,7 @@ tags:
   - Player
 head:
 nick:
-skin: \players_skin\Enj.png
+skin: images/skins/Enj.png
 model: classic
 role:
 base:

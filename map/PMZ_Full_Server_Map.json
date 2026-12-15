@@ -1,4 +1,4 @@
-﻿{
+{
     "version":  2,
     "mapName":  "PMZ Server Map (Full Port)",
     "baseImage":  "overview.png",
@@ -66,7 +66,7 @@
                         "name":  "GottLand (План Татона)",
                         "x":  9072,
                         "y":  5744,
-                        "icon":  "icons/GottLand.png",
+                        "icon":  "images/banners/GottLand.png",
                         "color":  "#9b59b6",
                         "fontSize":  18,
                         "link":  "Location\\Gottland.md",
@@ -79,7 +79,7 @@
                         "name":  "Honeyby",
                         "x":  9248,
                         "y":  5536,
-                        "icon":  "icons/Honeyby.png",
+                        "icon":  "images/banners/Honeyby.png",
                         "color":  "#f1c40f",
                         "fontSize":  16,
                         "link":  "",
@@ -92,7 +92,7 @@
                         "name":  "Magic Village",
                         "x":  9360,
                         "y":  5440,
-                        "icon":  "icons/MagicVillage.png",
+                        "icon":  "images/banners/MagicVillage.png",
                         "color":  "#9b59b6",
                         "fontSize":  16,
                         "link":  "Location\\Magic Village.md",
@@ -105,7 +105,7 @@
                         "name":  "Mudchester",
                         "x":  9360,
                         "y":  5344,
-                        "icon":  "icons/Mudchester.png",
+                        "icon":  "images/banners/Mudchester.png",
                         "color":  "#b9770e",
                         "fontSize":  16,
                         "link":  "Location\\MudChester.md",
@@ -118,7 +118,7 @@
                         "name":  "Зорян",
                         "x":  9312,
                         "y":  5664,
-                        "icon":  "icons/ZoryanFlag.png",
+                        "icon":  "images/banners/ZoryanFlag.png",
                         "color":  "#3498db",
                         "fontSize":  16,
                         "link":  "",
@@ -131,7 +131,7 @@
                         "name":  "Село міського типу",
                         "x":  8640,
                         "y":  5888,
-                        "icon":  "icons/SeloMiskTypu.png",
+                        "icon":  "images/banners/SeloMiskTypu.png",
                         "color":  "#2ecc71",
                         "fontSize":  16,
                         "link":  "",
@@ -144,7 +144,7 @@
                         "name":  "ПРДНР",
                         "x":  7776,
                         "y":  6224,
-                        "icon":  "icons/PRDNR.png",
+                        "icon":  "images/banners/PRDNR.png",
                         "color":  "#e91e63",
                         "fontSize":  16,
                         "link":  "",
@@ -549,7 +549,7 @@
                                    },
                       "tier":  "province",
                       "alwaysVisible":  false,
-                      "icon":  "icons/GottLand.png"
+                      "icon":  "images/banners/GottLand.png"
                   },
                   {
                       "id":  "z-honey",
@@ -594,7 +594,7 @@
                       "tier":  "city",
                       "alwaysVisible":  false,
                       "parentId":  "z-gottland",
-                      "icon":  "icons/Honeyby.png"
+                      "icon":  "images/banners/Honeyby.png"
                   },
                   {
                       "id":  "z-magic",
@@ -631,7 +631,7 @@
                       "tier":  "city",
                       "alwaysVisible":  false,
                       "parentId":  "z-gottland",
-                      "icon":  "icons/MagicVillage.png"
+                      "icon":  "images/banners/MagicVillage.png"
                   },
                   {
                       "id":  "z-mud",
@@ -668,7 +668,7 @@
                       "tier":  "city",
                       "alwaysVisible":  false,
                       "parentId":  "z-gottland",
-                      "icon":  "icons/Mudchester.png"
+                      "icon":  "images/banners/Mudchester.png"
                   },
                   {
                       "id":  "z-zoryan",
@@ -709,7 +709,7 @@
                       "tier":  "state",
                       "alwaysVisible":  false,
                       "isIndependent":  true,
-                      "icon":  "icons/ZoryanFlag.png"
+                      "icon":  "images/banners/ZoryanFlag.png"
                   },
                   {
                       "id":  "z-spawn",
@@ -921,7 +921,7 @@
                       "tier":  "city",
                       "alwaysVisible":  false,
                       "isIndependent":  true,
-                      "icon":  "icons/SeloMiskTypu.png"
+                      "icon":  "images/banners/SeloMiskTypu.png"
                   },
                   {
                       "id":  "z-prdnr",
@@ -958,7 +958,7 @@
                       "tier":  "state",
                       "alwaysVisible":  false,
                       "isIndependent":  true,
-                      "icon":  "icons/PRDNR.png"
+                      "icon":  "images/banners/PRDNR.png"
                   }
               ]
 }

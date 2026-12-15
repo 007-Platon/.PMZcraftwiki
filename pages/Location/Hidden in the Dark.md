@@ -1,7 +1,7 @@
 ---
 tags:
   - location
-logo: images\Logos\HiddenInTheDark.png
+logo: images/logos/HiddenInTheDark.png
 banner:
 owner: "[[Enj]]"
 residents:

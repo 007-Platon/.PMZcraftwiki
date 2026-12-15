@@ -3,7 +3,7 @@ tags:
   - Player
 head:
 nick:
-skin: \players_skin\Brokul.png
+skin: images/skins/Brokul.png
 model: classic
 role:
 base:

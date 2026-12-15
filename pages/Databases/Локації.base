@@ -4,3 +4,4 @@ views:
     filters:
       and:
         - file.tags.contains("location")
+        - file.name != "Поселення"

@@ -1532,7 +1532,7 @@
       return escapeHtml(str);
     }
 
-    // Helper: Normalize & Resolve Image Path (handles absolute PMZ_Wiki paths, relative paths, Obsidian [[...]])
+    // Helper: Normalize & Resolve Image Path (handles absolute PMZ_Wiki paths, relative paths, Obsidian [[...]], and legacy folders)
     function resolveImagePath(rawPath, defaultDir) {
       if (!rawPath) return '';
       var p = String(rawPath).trim();
@@ -1541,15 +1541,19 @@
       p = p.replace(/\\/g, '/');
       var match = p.match(/(?:PMZ_Wiki)\/(.*)$/i);
       if (match) {
-        return match[1];
+        p = match[1];
       }
+      // Backward compatibility for moved folders
+      p = p.replace(/^\/?(?:pages\/Players\/)?players_skin\//i, 'images/skins/');
+      p = p.replace(/^\/?(?:map\/)?icons\/(?!mc\/)/i, 'images/banners/');
+      p = p.replace(/^\/?images\/Logos\//, 'images/logos/');
       if (p.indexOf('/') === -1 && !/^[a-z]+:/i.test(p)) {
-        return (defaultDir || 'images/Logos/') + p;
+        return (defaultDir || 'images/logos/') + p;
       }
       return p;
     }
 
-    // Helper: Resolve player skin sources in priority order (local embedded -> local file -> mc-heads -> minotar -> fallback Steve)
+    // Helper: Resolve player skin sources in priority order (local embedded -> local file -> mc-heads -> minotar -> default Alex/Steve by model)
     function getPlayerSkinInfo(item) {
       var meta = (item && item.metadata) || {};
       var nick = (meta.nick || meta.nickname || meta.username || '').trim();
@@ -1597,33 +1601,41 @@
         if (embNick) pushUnique(embNick);
       }
 
-      // 2. Fallback to file paths & online APIs if no embedded skin matched
+      // 2. Fallback to explicit file paths & online APIs if no embedded skin matched
+      var hasOwnCandidate = sources.length > 0;
       if (rawSkin) {
-        pushUnique(resolveImagePath(rawSkin, 'pages/Players/players_skin/'));
+        pushUnique(resolveImagePath(rawSkin, 'images/skins/'));
+        hasOwnCandidate = true;
       }
       if (rawHead) {
-        var resolvedHead = resolveImagePath(rawHead, 'pages/Players/players_skin/');
-        if (/players_skin/i.test(resolvedHead)) {
+        var resolvedHead = resolveImagePath(rawHead, 'images/skins/');
+        if (/images\/skins|players_skin/i.test(resolvedHead)) {
           pushUnique(resolvedHead);
+          hasOwnCandidate = true;
         } else {
           customHeadImg = resolveImagePath(rawHead, 'images/heads/');
         }
       }
-      if (item && item.title) {
-        pushUnique('pages/Players/players_skin/' + encodeURIComponent(item.title) + '.png');
-      }
       if (nick) {
-        pushUnique('pages/Players/players_skin/' + encodeURIComponent(nick) + '.png');
+        pushUnique('images/skins/' + encodeURIComponent(nick) + '.png');
         // Online fallback by Minecraft nick (returns raw 64x64 skin texture)
         pushUnique('https://mc-heads.net/skin/' + encodeURIComponent(nick));
         pushUnique('https://minotar.net/skin/' + encodeURIComponent(nick));
+        hasOwnCandidate = true;
       }
+
+      // 3. Default skin from images/skins/ based on model: slim -> Alex.png, classic/default -> Steve.png
+      var defaultSkinName = (slimOverride === true) ? 'Alex' : 'Steve';
+      var embDefault = lookupEmbedded(defaultSkinName);
+      if (embDefault) pushUnique(embDefault);
+      pushUnique('images/skins/' + defaultSkinName + '.png');
 
       return {
         nick: nick,
         sources: sources,
         slimOverride: slimOverride,
-        customHeadImg: customHeadImg
+        customHeadImg: customHeadImg,
+        usingDefaultSkin: !hasOwnCandidate
       };
     }
 
@@ -1635,13 +1647,13 @@
       var rawFlag = (meta.flag || meta.Flag || meta['прапор'] || '').trim();
       var rawEmblem = (meta.emblem || meta.coat_of_arms || meta['герб'] || '').trim();
 
-      var logo = rawLogo ? resolveImagePath(rawLogo, 'images/Logos/') : '';
-      var banner = rawBanner ? resolveImagePath(rawBanner, 'map/icons/') : '';
+      var logo = rawLogo ? resolveImagePath(rawLogo, 'images/logos/') : '';
+      var banner = rawBanner ? resolveImagePath(rawBanner, 'images/banners/') : '';
       if (!banner && mapMatch && mapMatch.bannerPath) {
         banner = mapMatch.bannerPath;
       }
       var flag = rawFlag ? resolveImagePath(rawFlag, 'images/banners/') : '';
-      var emblem = rawEmblem ? resolveImagePath(rawEmblem, 'images/Logos/') : '';
+      var emblem = rawEmblem ? resolveImagePath(rawEmblem, 'images/logos/') : '';
 
       return {
         logo: logo,
@@ -1747,7 +1759,7 @@
       if (head) return resolveImagePath(head, 'images/heads/');
       var nick = (meta.nick || meta.nickname || meta.username || '').trim();
       if (nick) return 'https://mc-heads.net/head/' + encodeURIComponent(nick);
-      return 'images/default-head.svg';
+      return 'images/icons/default-head.svg';
     }
 
     // Helper: Get item image info for card grid
@@ -1765,7 +1777,7 @@
           type: 'player',
           src: pSrc,
           fallback: 'images/heads/' + encodeURIComponent(item.title) + '.png',
-          defaultSrc: 'images/default-head.svg'
+          defaultSrc: 'images/icons/default-head.svg'
         };
       }
 
@@ -1851,6 +1863,7 @@
       ]);
       var db = databases[page];
       var filterTag = (db.filterTag || '').toLowerCase();
+      var excludeNames = (db.excludeNames || []).map(function(n) { return String(n || '').trim().toLowerCase(); });
       
       // Filter matching articles
       var matchingItems = [];
@@ -1858,6 +1871,10 @@
         var item = articles[title];
         var tags = (item.tags || []).map(function(t) { return (t || '').toLowerCase(); });
         var cat = (item.category || '').toLowerCase();
+        var itemTitleLower = String(item.title || title || '').trim().toLowerCase();
+        if (cat === 'templates' || excludeNames.indexOf(itemTitleLower) !== -1) {
+          continue;
+        }
         
         var matches = false;
         if (!filterTag) {
@@ -1982,7 +1999,7 @@
           window.PMZSkinRenderer.loadSkin(info.sources, function(skinData) {
             entry.skin = skinData;
             if (headCanvas) {
-              if (info.customHeadImg && skinData.isFallback) {
+              if (info.customHeadImg && (skinData.isFallback || info.usingDefaultSkin)) {
                 var customImg = new Image();
                 customImg.onload = function() {
                   var hctx = headCanvas.getContext('2d');
@@ -2937,7 +2954,7 @@
       if (isPlayer) {
         var headSrc = getPlayerHeadSrc(article);
         artHtml += '<div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #3a3c3e;">';
-        artHtml += '  <img src="' + escapeHtml(headSrc) + '" onerror="if(!this._t){this._t=1;this.src=\'images/heads/\'+encodeURIComponent(this.alt)+\'.png\';}else{this.onerror=null;this.src=\'images/default-head.svg\';}" width="60" height="60" style="filter: drop-shadow(2px 3px 2px rgba(0,0,0,0.5));" alt="' + escapeHtml(article.title) + '" />';
+        artHtml += '  <img src="' + escapeHtml(headSrc) + '" onerror="if(!this._t){this._t=1;this.src=\'images/heads/\'+encodeURIComponent(this.alt)+\'.png\';}else{this.onerror=null;this.src=\'images/icons/default-head.svg\';}" width="60" height="60" style="filter: drop-shadow(2px 3px 2px rgba(0,0,0,0.5));" alt="' + escapeHtml(article.title) + '" />';
         artHtml += '  <div>';
         artHtml += '    <h2 style="margin: 0; font-size: 22px; color: #fff; border: none; padding: 0;">' + escapeHtml(article.title) + '</h2>';
         artHtml += '  </div>';
