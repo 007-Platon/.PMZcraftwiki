@@ -822,7 +822,85 @@
     initIconGrid();
     initZoneIconGrid();
     updateInspectorUI();
+    applyUrlFocusFromQuery();
     render();
+  }
+
+  let urlFocusApplied = false;
+  function applyUrlFocusFromQuery() {
+    if (urlFocusApplied) return;
+    urlFocusApplied = true;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const focusParam = (params.get('focus') || params.get('location') || '').trim();
+      const xParam = params.get('x');
+      const zParam = params.get('z');
+      const zoomParam = parseFloat(params.get('zoom'));
+
+      if (focusParam) {
+        const norm = s => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        const fKey = norm(focusParam);
+        const zone = (state.data.zones || []).find(z =>
+          z.id === focusParam || norm(z.link) === fKey || norm(z.name) === fKey
+        );
+        if (zone) {
+          const cache = ensureZoneCache(zone);
+          let cx, cy, fitZoom = 2.0;
+          const w = state.viewport.cssWidth || window.innerWidth || 1000;
+          const h = state.viewport.cssHeight || window.innerHeight || 700;
+          if (cache && cache.bbox) {
+            const bw = Math.max(40, cache.bbox.maxX - cache.bbox.minX);
+            const bh = Math.max(40, cache.bbox.maxY - cache.bbox.minY);
+            cx = (cache.bbox.minX + cache.bbox.maxX) / 2;
+            cy = (cache.bbox.minY + cache.bbox.maxY) / 2;
+            fitZoom = clamp(Math.min((w * 0.55) / bw, (h * 0.55) / bh), 0.75, 5.0);
+          } else if (zone.points && zone.points.length >= 3) {
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            zone.points.forEach(p => {
+              if (p.x < minX) minX = p.x;
+              if (p.y < minY) minY = p.y;
+              if (p.x > maxX) maxX = p.x;
+              if (p.y > maxY) maxY = p.y;
+            });
+            cx = (minX + maxX) / 2;
+            cy = (minY + maxY) / 2;
+            fitZoom = clamp(Math.min((w * 0.55) / Math.max(40, maxX - minX), (h * 0.55) / Math.max(40, maxY - minY)), 0.75, 5.0);
+          } else {
+            const c = zone.labelPos || calculateZoneCenter(zone);
+            cx = c.x;
+            cy = c.y;
+          }
+          state.viewport.x = cx;
+          state.viewport.y = cy;
+          state.viewport.zoom = !isNaN(zoomParam) ? clamp(zoomParam, state.viewport.minZoom, state.viewport.maxZoom) : fitZoom;
+          updateZoomText();
+          return;
+        }
+
+        const marker = (state.data.markers || []).find(m =>
+          m.id === focusParam || norm(m.link) === fKey || norm(m.name) === fKey
+        );
+        if (marker) {
+          state.viewport.x = marker.x;
+          state.viewport.y = marker.y;
+          state.viewport.zoom = !isNaN(zoomParam) ? clamp(zoomParam, state.viewport.minZoom, state.viewport.maxZoom) : 3.0;
+          updateZoomText();
+          return;
+        }
+      }
+
+      if (xParam !== null && zParam !== null) {
+        const mcX = parseFloat(xParam);
+        const mcZ = parseFloat(zParam);
+        if (!isNaN(mcX) && !isNaN(mcZ)) {
+          const wp = minecraftToWorld(mcX, mcZ);
+          state.viewport.x = wp.x;
+          state.viewport.y = wp.y;
+          state.viewport.zoom = !isNaN(zoomParam) ? clamp(zoomParam, state.viewport.minZoom, state.viewport.maxZoom) : 2.5;
+          updateZoomText();
+        }
+      }
+    } catch (e) {}
   }
 
   function getAssetUrl(path) {

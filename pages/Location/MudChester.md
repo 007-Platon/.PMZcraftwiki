@@ -3,5 +3,7 @@ tags:
   - location
 logo:
 banner: map\icons\Mudchester.png
-map:
+owner: "[[Платон]]"
+residents:
+  - "[[Платон]]"
 ---

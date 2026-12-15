@@ -1,0 +1,994 @@
+/**
+ * PMZ Craft Wiki - Lightweight Synced Location Mini-Map Widget (View-Only)
+ * Reads live data directly from map/base_map_data.js (window.PMZ_BASE_MAP_DATA)
+ * and map/tiles_manifest.js (window.PMZ_TILES_MANIFEST), lazy-loading only
+ * the 1-4 visible 1024x1024 tiles for instant startup inside location infoboxes.
+ */
+(function (global) {
+  'use strict';
+
+  var DEFAULT_ORIGIN_X = -9728;
+  var DEFAULT_ORIGIN_Z = -5632;
+  var MAX_MASK_CELLS = 1500000;
+
+  var TIER_LABELS = {
+    state: 'Держава / Альянс',
+    province: 'Область / Регіон',
+    city: 'Місто / Поселення',
+    district: 'Район / База',
+    house: 'Дім / Споруда'
+  };
+
+  var TIER_SHORT = {
+    state: 'Держава',
+    province: 'Область',
+    city: 'Місто',
+    district: 'Район',
+    house: 'Споруда'
+  };
+
+  // Shared caches across widget instances
+  var sharedOverviewImg = null;
+  var sharedOverviewLoading = false;
+  var sharedOverviewCallbacks = [];
+  var sharedTileCache = new Map();
+  var sharedTileLoading = new Set();
+  var sharedIconCache = {};
+  var zoneRenderCache = new WeakMap();
+
+  function getMapData() {
+    var d = global.PMZ_BASE_MAP_DATA;
+    if (d && typeof d === 'object' && Array.isArray(d.zones) && Array.isArray(d.markers)) {
+      return d;
+    }
+    return null;
+  }
+
+  function getManifest() {
+    var m = global.PMZ_TILES_MANIFEST;
+    var width = (m && m.width > 0) ? Math.round(m.width) : 14848;
+    var height = (m && m.height > 0) ? Math.round(m.height) : 11776;
+    var tileSize = (m && m.tileSize > 0) ? Math.round(m.tileSize) : 1024;
+    var tileSet = (m && Array.isArray(m.tiles) && m.tiles.length > 0) ? new Set(m.tiles) : null;
+    return {
+      width: width,
+      height: height,
+      tileSize: tileSize,
+      cols: Math.ceil(width / tileSize),
+      rows: Math.ceil(height / tileSize),
+      tileSet: tileSet
+    };
+  }
+
+  function normalizeIconPath(icon) {
+    if (!icon) return '';
+    if (icon === 'icons/HoneyVillage1.png') return 'icons/Honeyby.png';
+    if (icon === 'icons/MagicVillage1.png') return 'icons/MagicVillage.png';
+    if (icon === 'icons/MudVillage1.png') return 'icons/Mudchester.png';
+    return icon;
+  }
+
+  function toWikiIconPath(icon) {
+    var norm = normalizeIconPath(icon);
+    if (!norm || norm === 'point' || norm === 'star') return '';
+    if (/^(https?:|data:|map\/|images\/)/i.test(norm)) return norm;
+    return 'map/' + norm.replace(/^\/+/, '');
+  }
+
+  function cleanName(str) {
+    return String(str || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function normKey(str) {
+    return cleanName(str).toLowerCase();
+  }
+
+  function getTierLabel(tier) {
+    return TIER_LABELS[tier] || 'Локація';
+  }
+
+  function getTierShort(tier) {
+    return TIER_SHORT[tier] || 'Локація';
+  }
+
+  function worldToMinecraft(wx, wy, mapData) {
+    var ox = (mapData && typeof mapData.originX === 'number') ? mapData.originX : DEFAULT_ORIGIN_X;
+    var oz = (mapData && typeof mapData.originZ === 'number') ? mapData.originZ : DEFAULT_ORIGIN_Z;
+    return {
+      x: Math.round(ox + wx),
+      z: Math.round(oz + wy)
+    };
+  }
+
+  function minecraftToWorld(mcX, mcZ, mapData) {
+    var ox = (mapData && typeof mapData.originX === 'number') ? mapData.originX : DEFAULT_ORIGIN_X;
+    var oz = (mapData && typeof mapData.originZ === 'number') ? mapData.originZ : DEFAULT_ORIGIN_Z;
+    return {
+      x: mcX - ox,
+      y: mcZ - oz
+    };
+  }
+
+  function computeZoneMetrics(zone) {
+    if (!zone) return { bbox: null, center: { x: 9300, y: 5600 }, areaBlocks: 0 };
+
+    if (zone._pmzMetrics) return zone._pmzMetrics;
+
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    var areaBlocks = 0;
+
+    if (Array.isArray(zone.pixelSpans) && zone.pixelSpans.length >= 3) {
+      var spans = zone.pixelSpans;
+      for (var i = 0; i + 2 < spans.length; i += 3) {
+        var y = spans[i];
+        var xs = spans[i + 1];
+        var cnt = spans[i + 2];
+        if (cnt <= 0) continue;
+        if (xs < minX) minX = xs;
+        if (xs + cnt > maxX) maxX = xs + cnt;
+        if (y < minY) minY = y;
+        if (y + 1 > maxY) maxY = y + 1;
+        areaBlocks += cnt;
+      }
+    } else if (Array.isArray(zone.pixels) && zone.pixels.length > 0) {
+      for (var j = 0; j < zone.pixels.length; j++) {
+        var p = zone.pixels[j];
+        var pw = p.w !== undefined ? p.w : 1;
+        var ph = p.h !== undefined ? p.h : 1;
+        if (p.x < minX) minX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.x + pw > maxX) maxX = p.x + pw;
+        if (p.y + ph > maxY) maxY = p.y + ph;
+        areaBlocks += pw * ph;
+      }
+    } else if (Array.isArray(zone.points) && zone.points.length >= 3) {
+      var polyArea = 0;
+      for (var k = 0; k < zone.points.length; k++) {
+        var pt = zone.points[k];
+        var nxt = zone.points[(k + 1) % zone.points.length];
+        if (pt.x < minX) minX = pt.x;
+        if (pt.y < minY) minY = pt.y;
+        if (pt.x > maxX) maxX = pt.x;
+        if (pt.y > maxY) maxY = pt.y;
+        polyArea += (pt.x * nxt.y - nxt.x * pt.y);
+      }
+      areaBlocks = Math.round(Math.abs(polyArea) * 0.5);
+    }
+
+    var bbox = (minX < Infinity && maxX > -Infinity)
+      ? { minX: minX, minY: minY, maxX: maxX, maxY: maxY }
+      : null;
+
+    var center;
+    if (zone.labelPos && typeof zone.labelPos.x === 'number' && typeof zone.labelPos.y === 'number') {
+      center = { x: zone.labelPos.x, y: zone.labelPos.y };
+    } else if (bbox) {
+      center = { x: (bbox.minX + bbox.maxX) / 2, y: (bbox.minY + bbox.maxY) / 2 };
+    } else {
+      center = { x: 9300, y: 5600 };
+    }
+
+    var res = {
+      bbox: bbox,
+      center: center,
+      areaBlocks: Math.round(areaBlocks),
+      areaChunks: areaBlocks > 0 ? Math.max(1, Math.round(areaBlocks / 256)) : 0
+    };
+    zone._pmzMetrics = res;
+    return res;
+  }
+
+  function hexToRgba(hex, alpha) {
+    if (!hex || typeof hex !== 'string') return 'rgba(52, 152, 219, ' + alpha + ')';
+    var h = hex.replace('#', '').trim();
+    if (h.length === 3) {
+      h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    }
+    var num = parseInt(h, 16);
+    if (isNaN(num)) return 'rgba(52, 152, 219, ' + alpha + ')';
+    var r = (num >> 16) & 255;
+    var g = (num >> 8) & 255;
+    var b = num & 255;
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+  }
+
+  function getZoneRenderCache(zone) {
+    if (!zone) return null;
+    var existing = zoneRenderCache.get(zone);
+    if (existing) return existing;
+
+    var metrics = computeZoneMetrics(zone);
+    if (!metrics.bbox) return null;
+
+    var hasSpans = Array.isArray(zone.pixelSpans) && zone.pixelSpans.length >= 3;
+    if (!hasSpans) return null;
+
+    var ox = Math.floor(metrics.bbox.minX);
+    var oy = Math.floor(metrics.bbox.minY);
+    var bw = Math.ceil(metrics.bbox.maxX) - ox;
+    var bh = Math.ceil(metrics.bbox.maxY) - oy;
+    if (bw <= 0 || bh <= 0 || bw * bh > MAX_MASK_CELLS) {
+      var sparseEntry = { sparse: true, bbox: metrics.bbox, originX: ox, originY: oy, bw: bw, bh: bh };
+      zoneRenderCache.set(zone, sparseEntry);
+      return sparseEntry;
+    }
+
+    var mask = new Uint8Array(bw * bh);
+    var spans = zone.pixelSpans;
+
+    var fillCanvas = document.createElement('canvas');
+    fillCanvas.width = bw;
+    fillCanvas.height = bh;
+    var fctx = fillCanvas.getContext('2d');
+    fctx.fillStyle = zone.fillColor || '#3498db';
+
+    for (var i = 0; i + 2 < spans.length; i += 3) {
+      var y = spans[i];
+      var xs = spans[i + 1];
+      var cnt = spans[i + 2];
+      var ly = y - oy;
+      var lx = xs - ox;
+      if (ly < 0 || ly >= bh) continue;
+      fctx.fillRect(lx, ly, cnt, 1);
+      var rowOff = ly * bw;
+      for (var k = 0; k < cnt; k++) {
+        var cx = lx + k;
+        if (cx >= 0 && cx < bw) mask[rowOff + cx] = 1;
+      }
+    }
+
+    // Build crisp outer border Path2D by merging collinear horizontal & vertical edges
+    var borderPath = new Path2D();
+    // Horizontal edges (top & bottom of filled runs)
+    for (var row = 0; row <= bh; row++) {
+      var runStart = -1;
+      for (var col = 0; col <= bw; col++) {
+        var above = (row > 0 && col < bw) ? mask[(row - 1) * bw + col] : 0;
+        var below = (row < bh && col < bw) ? mask[row * bw + col] : 0;
+        var isEdge = (above !== below);
+        if (isEdge) {
+          if (runStart === -1) runStart = col;
+        } else if (runStart !== -1) {
+          borderPath.moveTo(ox + runStart, oy + row);
+          borderPath.lineTo(ox + col, oy + row);
+          runStart = -1;
+        }
+      }
+    }
+    // Vertical edges (left & right of filled runs)
+    for (var vcol = 0; vcol <= bw; vcol++) {
+      var vStart = -1;
+      for (var vrow = 0; vrow <= bh; vrow++) {
+        var left = (vcol > 0 && vrow < bh) ? mask[vrow * bw + (vcol - 1)] : 0;
+        var right = (vcol < bw && vrow < bh) ? mask[vrow * bw + vcol] : 0;
+        var vEdge = (left !== right);
+        if (vEdge) {
+          if (vStart === -1) vStart = vrow;
+        } else if (vStart !== -1) {
+          borderPath.moveTo(ox + vcol, oy + vStart);
+          borderPath.lineTo(ox + vcol, oy + vrow);
+          vStart = -1;
+        }
+      }
+    }
+
+    var entry = {
+      sparse: false,
+      bbox: metrics.bbox,
+      originX: ox,
+      originY: oy,
+      bw: bw,
+      bh: bh,
+      fillCanvas: fillCanvas,
+      borderPath: borderPath
+    };
+    zoneRenderCache.set(zone, entry);
+    return entry;
+  }
+
+  function parseCoordsString(str) {
+    if (!str) return null;
+    var m = String(str).trim().match(/^(?:x\s*[:=]?\s*)?(-?\d+(?:\.\d+)?)\s*[,;\s]+\s*(?:z\s*[:=]?\s*)?(-?\d+(?:\.\d+)?)$/i);
+    if (!m) return null;
+    return { x: parseFloat(m[1]), z: parseFloat(m[2]) };
+  }
+
+  function buildMatchInfo(kind, item, mapData) {
+    var zones = mapData.zones || [];
+    var markers = mapData.markers || [];
+    var byId = {};
+    zones.forEach(function (z) { byId[z.id] = z; });
+
+    var center, bbox, areaBlocks = 0, areaChunks = 0;
+    if (kind === 'zone') {
+      var metrics = computeZoneMetrics(item);
+      center = metrics.center;
+      bbox = metrics.bbox;
+      areaBlocks = metrics.areaBlocks;
+      areaChunks = metrics.areaChunks;
+    } else {
+      center = { x: item.x, y: item.y };
+      bbox = { minX: item.x - 45, minY: item.y - 45, maxX: item.x + 45, maxY: item.y + 45 };
+    }
+
+    var parent = null;
+    if (item.parentId && byId[item.parentId]) {
+      var pz = byId[item.parentId];
+      parent = {
+        id: pz.id,
+        name: cleanName(pz.name),
+        link: (pz.link || '').trim(),
+        tier: pz.tier || 'state'
+      };
+    }
+
+    var children = [];
+    if (kind === 'zone') {
+      zones.forEach(function (z) {
+        if (z.parentId === item.id) {
+          children.push({ id: z.id, name: cleanName(z.name), link: (z.link || '').trim(), kind: 'zone', tier: z.tier || 'city' });
+        }
+      });
+      markers.forEach(function (mk) {
+        if (mk.parentId === item.id) {
+          children.push({ id: mk.id, name: cleanName(mk.name), link: (mk.link || '').trim(), kind: 'marker', tier: mk.tier || 'house' });
+        }
+      });
+    }
+
+    return {
+      kind: kind,
+      item: item,
+      id: item.id,
+      name: cleanName(item.name),
+      tier: item.tier || (kind === 'zone' ? 'city' : 'house'),
+      tierLabel: getTierLabel(item.tier || (kind === 'zone' ? 'city' : 'house')),
+      tierShort: getTierShort(item.tier || (kind === 'zone' ? 'city' : 'house')),
+      fillColor: item.fillColor || item.color || '#137342',
+      borderColor: item.borderColor || '#ffffff',
+      bannerPath: toWikiIconPath(item.icon),
+      center: center,
+      mcCoords: worldToMinecraft(center.x, center.y, mapData),
+      bbox: bbox,
+      areaBlocks: areaBlocks,
+      areaChunks: areaChunks,
+      parent: parent,
+      children: children
+    };
+  }
+
+  /**
+   * Automatically synchronize an Obsidian location article with map/base_map_data.js
+   * Priority:
+   *  1. Explicit `map` frontmatter value (zone/marker id, exact name, or "X, Z" coords)
+   *  2. Map object whose `link` matches article.title (case-insensitive)
+   *  3. Map object whose normalized `name` matches article.title
+   */
+  function findLocationOnMap(article) {
+    var mapData = getMapData();
+    if (!mapData || !article) return null;
+
+    var meta = article.metadata || {};
+    var explicitMap = String(meta.map || meta.Map || meta.map_id || '').trim();
+    var titleKey = normKey(article.title);
+    var zones = mapData.zones || [];
+    var markers = mapData.markers || [];
+
+    // 1. Explicit frontmatter `map:` override (skip if it looks like an image file path)
+    if (explicitMap && !/\.(png|jpg|jpeg|webp|svg|gif)$/i.test(explicitMap)) {
+      var expKey = normKey(explicitMap);
+      for (var i = 0; i < zones.length; i++) {
+        if (zones[i].id === explicitMap || normKey(zones[i].name) === expKey || normKey(zones[i].link) === expKey) {
+          return buildMatchInfo('zone', zones[i], mapData);
+        }
+      }
+      for (var j = 0; j < markers.length; j++) {
+        if (markers[j].id === explicitMap || normKey(markers[j].name) === expKey || normKey(markers[j].link) === expKey) {
+          return buildMatchInfo('marker', markers[j], mapData);
+        }
+      }
+      var parsedCoords = parseCoordsString(explicitMap);
+      if (parsedCoords) {
+        var wp = minecraftToWorld(parsedCoords.x, parsedCoords.z, mapData);
+        return {
+          kind: 'coords',
+          item: null,
+          id: '',
+          name: cleanName(article.title),
+          tier: 'city',
+          tierLabel: 'Локація',
+          tierShort: 'Локація',
+          fillColor: '#137342',
+          borderColor: '#ffffff',
+          bannerPath: '',
+          center: wp,
+          mcCoords: { x: Math.round(parsedCoords.x), z: Math.round(parsedCoords.z) },
+          bbox: { minX: wp.x - 60, minY: wp.y - 60, maxX: wp.x + 60, maxY: wp.y + 60 },
+          areaBlocks: 0,
+          areaChunks: 0,
+          parent: null,
+          children: []
+        };
+      }
+    }
+
+    // 2. Primary sync: match by `link` field set in the real Map editor
+    for (var zi = 0; zi < zones.length; zi++) {
+      if (zones[zi].link && normKey(zones[zi].link) === titleKey) {
+        return buildMatchInfo('zone', zones[zi], mapData);
+      }
+    }
+    for (var mi = 0; mi < markers.length; mi++) {
+      if (markers[mi].link && normKey(markers[mi].link) === titleKey) {
+        return buildMatchInfo('marker', markers[mi], mapData);
+      }
+    }
+
+    // 3. Fallback sync: match by normalized zone/marker `name`
+    for (var zj = 0; zj < zones.length; zj++) {
+      if (normKey(zones[zj].name) === titleKey) {
+        return buildMatchInfo('zone', zones[zj], mapData);
+      }
+    }
+    for (var mj = 0; mj < markers.length; mj++) {
+      if (normKey(markers[mj].name) === titleKey) {
+        return buildMatchInfo('marker', markers[mj], mapData);
+      }
+    }
+
+    return null;
+  }
+
+  function loadOverview(onReady) {
+    if (sharedOverviewImg && sharedOverviewImg.complete && sharedOverviewImg.naturalWidth > 0) {
+      onReady(sharedOverviewImg);
+      return;
+    }
+    sharedOverviewCallbacks.push(onReady);
+    if (sharedOverviewLoading) return;
+    sharedOverviewLoading = true;
+    var img = new Image();
+    img.onload = function () {
+      sharedOverviewImg = img;
+      sharedOverviewLoading = false;
+      var cbs = sharedOverviewCallbacks.splice(0);
+      cbs.forEach(function (fn) { fn(img); });
+    };
+    img.onerror = function () {
+      sharedOverviewLoading = false;
+      sharedOverviewCallbacks.splice(0);
+    };
+    img.src = 'map/overview.png';
+  }
+
+  function getTile(col, row, manifest, onLoad) {
+    var key = col + '_' + row;
+    if (manifest.tileSet && !manifest.tileSet.has(key)) return null;
+    if (sharedTileCache.has(key)) {
+      return sharedTileCache.get(key);
+    }
+    if (!sharedTileLoading.has(key)) {
+      sharedTileLoading.add(key);
+      var img = new Image();
+      img.onload = function () {
+        sharedTileLoading.delete(key);
+        sharedTileCache.set(key, img);
+        if (onLoad) onLoad();
+      };
+      img.onerror = function () {
+        sharedTileLoading.delete(key);
+      };
+      img.src = 'map/tiles/tile_' + col + '_' + row + '.png';
+    }
+    return null;
+  }
+
+  function getIconImage(iconPath, onLoad) {
+    var resolved = toWikiIconPath(iconPath);
+    if (!resolved) return null;
+    if (sharedIconCache[resolved]) {
+      return sharedIconCache[resolved].loaded ? sharedIconCache[resolved].img : null;
+    }
+    var entry = { img: new Image(), loaded: false };
+    sharedIconCache[resolved] = entry;
+    entry.img.onload = function () {
+      entry.loaded = true;
+      if (onLoad) onLoad();
+    };
+    entry.img.src = resolved;
+    return null;
+  }
+
+  function clamp(v, min, max) {
+    return Math.max(min, Math.min(max, v));
+  }
+
+  /**
+   * Mounts a lightweight, view-only interactive canvas map zoomed directly onto matchInfo.
+   */
+  function createMiniMap(containerEl, matchInfo) {
+    var mapData = getMapData();
+    if (!containerEl || !mapData || !matchInfo) return null;
+
+    var manifest = getManifest();
+    var canvas = containerEl.querySelector('canvas');
+    if (!canvas) return null;
+    var ctx = canvas.getContext('2d');
+    var coordsBadge = containerEl.querySelector('[data-map-coords]');
+    var btnFocus = containerEl.querySelector('[data-map-mode="focus"]');
+    var btnRegion = containerEl.querySelector('[data-map-mode="region"]');
+    var btnZoomIn = containerEl.querySelector('[data-map-action="zoom-in"]');
+    var btnZoomOut = containerEl.querySelector('[data-map-action="zoom-out"]');
+    var btnRecenter = containerEl.querySelector('[data-map-action="recenter"]');
+
+    var view = {
+      x: matchInfo.center.x,
+      y: matchInfo.center.y,
+      zoom: 1.5,
+      minZoom: 0.12,
+      maxZoom: 8.0,
+      cssWidth: 300,
+      cssHeight: 230,
+      dpr: Math.min(global.devicePixelRatio || 1, 2),
+      mode: 'focus', // 'focus' | 'region'
+      wheelActive: false
+    };
+
+    var rafId = null;
+    var destroyed = false;
+
+    function computeFitView(mode) {
+      var w = Math.max(160, view.cssWidth);
+      var h = Math.max(140, view.cssHeight);
+      if (matchInfo.bbox) {
+        var bw = Math.max(40, matchInfo.bbox.maxX - matchInfo.bbox.minX);
+        var bh = Math.max(40, matchInfo.bbox.maxY - matchInfo.bbox.minY);
+        var cx = (matchInfo.bbox.minX + matchInfo.bbox.maxX) / 2;
+        var cy = (matchInfo.bbox.minY + matchInfo.bbox.maxY) / 2;
+        var padFactor = (mode === 'region') ? 0.22 : 0.68;
+        var z = Math.min((w * padFactor) / bw, (h * padFactor) / bh);
+        if (mode === 'region') {
+          z = clamp(Math.min(z, 0.38), 0.16, 0.45);
+        } else {
+          z = clamp(z, 0.45, 3.2);
+        }
+        return { x: cx, y: cy, zoom: z };
+      }
+      return {
+        x: matchInfo.center.x,
+        y: matchInfo.center.y,
+        zoom: mode === 'region' ? 0.35 : 1.8
+      };
+    }
+
+    function applyFit(mode) {
+      view.mode = mode || 'focus';
+      var f = computeFitView(view.mode);
+      view.x = f.x;
+      view.y = f.y;
+      view.zoom = f.zoom;
+      if (btnFocus) btnFocus.classList.toggle('active', view.mode === 'focus');
+      if (btnRegion) btnRegion.classList.toggle('active', view.mode === 'region');
+      scheduleRender();
+    }
+
+    function resizeCanvas() {
+      var rect = canvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      view.dpr = Math.min(global.devicePixelRatio || 1, 2);
+      view.cssWidth = rect.width;
+      view.cssHeight = rect.height;
+      canvas.width = Math.round(rect.width * view.dpr);
+      canvas.height = Math.round(rect.height * view.dpr);
+      scheduleRender();
+    }
+
+    function worldToScreen(wx, wy) {
+      return {
+        x: (wx - view.x) * view.zoom + view.cssWidth / 2,
+        y: (wy - view.y) * view.zoom + view.cssHeight / 2
+      };
+    }
+
+    function screenToWorld(sx, sy) {
+      return {
+        x: (sx - view.cssWidth / 2) / view.zoom + view.x,
+        y: (sy - view.cssHeight / 2) / view.zoom + view.y
+      };
+    }
+
+    function drawZoneItem(zone, isTarget, minX, minY, maxX, maxY) {
+      var metrics = computeZoneMetrics(zone);
+      if (!metrics.bbox) return;
+      if (metrics.bbox.maxX < minX || metrics.bbox.minX > maxX || metrics.bbox.maxY < minY || metrics.bbox.minY > maxY) {
+        return;
+      }
+
+      // Skip huge parent/state layers when tightly zoomed on a city unless it IS the target
+      if (!isTarget && zone.tier === 'state' && view.zoom >= 0.75) {
+        return;
+      }
+
+      var baseOpacity = typeof zone.opacity === 'number' ? zone.opacity : 0.4;
+      var fillAlpha = isTarget ? clamp(baseOpacity + 0.12, 0.35, 0.72) : Math.min(0.18, baseOpacity * 0.45);
+      var w = view.cssWidth;
+      var h = view.cssHeight;
+      var zoom = view.zoom;
+
+      ctx.save();
+      if (Array.isArray(zone.pixelSpans) && zone.pixelSpans.length >= 3) {
+        var cache = getZoneRenderCache(zone);
+        if (cache && !cache.sparse && cache.fillCanvas) {
+          var sx = (cache.originX - view.x) * zoom + w / 2;
+          var sy = (cache.originY - view.y) * zoom + h / 2;
+          ctx.globalAlpha = fillAlpha;
+          ctx.imageSmoothingEnabled = zoom < 1;
+          ctx.drawImage(cache.fillCanvas, sx, sy, cache.bw * zoom, cache.bh * zoom);
+          ctx.globalAlpha = 1;
+
+          if (cache.borderPath) {
+            ctx.save();
+            ctx.translate(w / 2 - view.x * zoom, h / 2 - view.y * zoom);
+            ctx.scale(zoom, zoom);
+            if (isTarget) {
+              // Subtle dark outer halo + crisp bright settlement border
+              ctx.strokeStyle = 'rgba(0, 0, 0, 0.65)';
+              ctx.lineWidth = 3.2 / zoom;
+              ctx.stroke(cache.borderPath);
+              ctx.strokeStyle = zone.borderColor || '#ffffff';
+              ctx.lineWidth = 1.6 / zoom;
+              ctx.stroke(cache.borderPath);
+            } else {
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+              ctx.lineWidth = 0.8 / zoom;
+              ctx.stroke(cache.borderPath);
+            }
+            ctx.restore();
+          }
+        }
+      } else if (Array.isArray(zone.points) && zone.points.length >= 3) {
+        ctx.beginPath();
+        var p0 = worldToScreen(zone.points[0].x, zone.points[0].y);
+        ctx.moveTo(p0.x, p0.y);
+        for (var i = 1; i < zone.points.length; i++) {
+          var pi = worldToScreen(zone.points[i].x, zone.points[i].y);
+          ctx.lineTo(pi.x, pi.y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = hexToRgba(zone.fillColor, fillAlpha);
+        ctx.fill();
+        ctx.strokeStyle = isTarget ? (zone.borderColor || '#ffffff') : 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = isTarget ? 1.8 : 0.8;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawTargetOverlay() {
+      var sp = worldToScreen(matchInfo.center.x, matchInfo.center.y);
+      ctx.save();
+
+      // In region mode, add a subtle locating ring around the target so it stands out immediately
+      if (view.mode === 'region' || view.zoom < 0.55) {
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 16, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.7)';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.strokeStyle = '#4ade80';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      var bannerImg = matchInfo.bannerPath ? getIconImage(matchInfo.bannerPath, scheduleRender) : null;
+      if (bannerImg) {
+        var bW = view.zoom < 0.5 ? 16 : 20;
+        var bH = bW * 2;
+        ctx.imageSmoothingEnabled = false;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.75)';
+        ctx.shadowBlur = 4;
+        ctx.drawImage(bannerImg, Math.round(sp.x - bW / 2), Math.round(sp.y - bH + 4), bW, bH);
+        ctx.shadowBlur = 0;
+      } else if (matchInfo.kind !== 'zone' || view.mode === 'region') {
+        ctx.fillStyle = '#4ade80';
+        ctx.strokeStyle = '#0f1215';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Crisp settlement label
+      var labelText = matchInfo.name;
+      if (labelText) {
+        var fontSize = view.zoom < 0.5 ? 12 : 13;
+        ctx.font = 'bold ' + fontSize + 'px MinecraftSeven, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        var labelY = bannerImg ? (sp.y + 8) : (sp.y + 8);
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = 'rgba(10, 12, 15, 0.9)';
+        ctx.strokeText(labelText, Math.round(sp.x), Math.round(labelY));
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(labelText, Math.round(sp.x), Math.round(labelY));
+      }
+
+      ctx.restore();
+    }
+
+    function drawNeighborLabels(minX, minY, maxX, maxY) {
+      if (view.zoom < 0.25) return;
+      ctx.save();
+      ctx.font = '10px MinecraftSeven, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      var zones = mapData.zones || [];
+      for (var i = 0; i < zones.length; i++) {
+        var z = zones[i];
+        if (matchInfo.item && z.id === matchInfo.item.id) continue;
+        if (z.tier === 'state' && view.zoom >= 0.7) continue;
+        var m = computeZoneMetrics(z);
+        var cx = m.center.x, cy = m.center.y;
+        if (cx < minX || cx > maxX || cy < minY || cy > maxY) continue;
+        var sp = worldToScreen(cx, cy);
+        var txt = cleanName(z.name);
+        if (!txt) continue;
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(10, 12, 15, 0.8)';
+        ctx.strokeText(txt, Math.round(sp.x), Math.round(sp.y));
+        ctx.fillStyle = 'rgba(218, 224, 232, 0.72)';
+        ctx.fillText(txt, Math.round(sp.x), Math.round(sp.y));
+      }
+
+      // Also show subtle marker dots belonging to this location when zoomed in
+      if (view.zoom >= 1.2 && matchInfo.kind === 'zone') {
+        var markers = mapData.markers || [];
+        for (var j = 0; j < markers.length; j++) {
+          var mk = markers[j];
+          if (mk.parentId !== matchInfo.id) continue;
+          if (mk.x < minX || mk.x > maxX || mk.y < minY || mk.y > maxY) continue;
+          var mp = worldToScreen(mk.x, mk.y);
+          ctx.fillStyle = '#facc15';
+          ctx.strokeStyle = '#111';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(mp.x, mp.y, 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function render() {
+      rafId = null;
+      if (destroyed) return;
+
+      var w = view.cssWidth;
+      var h = view.cssHeight;
+      var dpr = view.dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#0b0d10';
+      ctx.fillRect(0, 0, w, h);
+
+      var zoom = view.zoom;
+      var minX = view.x - (w / 2) / zoom;
+      var minY = view.y - (h / 2) / zoom;
+      var maxX = view.x + (w / 2) / zoom;
+      var maxY = view.y + (h / 2) / zoom;
+
+      ctx.imageSmoothingEnabled = false;
+
+      // 1. Instant overview slice background
+      if (sharedOverviewImg && sharedOverviewImg.complete && sharedOverviewImg.naturalWidth > 0) {
+        var visMinX = Math.max(0, minX);
+        var visMinY = Math.max(0, minY);
+        var visMaxX = Math.min(manifest.width, maxX);
+        var visMaxY = Math.min(manifest.height, maxY);
+        if (visMaxX > visMinX && visMaxY > visMinY) {
+          var sxScale = sharedOverviewImg.naturalWidth / manifest.width;
+          var syScale = sharedOverviewImg.naturalHeight / manifest.height;
+          var dp = worldToScreen(visMinX, visMinY);
+          ctx.drawImage(
+            sharedOverviewImg,
+            visMinX * sxScale,
+            visMinY * syScale,
+            (visMaxX - visMinX) * sxScale,
+            (visMaxY - visMinY) * syScale,
+            dp.x,
+            dp.y,
+            (visMaxX - visMinX) * zoom,
+            (visMaxY - visMinY) * zoom
+          );
+        }
+      }
+
+      // 2. Crisp high-res 1024x1024 tiles (ONLY visible 1-4 tiles!)
+      if (zoom >= 0.3) {
+        var minCol = Math.max(0, Math.floor(minX / manifest.tileSize));
+        var maxCol = Math.min(manifest.cols - 1, Math.floor(maxX / manifest.tileSize));
+        var minRow = Math.max(0, Math.floor(minY / manifest.tileSize));
+        var maxRow = Math.min(manifest.rows - 1, Math.floor(maxY / manifest.tileSize));
+        for (var r = minRow; r <= maxRow; r++) {
+          for (var c = minCol; c <= maxCol; c++) {
+            var tile = getTile(c, r, manifest, scheduleRender);
+            if (tile && tile.complete && tile.naturalWidth > 0) {
+              var twx = c * manifest.tileSize;
+              var twy = r * manifest.tileSize;
+              var sp = worldToScreen(twx, twy);
+              var sw = Math.min(manifest.tileSize, manifest.width - twx) * zoom;
+              var sh = Math.min(manifest.tileSize, manifest.height - twy) * zoom;
+              ctx.drawImage(tile, sp.x, sp.y, sw, sh);
+            }
+          }
+        }
+      }
+
+      // 3. Neighboring zones (subtle context)
+      var zones = mapData.zones || [];
+      for (var i = 0; i < zones.length; i++) {
+        if (matchInfo.item && zones[i].id === matchInfo.item.id) continue;
+        drawZoneItem(zones[i], false, minX, minY, maxX, maxY);
+      }
+
+      // 4. Target location zone (prominent)
+      if (matchInfo.kind === 'zone' && matchInfo.item) {
+        drawZoneItem(matchInfo.item, true, minX, minY, maxX, maxY);
+      }
+
+      // 5. Neighbor labels & target banner/label
+      drawNeighborLabels(minX, minY, maxX, maxY);
+      drawTargetOverlay();
+    }
+
+    function scheduleRender() {
+      if (destroyed || rafId !== null) return;
+      rafId = requestAnimationFrame(render);
+    }
+
+    function updateCoordsText(mcX, mcZ) {
+      if (coordsBadge) {
+        coordsBadge.textContent = 'X: ' + mcX + ', Z: ' + mcZ;
+      }
+    }
+
+    // --- Pointer pan & zoom interaction (view-only) ---
+    var dragging = false;
+    var dragStartX = 0, dragStartY = 0;
+    var dragOriginX = 0, dragOriginY = 0;
+
+    canvas.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      dragging = true;
+      view.wheelActive = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragOriginX = view.x;
+      dragOriginY = view.y;
+      canvas.setPointerCapture(e.pointerId);
+      canvas.classList.add('grabbing');
+    });
+
+    canvas.addEventListener('pointermove', function (e) {
+      var rect = canvas.getBoundingClientRect();
+      var sx = e.clientX - rect.left;
+      var sy = e.clientY - rect.top;
+      if (dragging) {
+        var dx = (e.clientX - dragStartX) / view.zoom;
+        var dy = (e.clientY - dragStartY) / view.zoom;
+        view.x = clamp(dragOriginX - dx, 0, manifest.width);
+        view.y = clamp(dragOriginY - dy, 0, manifest.height);
+        scheduleRender();
+      }
+      var wp = screenToWorld(sx, sy);
+      var mc = worldToMinecraft(wp.x, wp.y, mapData);
+      updateCoordsText(mc.x, mc.z);
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      canvas.classList.remove('grabbing');
+      try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+    }
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('pointerleave', function () {
+      if (!dragging) {
+        updateCoordsText(matchInfo.mcCoords.x, matchInfo.mcCoords.z);
+      }
+    });
+
+    // Double-click to zoom in cleanly
+    canvas.addEventListener('dblclick', function (e) {
+      var rect = canvas.getBoundingClientRect();
+      var sx = e.clientX - rect.left;
+      var sy = e.clientY - rect.top;
+      var before = screenToWorld(sx, sy);
+      view.zoom = clamp(view.zoom * 1.5, view.minZoom, view.maxZoom);
+      view.x = before.x - (sx - view.cssWidth / 2) / view.zoom;
+      view.y = before.y - (sy - view.cssHeight / 2) / view.zoom;
+      scheduleRender();
+    });
+
+    // Wheel zoom (only when user clicked map or holds Ctrl, so normal page scroll is never trapped)
+    canvas.addEventListener('wheel', function (e) {
+      if (!view.wheelActive && !e.ctrlKey) return;
+      e.preventDefault();
+      var rect = canvas.getBoundingClientRect();
+      var sx = e.clientX - rect.left;
+      var sy = e.clientY - rect.top;
+      var before = screenToWorld(sx, sy);
+      var factor = e.deltaY < 0 ? 1.22 : (1 / 1.22);
+      view.zoom = clamp(view.zoom * factor, view.minZoom, view.maxZoom);
+      view.x = before.x - (sx - view.cssWidth / 2) / view.zoom;
+      view.y = before.y - (sy - view.cssHeight / 2) / view.zoom;
+      scheduleRender();
+    }, { passive: false });
+
+    document.addEventListener('pointerdown', function (e) {
+      if (!containerEl.contains(e.target)) {
+        view.wheelActive = false;
+      }
+    });
+
+    // HUD buttons
+    if (btnFocus) {
+      btnFocus.addEventListener('click', function () { applyFit('focus'); });
+    }
+    if (btnRegion) {
+      btnRegion.addEventListener('click', function () { applyFit('region'); });
+    }
+    if (btnZoomIn) {
+      btnZoomIn.addEventListener('click', function () {
+        view.zoom = clamp(view.zoom * 1.35, view.minZoom, view.maxZoom);
+        scheduleRender();
+      });
+    }
+    if (btnZoomOut) {
+      btnZoomOut.addEventListener('click', function () {
+        view.zoom = clamp(view.zoom / 1.35, view.minZoom, view.maxZoom);
+        scheduleRender();
+      });
+    }
+    if (btnRecenter) {
+      btnRecenter.addEventListener('click', function () {
+        applyFit(view.mode);
+      });
+    }
+
+    // Responsive sizing
+    var ro = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(function () { resizeCanvas(); });
+      ro.observe(canvas);
+    } else {
+      global.addEventListener('resize', resizeCanvas);
+    }
+
+    // Kick off initial layout + overview load
+    resizeCanvas();
+    applyFit('focus');
+    updateCoordsText(matchInfo.mcCoords.x, matchInfo.mcCoords.z);
+    loadOverview(function () { scheduleRender(); });
+
+    return {
+      destroy: function () {
+        destroyed = true;
+        if (rafId !== null) cancelAnimationFrame(rafId);
+        if (ro) ro.disconnect();
+      }
+    };
+  }
+
+  global.PMZLocationMap = {
+    getMapData: getMapData,
+    findLocationOnMap: findLocationOnMap,
+    getTierLabel: getTierLabel,
+    getTierShort: getTierShort,
+    toWikiIconPath: toWikiIconPath,
+    createMiniMap: createMiniMap
+  };
+})(window);

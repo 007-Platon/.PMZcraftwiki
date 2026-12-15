@@ -10,6 +10,26 @@ if (-not (Test-Path $skinsDir)) {
     New-Item -ItemType Directory -Path $skinsDir -Force | Out-Null
 }
 
+function Unquote-YamlValue {
+    param([string]$Val)
+    if ($null -eq $Val) { return "" }
+    $s = $Val.Trim()
+    if ($s.Length -ge 2) {
+        if ($s.StartsWith('"') -and $s.EndsWith('"')) {
+            $inner = $s.Substring(1, $s.Length - 2)
+            $inner = $inner -replace '\\"', '"'
+            $inner = $inner -replace '\\\\', '\'
+            return $inner
+        }
+        if ($s.StartsWith("'") -and $s.EndsWith("'")) {
+            $inner = $s.Substring(1, $s.Length - 2)
+            $inner = $inner -replace "''", "'"
+            return $inner
+        }
+    }
+    return $s
+}
+
 function Test-IsValidPng {
     param([byte[]]$Bytes)
     if ($null -eq $Bytes -or $Bytes.Length -lt 24) { return $false }
@@ -113,20 +133,39 @@ if (Test-Path $pagesDir) {
                 $tags += [string]$matches[1].Trim()
             }
 
-            # Parse other key: value pairs
+            # Parse other key: value pairs (including multi-line & inline YAML lists)
             $fmLines = $frontmatter -split "\r?\n"
+            $currentKey = $null
+            $mediaKeys = @('skin', 'head', 'image', 'avatar', 'logo', 'banner', 'map', 'icon', 'flag', 'emblem', 'coat_of_arms', 'герб', 'прапор', 'банер', 'логотип')
             foreach ($line in $fmLines) {
-                if ($line -match '^([^:]+)\s*:\s*(.*)$') {
+                if ($line -match '^([A-Za-zА-Яа-яІіЇїЄєҐґ0-9_\- ]+?)\s*:\s*(.*)$') {
                     $k = $matches[1].Trim()
-                    $v = $matches[2].Trim().Trim('"`''')
+                    $rawVal = $matches[2].Trim()
+                    $currentKey = $k
                     if ($k -ne "tags") {
+                        # Handle inline YAML list: [item1, item2]
+                        if ($rawVal -match '^\[(.*)\]$') {
+                            $parts = ($matches[1] -split ",") | ForEach-Object { Unquote-YamlValue $_ } | Where-Object { $_ -ne "" }
+                            $v = $parts -join ", "
+                        } else {
+                            $v = Unquote-YamlValue $rawVal
+                        }
                         if ($v -match '(?i)PMZ_Wiki[\\/](.*)$') {
                             $v = $matches[1]
                         }
-                        if ($k -in @('skin', 'head', 'image', 'avatar', 'logo', 'banner', 'map', 'icon')) {
+                        if ($k.ToLower() -in $mediaKeys) {
                             $v = $v -replace '\\', '/'
                         }
                         $metadata[$k] = [string]$v
+                    }
+                } elseif ($currentKey -and $currentKey -ne "tags" -and $line -match '^\s+-\s*(.+)$') {
+                    $itemVal = Unquote-YamlValue $matches[1]
+                    if ($itemVal) {
+                        if ($metadata.ContainsKey($currentKey) -and -not [string]::IsNullOrWhiteSpace($metadata[$currentKey])) {
+                            $metadata[$currentKey] = $metadata[$currentKey] + ", " + $itemVal
+                        } else {
+                            $metadata[$currentKey] = [string]$itemVal
+                        }
                     }
                 }
             }
