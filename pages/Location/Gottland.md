@@ -7,4 +7,5 @@ owner: "[[Herr Brechender]]"
 residents:
   - "[[Herr Brechender]]"
   - "[[Атаман]]"
+built: "2025"
 ---

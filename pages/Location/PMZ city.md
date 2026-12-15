@@ -3,7 +3,6 @@ tags:
   - location
 logo: images\Logos\PMZcity.png
 banner:
-map:
 owner: "[[Платон]]"
 built: "2021"
 residents:
