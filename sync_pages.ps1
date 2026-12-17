@@ -315,8 +315,11 @@ $jsonArticles = $articles | ConvertTo-Json -Depth 5
 $jsonSkins = if ($skins.Count -gt 0) { $skins | ConvertTo-Json -Depth 3 } else { "{}" }
 $jsonWikiImages = if ($wikiImages.Count -gt 0) { $wikiImages | ConvertTo-Json -Depth 3 } else { "{}" }
 
+$buildVersion = (Get-Date).ToString("yyyyMMddHHmmss")
+
 $jsContent = @"
 // Auto-generated from Obsidian files in pages/
+window.WIKI_BUILD_VERSION = "$buildVersion";
 window.WIKI_DATABASES = $jsonDatabases;
 window.WIKI_ARTICLES = $jsonArticles;
 window.WIKI_SKINS = $jsonSkins;
@@ -324,5 +327,37 @@ window.WIKI_IMAGES = $jsonWikiImages;
 "@
 
 [System.IO.File]::WriteAllText($outputJs, $jsContent, [System.Text.Encoding]::UTF8)
+
+# Auto-bump cache-busting ?v=<timestamp> on local CSS/JS/frame assets in empty.html and index.html
+# so iOS Safari and mobile browsers immediately fetch fresh scripts/styles after every GitHub Pages deploy
+$versionedAssets = @(
+    'style.css',
+    'template_styles.css',
+    'minecraft_fonts.css',
+    'marked.min.js',
+    'pages_data.js',
+    'skin_renderer.js',
+    'evolution_graph.js',
+    'map/base_map_data.js',
+    'map/tiles_manifest.js',
+    'location_map_widget.js',
+    'images/icons/map-frame.png'
+)
+foreach ($htmlName in @('empty.html', 'index.html')) {
+    $htmlPath = Join-Path $PSScriptRoot $htmlName
+    if (Test-Path $htmlPath) {
+        $htmlText = [System.IO.File]::ReadAllText($htmlPath, [System.Text.Encoding]::UTF8)
+        $updated = $htmlText
+        foreach ($asset in $versionedAssets) {
+            $escAsset = [regex]::Escape($asset)
+            $pattern = "(?<=['""])($escAsset)(?:\?v=[0-9a-zA-Z_\-]+)?(?=['""])"
+            $updated = [regex]::Replace($updated, $pattern, ('$1?v=' + $buildVersion))
+        }
+        if ($updated -ne $htmlText) {
+            [System.IO.File]::WriteAllText($htmlPath, $updated, [System.Text.Encoding]::UTF8)
+        }
+    }
+}
+
 $skinFileCount = if (Test-Path $skinsDir) { (Get-ChildItem -Path $skinsDir -Filter "*.png" -File).Count } else { 0 }
-Write-Host "Synced $($databases.Count) database(s), $($articles.Count) article(s), $skinFileCount skin(s), and $($wikiImages.Count) image ref(s) to pages_data.js"
+Write-Host "Synced $($databases.Count) database(s), $($articles.Count) article(s), $skinFileCount skin(s), and $($wikiImages.Count) image ref(s) to pages_data.js (v=$buildVersion)"

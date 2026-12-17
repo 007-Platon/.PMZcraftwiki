@@ -1,20 +1,23 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html class="client-js" lang="uk" dir="ltr">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>PMZ Craft Wiki</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="template_styles.css">
+<link rel="stylesheet" href="style.css?v=20261217124513">
+<link rel="stylesheet" href="template_styles.css?v=20261217124513">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="apple-touch-icon" href="images/logo.png">
 <link rel="icon" href="images/logo.png">
-<script src="marked.min.js"></script>
-<script src="pages_data.js"></script>
-<script src="skin_renderer.js"></script>
-<script src="evolution_graph.js"></script>
-<script src="map/base_map_data.js"></script>
-<script src="map/tiles_manifest.js"></script>
-<script src="location_map_widget.js"></script>
+<script src="marked.min.js?v=20261217124513"></script>
+<script src="pages_data.js?v=20261217124513"></script>
+<script src="skin_renderer.js?v=20261217124513"></script>
+<script src="evolution_graph.js?v=20261217124513"></script>
+<script src="map/base_map_data.js?v=20261217124513"></script>
+<script src="map/tiles_manifest.js?v=20261217124513"></script>
+<script src="location_map_widget.js?v=20261217124513"></script>
 <style>
   @font-face {
     font-family: 'MinecraftSeven';
@@ -2273,9 +2276,9 @@
     display: inline-block;
     max-width: 100%;
     box-sizing: border-box;
-    border-style: solid;
-    border-width: 18px;
-    border-image-source: url("images/icons/map-frame.png");
+    border: 18px solid transparent;
+    -webkit-border-image: url("images/icons/map-frame.png?v=20261217124513") 14 fill round;
+    border-image-source: url("images/icons/map-frame.png?v=20261217124513");
     border-image-slice: 14 fill;
     border-image-repeat: round;
     image-rendering: pixelated;
@@ -2893,12 +2896,15 @@
       max-height: 62%;
     }
     .pmz-mc-map-figure {
+      display: block;
       margin: 14px auto;
       width: 100%;
+      box-sizing: border-box;
     }
     .pmz-mc-map-frame {
       border-width: 12px;
       display: block;
+      width: 100%;
     }
     .pmz-mc-map-img {
       max-height: 380px;
@@ -2950,7 +2956,7 @@
     }
   }
 </style>
-<link rel="stylesheet" href="minecraft_fonts.css" id="pmz-minecraft-fonts">
+<link rel="stylesheet" href="minecraft_fonts.css?v=20261217124513" id="pmz-minecraft-fonts">
 </head>
 <body class="skin-vector-legacy mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Minecraft_Wiki page-Main_Page rootpage-Minecraft_Wiki skin-vector action-view wgl-darkmode wgl-theme-dark"><div id="mw-page-base" class="noprint"></div>
 <div id="mw-head-base" class="noprint"></div>

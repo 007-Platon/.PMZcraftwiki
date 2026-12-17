@@ -1,4 +1,5 @@
 ﻿// Auto-generated from Obsidian files in pages/
+window.WIKI_BUILD_VERSION = "20261217124513";
 window.WIKI_DATABASES = {
     "Локації":  {
                     "filterTag":  "location",
