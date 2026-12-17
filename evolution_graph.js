@@ -573,7 +573,7 @@
       '      </div>',
       '    </div>',
       '    <div class="pmz-evo-toolbar-right">',
-      '      <button type="button" class="pmz-ctrl-btn" id="evo-stats-btn" title="Топ рекрутерів">🏆 Топ</button>',
+      '      <button type="button" class="pmz-ctrl-btn" id="evo-stats-btn" title="Топ рекрутерів">Топ</button>',
       '      <button type="button" class="pmz-ctrl-btn" id="evo-zoom-in" title="Збільшити">+</button>',
       '      <button type="button" class="pmz-ctrl-btn" id="evo-zoom-out" title="Зменшити">−</button>',
       '      <button type="button" class="pmz-ctrl-btn" id="evo-fit-btn" title="Вмістити всю мапу">Вмістити</button>',
@@ -594,7 +594,7 @@
       '      <div class="pmz-evo-nodes" id="pmz-evo-nodes"></div>',
       '    </div>',
       '    <div class="pmz-evo-tl-hud" id="pmz-evo-tl-hud" style="display:none;"></div>',
-      '    <div class="pmz-evo-hint">Перетягуйте мапу • Колесико — зум • Клік — гілка • 2× клік — профіль</div>',
+      '    <div class="pmz-evo-hint" id="pmz-evo-hint">' + ((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ? 'Проводьте пальцем • 2 пальці — зум • Тап — деталі' : 'Перетягуйте мапу • Колесико — зум • Клік — гілка • 2× клік — профіль') + '</div>',
       '    <div class="pmz-evo-drawer" id="pmz-evo-drawer" style="display:none;"></div>',
       '    <div class="pmz-evo-stats-pop" id="pmz-evo-stats-pop" style="display:none;"></div>',
       '  </div>',
@@ -678,6 +678,7 @@
       });
       el.addEventListener('click', function(e) {
         e.stopPropagation();
+        if (Date.now() < suppressClickUntil) return;
         selectNode(state.selectedId === n.id ? null : n.id);
       });
       el.addEventListener('dblclick', function(e) {
@@ -913,9 +914,11 @@
       var pos = currentLayout.positions[nodeId];
       var vw = viewportEl.clientWidth || 900;
       var vh = viewportEl.clientHeight || 600;
-      state.scale = Math.max(state.scale, 0.92);
+      var isNarrow = vw <= 640;
+      state.scale = Math.max(state.scale, isNarrow ? 0.85 : 0.92);
       state.tx = vw / 2 - pos.x * state.scale;
-      state.ty = vh / 2 - pos.y * state.scale;
+      // On narrow mobile screens, position focused node above the bottom-sheet drawer
+      state.ty = (isNarrow ? vh * 0.33 : vh / 2) - pos.y * state.scale;
       if (smooth) {
         worldEl.classList.add('is-animating');
         applyTransform();
@@ -1069,36 +1072,123 @@
       }
     }
 
-    // Pan & Zoom interactions
+    // Pan & Multi-Touch Pinch-to-Zoom interactions (mouse + mobile touchscreens)
+    var activePointers = {};
     var isPanning = false;
+    var hasDragged = false;
+    var suppressClickUntil = 0;
     var panStartX = 0, panStartY = 0;
     var origTx = 0, origTy = 0;
+    var pinchState = null;
+
+    function getPointerList() {
+      var list = [];
+      for (var k in activePointers) {
+        if (Object.prototype.hasOwnProperty.call(activePointers, k)) {
+          list.push(activePointers[k]);
+        }
+      }
+      return list;
+    }
+
+    function beginPinch(p1, p2) {
+      var rect = viewportEl.getBoundingClientRect();
+      var midX = ((p1.x + p2.x) / 2) - rect.left;
+      var midY = ((p1.y + p2.y) / 2) - rect.top;
+      var dist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+      pinchState = {
+        startDist: dist,
+        startScale: state.scale,
+        startMidX: midX,
+        startMidY: midY,
+        origTx: state.tx,
+        origTy: state.ty
+      };
+      isPanning = false;
+      hasDragged = true;
+    }
 
     viewportEl.addEventListener('pointerdown', function(e) {
-      if (e.target.closest('.pmz-evo-node, .pmz-evo-drawer, .pmz-evo-stats-pop')) return;
-      isPanning = true;
-      panStartX = e.clientX;
-      panStartY = e.clientY;
-      origTx = state.tx;
-      origTy = state.ty;
-      viewportEl.classList.add('is-panning');
-      if (viewportEl.setPointerCapture && e.pointerId !== undefined) {
-        try { viewportEl.setPointerCapture(e.pointerId); } catch (err) {}
+      if (e.target.closest('.pmz-evo-drawer, .pmz-evo-stats-pop')) return;
+      // Only handle primary mouse button or touch/pen
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      activePointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var pts = getPointerList();
+
+      if (pts.length === 1) {
+        isPanning = true;
+        hasDragged = false;
+        pinchState = null;
+        panStartX = e.clientX;
+        panStartY = e.clientY;
+        origTx = state.tx;
+        origTy = state.ty;
+      } else if (pts.length === 2) {
+        beginPinch(pts[0], pts[1]);
+        viewportEl.classList.add('is-panning');
       }
     });
+
     window.addEventListener('pointermove', function(e) {
-      if (!isPanning) return;
-      state.tx = origTx + (e.clientX - panStartX);
-      state.ty = origTy + (e.clientY - panStartY);
-      applyTransform();
+      if (!activePointers[e.pointerId]) return;
+      activePointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var pts = getPointerList();
+
+      if (pts.length === 2 && pinchState) {
+        var rect = viewportEl.getBoundingClientRect();
+        var curMidX = ((pts[0].x + pts[1].x) / 2) - rect.left;
+        var curMidY = ((pts[0].y + pts[1].y) / 2) - rect.top;
+        var curDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        var nextScale = Math.max(0.22, Math.min(2.6, pinchState.startScale * (curDist / pinchState.startDist)));
+        var ratio = nextScale / pinchState.startScale;
+        state.scale = nextScale;
+        state.tx = curMidX - (pinchState.startMidX - pinchState.origTx) * ratio;
+        state.ty = curMidY - (pinchState.startMidY - pinchState.origTy) * ratio;
+        applyTransform();
+        return;
+      }
+
+      if (pts.length === 1 && isPanning) {
+        var dx = e.clientX - panStartX;
+        var dy = e.clientY - panStartY;
+        if (!hasDragged && Math.hypot(dx, dy) > 6) {
+          hasDragged = true;
+          viewportEl.classList.add('is-panning');
+        }
+        if (hasDragged) {
+          state.tx = origTx + dx;
+          state.ty = origTy + dy;
+          applyTransform();
+        }
+      }
     });
-    window.addEventListener('pointerup', function() {
-      if (isPanning) {
+
+    function onPointerEnd(e) {
+      if (!activePointers[e.pointerId]) return;
+      delete activePointers[e.pointerId];
+      if (hasDragged) {
+        suppressClickUntil = Date.now() + 180;
+      }
+      var pts = getPointerList();
+      if (pts.length === 1) {
+        // Seamless handoff from 2-finger pinch back to 1-finger pan
+        pinchState = null;
+        isPanning = true;
+        panStartX = pts[0].x;
+        panStartY = pts[0].y;
+        origTx = state.tx;
+        origTy = state.ty;
+      } else if (pts.length === 0) {
         isPanning = false;
+        pinchState = null;
         viewportEl.classList.remove('is-panning');
       }
-    });
+    }
+    window.addEventListener('pointerup', onPointerEnd);
+    window.addEventListener('pointercancel', onPointerEnd);
+
     viewportEl.addEventListener('click', function(e) {
+      if (Date.now() < suppressClickUntil) return;
       if (!e.target.closest('.pmz-evo-node, .pmz-evo-drawer, .pmz-evo-stats-pop')) {
         if (state.selectedId) selectNode(null);
       }
@@ -1412,7 +1502,7 @@
         return b.totalDescendants - a.totalDescendants;
       });
 
-      var h = '<div class="pmz-evo-stats-head"><span>🏆 Статистика запрошень</span><button type="button" id="evo-stats-close" class="pmz-evo-drawer-close">&times;</button></div>';
+      var h = '<div class="pmz-evo-stats-head"><span>Статистика запрошень</span><button type="button" id="evo-stats-close" class="pmz-evo-drawer-close">&times;</button></div>';
       h += '<div class="pmz-evo-stats-sec"><strong>Гілки засновників</strong>';
       topBranches.forEach(function(f) {
         h += '<button type="button" class="pmz-evo-stat-item" data-stat-jump="' + escapeHtml(f.id) + '">' +
