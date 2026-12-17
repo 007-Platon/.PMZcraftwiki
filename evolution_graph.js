@@ -29,6 +29,9 @@
     { stroke: '#fb923c', bg: 'rgba(251, 146, 60, 0.14)', glow: 'rgba(251, 146, 60, 0.45)' }
   ];
 
+  var ICON_PLAY_SVG = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="vertical-align:-1px;margin-right:5px;fill:currentColor;"><polygon points="2,1 9,5 2,9"/></svg>';
+  var ICON_STOP_SVG = '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="vertical-align:-1px;margin-right:5px;fill:currentColor;"><rect x="1.5" y="1.5" width="7" height="7"/></svg>';
+
   function escapeHtml(str) {
     return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
@@ -582,7 +585,7 @@
       '  </div>',
       '  <div class="pmz-evo-subbar">',
       '    <div class="pmz-evo-years-bar">',
-      '      <button type="button" class="pmz-ctrl-btn pmz-evo-play-btn" id="evo-play-btn" title="Програти історію росту сервера по роках">▶ Таймлапс</button>',
+      '      <button type="button" class="pmz-ctrl-btn pmz-evo-play-btn" id="evo-play-btn" title="Програти історію росту сервера по роках">' + ICON_PLAY_SVG + 'Таймлапс</button>',
       '      <div class="pmz-mode-pills" role="group" aria-label="Фільтр за роком">' + yearBtnsHtml + '</div>',
       '    </div>',
       '    <div class="pmz-evo-legend">' + legendHtml + '</div>',
@@ -950,7 +953,7 @@
       var vw = viewportEl.clientWidth || 960;
       var vh = viewportEl.clientHeight || 620;
       var s = Math.min(vw / contentW, vh / contentH, 1.05);
-      state.scale = Math.max(0.28, s);
+      state.scale = Math.max(0.14, s);
       var cx = (minX + maxX) / 2;
       var cy = (minY + maxY) / 2;
       state.tx = vw / 2 - cx * state.scale;
@@ -1139,7 +1142,7 @@
         var curMidX = ((pts[0].x + pts[1].x) / 2) - rect.left;
         var curMidY = ((pts[0].y + pts[1].y) / 2) - rect.top;
         var curDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
-        var nextScale = Math.max(0.22, Math.min(2.6, pinchState.startScale * (curDist / pinchState.startDist)));
+        var nextScale = Math.max(0.14, Math.min(2.6, pinchState.startScale * (curDist / pinchState.startDist)));
         var ratio = nextScale / pinchState.startScale;
         state.scale = nextScale;
         state.tx = curMidX - (pinchState.startMidX - pinchState.origTx) * ratio;
@@ -1200,7 +1203,7 @@
       var mx = e.clientX - rect.left;
       var my = e.clientY - rect.top;
       var factor = (e.deltaY < 0) ? 1.12 : 0.89;
-      var nextScale = Math.max(0.22, Math.min(2.4, state.scale * factor));
+      var nextScale = Math.max(0.14, Math.min(2.4, state.scale * factor));
       var ratio = nextScale / state.scale;
       state.tx = mx - (mx - state.tx) * ratio;
       state.ty = my - (my - state.ty) * ratio;
@@ -1211,7 +1214,7 @@
     function zoomBy(factor) {
       var vw = viewportEl.clientWidth || 900;
       var vh = viewportEl.clientHeight || 600;
-      var nextScale = Math.max(0.22, Math.min(2.4, state.scale * factor));
+      var nextScale = Math.max(0.14, Math.min(2.4, state.scale * factor));
       var ratio = nextScale / state.scale;
       state.tx = vw / 2 - (vw / 2 - state.tx) * ratio;
       state.ty = vh / 2 - (vh / 2 - state.ty) * ratio;
@@ -1256,7 +1259,7 @@
       state.timelapseRevealed = null;
       state.timelapseYear = null;
       if (playBtn) {
-        playBtn.textContent = '▶ Таймлапс';
+        playBtn.innerHTML = ICON_PLAY_SVG + 'Таймлапс';
         playBtn.classList.remove('active');
       }
       if (tlHudEl) {
@@ -1367,7 +1370,7 @@
       state.timelapseYear = steps[0].year;
 
       if (playBtn) {
-        playBtn.textContent = '⏹ Стоп';
+        playBtn.innerHTML = ICON_STOP_SVG + 'Стоп';
         playBtn.classList.add('active');
       }
 
