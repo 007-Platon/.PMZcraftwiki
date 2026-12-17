@@ -11,6 +11,7 @@
 <script src="marked.min.js"></script>
 <script src="pages_data.js"></script>
 <script src="skin_renderer.js"></script>
+<script src="evolution_graph.js"></script>
 <script src="map/base_map_data.js"></script>
 <script src="map/tiles_manifest.js"></script>
 <script src="location_map_widget.js"></script>
@@ -892,6 +893,236 @@
     text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
   }
 
+  /* Secondary toolbar row: Sorting + Minecraft Ore-UI Switch */
+  .pmz-players-subbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+    background: #222428;
+    border: 2px solid #1b1c1f;
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.04), inset -2px -2px rgba(0, 0, 0, 0.3);
+  }
+  .pmz-sort-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pmz-subbar-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #a6acb4;
+    white-space: nowrap;
+  }
+  .pmz-sort-dir-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #2b2e34;
+    color: #e6eaef;
+    border: 2px solid #181a1d;
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.08), inset -2px -2px 0 rgba(0, 0, 0, 0.32);
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+  .pmz-sort-dir-btn:hover {
+    background: #353940;
+    border-color: #1f8a52;
+    color: #ffffff;
+  }
+  .pmz-sort-dir-btn:active {
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.35);
+  }
+
+  /* Minecraft Bedrock Ore-UI Toggle Switch */
+  .pmz-mc-switch-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    padding-top: 4px; /* room for protruding 3D thumb */
+  }
+  .pmz-mc-switch-text {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #dce1e7;
+    white-space: nowrap;
+  }
+  .pmz-mc-switch-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+  .pmz-mc-switch-track {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 24px;
+    box-sizing: border-box;
+    background: #8c8d8f;
+    border: 2px solid #1b1c1d;
+    box-shadow: inset 0 2px 0 #a3a4a6, inset -2px 0 0 #9a9b9d;
+    transition: background-color 0.14s ease, box-shadow 0.14s ease;
+    flex-shrink: 0;
+  }
+  .pmz-mc-switch-input:checked + .pmz-mc-switch-track {
+    background: #3c8527;
+    box-shadow: inset 2px 2px 0 #52a535, inset 0 -2px 0 #2e6b1d;
+  }
+  .pmz-mc-switch-input:focus-visible + .pmz-mc-switch-track {
+    outline: 2px solid #4ade80;
+    outline-offset: 3px;
+  }
+  .pmz-mc-switch-icon-on,
+  .pmz-mc-switch-icon-off {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pmz-mc-switch-icon-on {
+    left: 11px;
+    width: 2px;
+    height: 10px;
+    background: #ffffff;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+  .pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-icon-on {
+    opacity: 1;
+  }
+  .pmz-mc-switch-icon-off {
+    right: 7px;
+    width: 10px;
+    height: 10px;
+    opacity: 1;
+    transition: opacity 0.12s ease;
+  }
+  .pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-icon-off {
+    opacity: 0;
+  }
+  .pmz-mc-switch-thumb {
+    position: absolute;
+    bottom: -2px;
+    left: -2px;
+    width: 27px;
+    height: 28px;
+    box-sizing: border-box;
+    background: #d0d1d4;
+    border: 2px solid #1b1c1d;
+    box-shadow: inset 2px 2px 0 #f2f2f3, inset -2px 0 0 #e2e3e5, inset 0 -5px 0 #58585a;
+    transform: translateX(0);
+    transition: transform 0.14s ease, background-color 0.12s ease;
+  }
+  .pmz-mc-switch-label:hover .pmz-mc-switch-thumb {
+    background: #dedfe2;
+  }
+  .pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-thumb {
+    transform: translateX(25px);
+  }
+  .pmz-year-badge {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-family: 'MinecraftSeven', Consolas, monospace;
+    font-size: 11px;
+    color: #9ee6b8;
+    background: rgba(19, 115, 66, 0.35);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    padding: 1px 6px;
+    pointer-events: none;
+  }
+  .pmz-players-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #9ba3ad;
+    padding: 28px 16px;
+    background: #1f2125;
+    border: 2px dashed #34373e;
+    font-size: 14px;
+  }
+  .pmz-list-doc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    background: #2b2e34;
+    color: #e6eaef !important;
+    border: 2px solid #181a1d;
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.08), inset -2px -2px 0 rgba(0, 0, 0, 0.32);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+  .pmz-list-doc-btn:hover {
+    background: #137342;
+    border-color: #1f9d5d;
+    color: #ffffff !important;
+  }
+  .pmz-year-divider {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    margin-bottom: 2px;
+    padding: 6px 12px;
+    background: linear-gradient(90deg, rgba(19, 115, 66, 0.24) 0%, rgba(34, 36, 40, 0.78) 55%, rgba(28, 30, 34, 0.4) 100%);
+    border: 2px solid #1b1c1f;
+    border-left: 4px solid #22c55e;
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.04), inset -2px -2px rgba(0, 0, 0, 0.3);
+  }
+  .pmz-year-divider:first-child {
+    margin-top: 0;
+  }
+  .pmz-year-divider-label {
+    font-family: 'MinecraftSeven', 'MinecraftFive', sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 0.8px;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  }
+  .pmz-year-divider-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(74, 222, 128, 0.4) 0%, rgba(255, 255, 255, 0.08) 100%);
+  }
+  .pmz-year-divider-count {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #a6e3b8;
+    background: rgba(18, 20, 23, 0.75);
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pmz-mc-switch-track,
+    .pmz-mc-switch-thumb,
+    .pmz-mc-switch-icon-on,
+    .pmz-mc-switch-icon-off {
+      transition: none !important;
+    }
+  }
+
   .pmz-players-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
@@ -1334,7 +1565,664 @@
     background: #484c52;
   }
 
+  /* =====================================================================
+     PLAYER EVOLUTION INTERACTIVE MAP ("Еволюція гравців")
+     ===================================================================== */
+  .pmz-evo-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+  .pmz-evo-shell.is-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #1a1c20;
+    padding: 12px;
+    box-sizing: border-box;
+    width: 100vw;
+    height: 100vh;
+  }
+  .pmz-evo-shell.is-fullscreen .pmz-evo-viewport {
+    flex: 1;
+    height: auto !important;
+    min-height: 0;
+  }
+  body.pmz-evo-fullscreen-active {
+    overflow: hidden !important;
+  }
+  body.pmz-evo-fullscreen-active #mw-navigation,
+  body.pmz-evo-fullscreen-active #mw-head-base,
+  body.pmz-evo-fullscreen-active #mw-page-base,
+  body.pmz-evo-fullscreen-active #footer,
+  body.pmz-evo-fullscreen-active #firstHeading {
+    display: none !important;
+  }
+  body.pmz-evo-fullscreen-active #content {
+    position: static !important;
+    z-index: auto !important;
+  }
+  .pmz-evo-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .pmz-evo-toolbar-left,
+  .pmz-evo-toolbar-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pmz-evo-search-wrap {
+    position: relative;
+  }
+  .pmz-evo-search {
+    margin: 0 !important;
+    width: 215px !important;
+    padding: 5px 10px !important;
+    font-size: 12.5px !important;
+  }
+  .pmz-evo-search-results {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #1d1f24;
+    border: 2px solid #141518;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+    z-index: 50;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .pmz-evo-search-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: #e6eaef;
+    border: none;
+    border-bottom: 1px solid #2a2d33;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pmz-evo-search-item:hover {
+    background: #28342e;
+    color: #ffffff;
+  }
+  .pmz-evo-search-item small {
+    margin-left: auto;
+    color: #8b949e;
+    font-size: 11px;
+  }
+  .pmz-evo-search-empty {
+    padding: 8px 10px;
+    color: #8b949e;
+    font-size: 12px;
+  }
+
+  .pmz-evo-subbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 7px 10px;
+    background: #222428;
+    border: 2px solid #1b1c1f;
+  }
+  .pmz-evo-years-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pmz-evo-play-btn {
+    font-weight: 600;
+  }
+  .pmz-evo-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pmz-evo-legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1b1d21;
+    color: #dce1e7;
+    border: 1px solid #32363e;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.12s ease, background-color 0.12s ease;
+  }
+  .pmz-evo-legend-chip:hover {
+    border-color: var(--chip-color, #4ade80);
+    background: #25282e;
+  }
+  .pmz-evo-legend-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--chip-color, #4ade80);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .pmz-evo-legend-num {
+    color: #8f98a3;
+    font-size: 11px;
+  }
+
+  .pmz-evo-viewport {
+    position: relative;
+    width: 100%;
+    height: 660px;
+    background-color: #181a1e;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border: 2px solid #151619;
+    box-shadow: inset 0 4px 18px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+  }
+  .pmz-evo-viewport.is-panning {
+    cursor: grabbing;
+  }
+  .pmz-evo-world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+  }
+  .pmz-evo-world.is-animating {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pmz-evo-svg {
+    position: absolute;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .pmz-evo-edge {
+    opacity: 0.72;
+    transition: opacity 0.16s ease, stroke-width 0.16s ease;
+  }
+  .pmz-evo-edge.is-secondary {
+    opacity: 0.62;
+  }
+  .pmz-evo-edge.is-highlighted {
+    opacity: 1 !important;
+    stroke-width: 3.3px !important;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.25));
+  }
+  .pmz-evo-edge.is-dimmed {
+    opacity: 0.12 !important;
+  }
+
+  .pmz-evo-col-band {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(255, 255, 255, 0.08);
+    border-top: 3px solid rgba(34, 197, 94, 0.45);
+    pointer-events: none;
+    box-sizing: border-box;
+  }
+  .pmz-evo-col-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 12px;
+    background: rgba(19, 115, 66, 0.22);
+    border-bottom: 1px solid rgba(74, 222, 128, 0.25);
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 16px;
+    color: #ffffff;
+  }
+  .pmz-evo-col-header small {
+    font-size: 11px;
+    color: #a6e3b8;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 1px 6px;
+  }
+
+  .pmz-evo-node {
+    position: absolute;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 8px;
+    background: #23262b;
+    border: 2px solid #353942;
+    border-left: 4px solid var(--node-accent, #4ade80);
+    box-shadow: inset 1px 1px rgba(255, 255, 255, 0.06), 0 4px 12px rgba(0, 0, 0, 0.42);
+    cursor: pointer;
+    transition: opacity 0.32s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.25s ease, background-color 0.16s ease;
+  }
+  .pmz-evo-node.is-founder {
+    background: linear-gradient(135deg, var(--node-bg, rgba(74, 222, 128, 0.14)) 0%, #23262b 80%);
+    border-color: var(--node-accent, #4ade80);
+  }
+  .pmz-evo-node:hover,
+  .pmz-evo-node.is-highlighted {
+    border-color: var(--node-accent, #4ade80);
+    background: #2b2f36;
+    box-shadow: 0 0 0 1px var(--node-accent, #4ade80), 0 6px 18px var(--node-glow, rgba(74, 222, 128, 0.35));
+    z-index: 8;
+  }
+  .pmz-evo-node.is-selected {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px var(--node-accent, #4ade80), 0 8px 24px var(--node-glow, rgba(74, 222, 128, 0.5));
+    z-index: 12;
+  }
+  .pmz-evo-node.is-dimmed {
+    opacity: 0.22;
+  }
+  .pmz-evo-node.is-tl-hidden {
+    opacity: 0 !important;
+    transform: scale(0.76);
+    pointer-events: none;
+  }
+  .pmz-evo-node.is-tl-entering {
+    border-color: #ffffff !important;
+    box-shadow: 0 0 0 2px var(--node-accent, #4ade80), 0 0 22px var(--node-glow, rgba(74, 222, 128, 0.7)) !important;
+    z-index: 14;
+  }
+  .pmz-evo-edge.is-tl-hidden {
+    opacity: 0 !important;
+  }
+  .pmz-evo-edge.is-tl-drawing {
+    transition: stroke-dashoffset 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
+  }
+  .pmz-evo-col-band {
+    transition: opacity 0.35s ease, border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .pmz-evo-col-band.is-tl-col-hidden {
+    opacity: 0.14;
+  }
+  .pmz-evo-col-band.is-tl-col-active {
+    background: rgba(34, 197, 94, 0.06);
+    border-color: rgba(74, 222, 128, 0.32);
+    border-top-color: #4ade80;
+  }
+
+  /* Floating Timelapse HUD */
+  .pmz-evo-tl-hud {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 280px;
+    max-width: calc(100% - 32px);
+    background: rgba(24, 26, 31, 0.92);
+    border: 2px solid #141518;
+    border-top: 3px solid #22c55e;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+    padding: 8px 14px 9px;
+    z-index: 26;
+    pointer-events: none;
+    backdrop-filter: blur(4px);
+  }
+  .pmz-evo-tl-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .pmz-evo-tl-year {
+    font-family: 'MinecraftSeven', 'MinecraftFive', sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: #4ade80;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .pmz-evo-tl-year.is-pop {
+    animation: pmzTlYearPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes pmzTlYearPop {
+    0%   { transform: scale(0.75); color: #ffffff; }
+    55%  { transform: scale(1.18); color: #86efac; }
+    100% { transform: scale(1); color: #4ade80; }
+  }
+  .pmz-evo-tl-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .pmz-evo-tl-player {
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 13.5px;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pmz-evo-tl-count {
+    font-size: 11px;
+    color: #9ba3ad;
+    white-space: nowrap;
+  }
+  .pmz-evo-tl-bar {
+    width: 100%;
+    height: 4px;
+    background: #2b2f36;
+    overflow: hidden;
+  }
+  .pmz-evo-tl-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #16a34a 0%, #4ade80 100%);
+    transition: width 0.3s ease;
+  }
+
+  .pmz-evo-root {
+    background: linear-gradient(135deg, #1b2d24 0%, #202328 100%) !important;
+    border: 2px solid #22c55e !important;
+    box-shadow: 0 0 22px rgba(34, 197, 94, 0.28), inset 2px 2px rgba(255, 255, 255, 0.08) !important;
+    justify-content: center;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .pmz-evo-root-logo {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+  }
+  .pmz-evo-root-title {
+    font-family: 'MinecraftSeven', 'MinecraftFive', sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.55);
+  }
+  .pmz-evo-root-sub {
+    font-size: 11px;
+    color: #86efac;
+    margin-top: 2px;
+  }
+
+  .pmz-evo-head-box {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: #16181c;
+    border: 2px solid #131417;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pmz-evo-head-canvas {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+    display: block;
+  }
+  .pmz-evo-node-info {
+    min-width: 0;
+    flex: 1;
+  }
+  .pmz-evo-node-name {
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.25;
+  }
+  .pmz-evo-node-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 3px;
+  }
+  .pmz-evo-node-year {
+    font-size: 10.5px;
+    color: #9ba3ad;
+    font-family: Consolas, monospace;
+  }
+  .pmz-evo-node-invites {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--node-accent, #4ade80);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0 5px;
+  }
+
+  .pmz-evo-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    font-size: 11px;
+    color: rgba(215, 222, 232, 0.78);
+    background: rgba(16, 18, 21, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 4px 10px;
+    pointer-events: none;
+    z-index: 15;
+  }
+
+  .pmz-evo-drawer {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 280px;
+    max-width: calc(100% - 24px);
+    max-height: calc(100% - 24px);
+    overflow-y: auto;
+    background: #202227;
+    border: 2px solid #141518;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    z-index: 25;
+  }
+  .pmz-evo-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #1a1c20;
+    border-bottom: 2px solid #141518;
+  }
+  .pmz-evo-drawer-head-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .pmz-evo-drawer-canvas {
+    width: 40px;
+    height: 40px;
+    image-rendering: pixelated;
+    background: #131417;
+    border: 2px solid #111214;
+    flex-shrink: 0;
+  }
+  .pmz-evo-drawer-name {
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+  .pmz-evo-drawer-sub {
+    font-size: 11.5px;
+    color: #9ba3ad;
+    margin-top: 2px;
+  }
+  .pmz-evo-drawer-close {
+    background: transparent;
+    border: none;
+    color: #9ba3ad;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+  .pmz-evo-drawer-close:hover {
+    color: #ffffff;
+  }
+  .pmz-evo-drawer-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pmz-evo-drawer-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .pmz-evo-drawer-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8f98a3;
+  }
+  .pmz-evo-drawer-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6ee7b7;
+    background: rgba(19, 115, 66, 0.28);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    padding: 2px 8px;
+  }
+  .pmz-evo-jump-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .pmz-evo-jump-chip {
+    background: #292c33;
+    color: #cfe0ff;
+    border: 1px solid #3a3f4a;
+    padding: 3px 7px;
+    font-size: 11.5px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+  .pmz-evo-jump-chip:hover {
+    background: #137342;
+    border-color: #22c55e;
+    color: #ffffff;
+  }
+  .pmz-evo-jump-chip small {
+    opacity: 0.72;
+  }
+  .pmz-evo-drawer-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .pmz-evo-mini-stat {
+    background: #191b1f;
+    border: 1px solid #2c3037;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pmz-evo-mini-stat span {
+    font-size: 10.5px;
+    color: #8f98a3;
+  }
+  .pmz-evo-mini-stat strong {
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 16px;
+    color: #4ade80;
+  }
+
+  .pmz-evo-stats-pop {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 265px;
+    max-height: calc(100% - 60px);
+    overflow-y: auto;
+    background: #202227;
+    border: 2px solid #141518;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    z-index: 24;
+  }
+  .pmz-evo-stats-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: #1a1c20;
+    border-bottom: 2px solid #141518;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .pmz-evo-stats-sec {
+    padding: 8px 10px;
+    border-bottom: 1px solid #2b2e35;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pmz-evo-stats-sec strong {
+    font-size: 11px;
+    color: #8f98a3;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .pmz-evo-stat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #dce1e7;
+    padding: 4px 6px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+  }
+  .pmz-evo-stat-item:hover {
+    background: #282c33;
+    border-color: #3a3f4a;
+  }
+  .pmz-evo-stat-item b {
+    color: #4ade80;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .pmz-evo-world.is-animating,
+    .pmz-evo-node,
+    .pmz-evo-edge,
+    .pmz-evo-col-band,
+    .pmz-evo-tl-bar-fill {
+      transition: none !important;
+    }
+    .pmz-evo-tl-year.is-pop {
+      animation: none !important;
+    }
     .pmz-player-card,
     .pmz-card-preview-canvas,
     .pmz-player-card-cta,
@@ -1509,9 +2397,11 @@
     // Helper: Convert Obsidian wikilinks [[Page|Title]] or [[Page]] to wiki links
     function parseObsidianLinks(md) {
       if (!md) return '';
-      return md.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function(match, target, alias) {
-        var label = alias || target;
-        return '<a href="empty.html?page=' + encodeURIComponent(target.trim()) + '">' + label.trim() + '</a>';
+      return md.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]\]?/g, function(match, target, alias) {
+        var cleanTarget = target.trim();
+        var resolved = findArticleTitle(cleanTarget) || cleanTarget;
+        var label = (alias || target).trim();
+        return '<a href="empty.html?page=' + encodeURIComponent(resolved) + '">' + escapeHtml(label) + '</a>';
       });
     }
 
@@ -1670,6 +2560,7 @@
       var list = [];
       for (var key in articles) {
         var a = articles[key];
+        if (key.toLowerCase() === 'список гравців') continue;
         var aTags = (a.tags || []).map(function(t) { return (t || '').toLowerCase(); });
         var aCat = (a.category || '').toLowerCase();
         var isP = aTags.indexOf('player') !== -1 || aCat === 'players';
@@ -1692,6 +2583,7 @@
       if (!target) return null;
       for (var key in articles) {
         var a = articles[key];
+        if (key.toLowerCase() === 'список гравців') continue;
         var aTags = (a.tags || []).map(function(t) { return (t || '').toLowerCase(); });
         var aCat = (a.category || '').toLowerCase();
         var isP = aTags.indexOf('player') !== -1 || aCat === 'players';
@@ -1839,6 +2731,53 @@
       return '';
     }
 
+    // Helper: Check whether an article is a template (excluded from random page)
+    function isTemplateArticle(art) {
+      if (!art) return true;
+      var rel = (art.relPath || '').replace(/\\/g, '/').toLowerCase();
+      var cat = (art.category || '').toLowerCase();
+      var tags = (art.tags || []).map(function(t) { return (t || '').toLowerCase(); });
+      if (/(^|\/)(templates?|шаблони?)(\/|$)/i.test(rel)) return true;
+      if (/^(templates?|шаблони?)$/i.test(cat)) return true;
+      if (tags.indexOf('template') !== -1 || tags.indexOf('шаблон') !== -1) return true;
+      return false;
+    }
+
+    // Helper: Pick a random non-template .md article title (avoiding current/last page when possible)
+    function pickRandomArticleTitle(excludeTitle) {
+      var pool = [];
+      for (var k in articles) {
+        if (!Object.prototype.hasOwnProperty.call(articles, k)) continue;
+        if (!isTemplateArticle(articles[k])) {
+          pool.push(k);
+        }
+      }
+      if (pool.length === 0) return '';
+      var lastRandom = '';
+      try { lastRandom = sessionStorage.getItem('pmz_last_random_page') || ''; } catch (e) {}
+      var filtered = pool.filter(function(t) {
+        if (excludeTitle && t === excludeTitle) return false;
+        if (lastRandom && pool.length > 2 && t === lastRandom) return false;
+        return true;
+      });
+      var candidates = filtered.length > 0 ? filtered : pool;
+      var chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      try { sessionStorage.setItem('pmz_last_random_page', chosen); } catch (e) {}
+      return chosen;
+    }
+
+    // Wire sidebar "Випадкова сторінка" link for instant random jump without repeating current page
+    var randomLink = document.querySelector('#n-randompage a');
+    if (randomLink) {
+      randomLink.addEventListener('click', function(e) {
+        var chosen = pickRandomArticleTitle(page);
+        if (chosen) {
+          e.preventDefault();
+          window.location.href = 'empty.html?page=' + encodeURIComponent(chosen);
+        }
+      });
+    }
+
     if (!page) {
       renderNavTabs([
         { label: 'Головна', href: 'index.html', title: 'Перейти на головну сторінку', active: true }
@@ -1849,6 +2788,85 @@
 
     if (page.toLowerCase() === 'мапа') {
       window.location.href = 'map/index.html';
+      return;
+    }
+
+    if (page.toLowerCase() === 'еволюція гравців') {
+      document.title = 'Еволюція гравців - PMZ Craft Wiki';
+      if (pageHeading) pageHeading.textContent = 'Еволюція гравців';
+      renderNavTabs([
+        { label: 'Головна', href: 'index.html', title: 'Перейти на головну сторінку' },
+        { label: 'Гравці', href: 'empty.html?page=' + encodeURIComponent('Гравці') },
+        { label: 'Еволюція гравців', href: 'empty.html?page=' + encodeURIComponent('Еволюція гравців'), active: true }
+      ]);
+
+      // Collect all player articles (excluding templates and Список Гравців)
+      var evoPlayers = [];
+      for (var ek in articles) {
+        if (!Object.prototype.hasOwnProperty.call(articles, ek)) continue;
+        var eArt = articles[ek];
+        if (isTemplateArticle(eArt)) continue;
+        if (ek.toLowerCase() === 'список гравців') continue;
+        var eTags = (eArt.tags || []).map(function(t) { return (t || '').toLowerCase(); });
+        var eCat = (eArt.category || '').toLowerCase();
+        if (eTags.indexOf('player') !== -1 || eTags.indexOf('гравець') !== -1 || eCat === 'players') {
+          evoPlayers.push(eArt);
+        }
+      }
+
+      // Parse chronological order from Список Гравців.md
+      var evoListTitle = findArticleTitle('Список Гравців');
+      var evoOrderMap = {};
+      if (evoListTitle && articles[evoListTitle]) {
+        var evoMd = articles[evoListTitle].content || '';
+        var evoRe = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+        var em;
+        var eIdx = 0;
+        while ((em = evoRe.exec(evoMd)) !== null) {
+          var tKey = em[1].trim().toLowerCase();
+          if (tKey && evoOrderMap[tKey] === undefined) evoOrderMap[tKey] = eIdx;
+          if (em[2]) {
+            var aKey = em[2].trim().toLowerCase();
+            if (aKey && evoOrderMap[aKey] === undefined) evoOrderMap[aKey] = eIdx;
+          }
+          eIdx++;
+        }
+      }
+
+      rootElem.innerHTML =
+        '<div class="mp-wrapper plainlinks">' +
+        '  <div class="mp-section" style="width: 100%;">' +
+        '    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">' +
+        '      <a class="pmz-profile-back" style="margin:0;" href="empty.html?page=' + encodeURIComponent('Гравці') + '">← Усі гравці</a>' +
+        (evoListTitle ? ('<a class="pmz-list-doc-btn" href="empty.html?page=' + encodeURIComponent(evoListTitle) + '">📋 ' + escapeHtml(evoListTitle) + '</a>') : '') +
+        '    </div>' +
+        '    <div id="pmz-evolution-root"></div>' +
+        '  </div>' +
+        '</div>';
+
+      var evoRoot = document.getElementById('pmz-evolution-root');
+      if (evoRoot && typeof window.PMZEvolutionGraph !== 'undefined') {
+        window.PMZEvolutionGraph.createEvolutionMap(evoRoot, {
+          players: evoPlayers,
+          listOrderMap: evoOrderMap,
+          getSkinInfo: getPlayerSkinInfo,
+          focusPlayer: params.get('focus') || ''
+        });
+      }
+      return;
+    }
+
+    if (page.toLowerCase() === 'випадкова сторінка' || page.toLowerCase() === 'random' || page.toLowerCase() === 'special:random') {
+      var randomTarget = pickRandomArticleTitle(params.get('from') || '');
+      if (randomTarget) {
+        window.location.replace('empty.html?page=' + encodeURIComponent(randomTarget));
+        return;
+      }
+      renderNavTabs([
+        { label: 'Головна', href: 'index.html', title: 'Перейти на головну сторінку' },
+        { label: 'Випадкова сторінка', href: '#', active: true }
+      ]);
+      renderPlaceholder('Випадкова сторінка', 'Не знайдено жодної статті для випадкового переходу.');
       return;
     }
 
@@ -1873,6 +2891,9 @@
         var cat = (item.category || '').toLowerCase();
         var itemTitleLower = String(item.title || title || '').trim().toLowerCase();
         if (cat === 'templates' || excludeNames.indexOf(itemTitleLower) !== -1) {
+          continue;
+        }
+        if (filterTag === 'player' && itemTitleLower === 'список гравців') {
           continue;
         }
         
@@ -1906,11 +2927,61 @@
         // ===============================================================
         // SPECIALIZED PLAYERS ROSTER VIEW (2D Head + Name/Nick + 2D Full-Body)
         // ===============================================================
+        function extractPlayerYear(meta) {
+          if (!meta) return null;
+          var yearKeys = ['year', 'joined', 'joined_year', 'join_year', 'added', 'date', 'рік', 'рік_додавання', 'рік додавання', 'дата'];
+          for (var i = 0; i < yearKeys.length; i++) {
+            var val = meta[yearKeys[i]];
+            if (val !== undefined && val !== null && String(val).trim() !== '') {
+              var m = String(val).match(/(19|20)\d{2}/);
+              if (m) return parseInt(m[0], 10);
+              var num = parseInt(String(val).trim(), 10);
+              if (!isNaN(num) && num > 0) return num;
+            }
+          }
+          return null;
+        }
+
+        // Parse chronological player order from "Список Гравців.md"
+        var playerListDocTitle = findArticleTitle('Список Гравців');
+        var listOrderMap = {};
+        if (playerListDocTitle && articles[playerListDocTitle]) {
+          var listMd = articles[playerListDocTitle].content || '';
+          var linkRe = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+          var lm;
+          var orderIdx = 0;
+          while ((lm = linkRe.exec(listMd)) !== null) {
+            var refTarget = lm[1].trim().toLowerCase();
+            if (refTarget && listOrderMap[refTarget] === undefined) {
+              listOrderMap[refTarget] = orderIdx;
+            }
+            if (lm[2]) {
+              var refAlias = lm[2].trim().toLowerCase();
+              if (refAlias && listOrderMap[refAlias] === undefined) {
+                listOrderMap[refAlias] = orderIdx;
+              }
+            }
+            orderIdx++;
+          }
+        }
+
+        function formatPlayersCountUk(n) {
+          var mod10 = n % 10;
+          var mod100 = n % 100;
+          if (mod10 === 1 && mod100 !== 11) return n + ' гравець';
+          if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return n + ' гравці';
+          return n + ' гравців';
+        }
+
         html += '<div class="mp-section" style="width: 100%;">';
         html += '  <div class="pmz-players-toolbar">';
         html += '    <div class="pmz-players-title-group">';
         html += '      <span class="pmz-players-heading">Список гравців</span>';
         html += '      <span class="pmz-players-count" id="players-visible-count">Усього: ' + matchingItems.length + '</span>';
+        if (playerListDocTitle) {
+          html += '      <a class="pmz-list-doc-btn" href="empty.html?page=' + encodeURIComponent(playerListDocTitle) + '" title="Відкрити статтю «' + escapeHtml(playerListDocTitle) + '»">📋 ' + escapeHtml(playerListDocTitle) + '</a>';
+        }
+        html += '      <a class="pmz-list-doc-btn" href="empty.html?page=' + encodeURIComponent('Еволюція гравців') + '" title="Інтерактивна мапа запрошень гравців на сервер">🌳 Еволюція гравців</a>';
         html += '    </div>';
         html += '    <div class="pmz-players-controls">';
         html += '      <div class="pmz-mode-pills" role="group" aria-label="Режим відображення скінів">';
@@ -1923,6 +2994,27 @@
         html += '    </div>';
         html += '  </div>';
 
+        // Secondary toolbar: Sorting + Direction + "Тільки зі скінами" Minecraft switch
+        html += '  <div class="pmz-players-subbar">';
+        html += '    <div class="pmz-sort-group">';
+        html += '      <span class="pmz-subbar-label">Сортування:</span>';
+        html += '      <div class="pmz-mode-pills" role="group" aria-label="Критерій сортування">';
+        html += '        <button type="button" class="pmz-pill-btn active" data-sort-by="name">За алфавітом</button>';
+        html += '        <button type="button" class="pmz-pill-btn" data-sort-by="year" title="Сортувати за роком додавання на сервер (поле year / рік)">За роком</button>';
+        html += '      </div>';
+        html += '      <button type="button" id="player-sort-dir-btn" class="pmz-sort-dir-btn" aria-label="Змінити напрямок сортування" title="Змінити напрямок сортування">А → Я ↓</button>';
+        html += '    </div>';
+        html += '    <label class="pmz-mc-switch-label" for="player-skins-only-switch" title="Показувати лише гравців із власним скіном">';
+        html += '      <span class="pmz-mc-switch-text">Тільки зі скінами</span>';
+        html += '      <input type="checkbox" id="player-skins-only-switch" class="pmz-mc-switch-input" role="switch" aria-checked="false">';
+        html += '      <span class="pmz-mc-switch-track" aria-hidden="true">';
+        html += '        <span class="pmz-mc-switch-icon-on"></span>';
+        html += '        <span class="pmz-mc-switch-icon-off"><svg width="10" height="10" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#1b1c1d" d="M1 0h5v1H1zM1 6h5v1H1zM0 1h1v5H0zM6 1h1v5H6z"/></svg></span>';
+        html += '        <span class="pmz-mc-switch-thumb"></span>';
+        html += '      </span>';
+        html += '    </label>';
+        html += '  </div>';
+
         if (matchingItems.length === 0) {
           html += '  <p style="text-align: center; color: #888; width: 100%; padding: 24px;">Немає гравців з тегом #' + escapeHtml(db.filterTag || 'Player') + '</p>';
         } else {
@@ -1931,10 +3023,15 @@
             var meta = item.metadata || {};
             var nick = (meta.nick || meta.nickname || meta.username || '').trim();
             var role = (meta.role || meta['роль'] || meta.status || meta['статус'] || '').trim();
+            var yearVal = extractPlayerYear(meta);
+            var listOrder = listOrderMap[(item.title || '').trim().toLowerCase()];
+            if (listOrder === undefined) listOrder = 999999;
+            var infoPreview = getPlayerSkinInfo(item);
+            var hasCustomSkin = !infoPreview.usingDefaultSkin;
             var pageUrl = 'empty.html?page=' + encodeURIComponent(item.title);
-            var searchIndex = (item.title + ' ' + nick + ' ' + role + ' ' + (item.tags || []).join(' ')).toLowerCase();
+            var searchIndex = (item.title + ' ' + nick + ' ' + role + ' ' + (yearVal || '') + ' ' + (item.tags || []).join(' ')).toLowerCase();
 
-            html += '    <a class="pmz-player-card" href="' + pageUrl + '" data-search="' + escapeHtml(searchIndex) + '" data-player-idx="' + idx + '" title="Відкрити профіль гравця ' + escapeHtml(item.title) + '">';
+            html += '    <a class="pmz-player-card" href="' + pageUrl + '" data-search="' + escapeHtml(searchIndex) + '" data-player-idx="' + idx + '" data-title="' + escapeHtml(item.title) + '" data-year="' + (yearVal !== null ? yearVal : '') + '" data-list-order="' + listOrder + '" data-has-skin="' + (hasCustomSkin ? '1' : '0') + '" title="Відкрити профіль гравця ' + escapeHtml(item.title) + '">';
             html += '      <div class="pmz-player-card-head">';
             html += '        <div class="pmz-head-canvas-wrap">';
             html += '          <canvas class="pmz-head-canvas" width="64" height="64" data-role="head" aria-label="Голова ' + escapeHtml(item.title) + '"></canvas>';
@@ -1946,14 +3043,18 @@
             html += '      </div>';
             html += '      <div class="pmz-player-card-stage">';
             html += '        <span class="pmz-stage-badge">' + escapeHtml(role || 'ГРАВЕЦЬ') + '</span>';
+            if (yearVal !== null) {
+              html += '        <span class="pmz-year-badge">' + yearVal + '</span>';
+            }
             html += '        <canvas class="pmz-card-preview-canvas" width="160" height="192" data-role="preview" aria-label="Скін ' + escapeHtml(item.title) + '"></canvas>';
             html += '      </div>';
             html += '      <div class="pmz-player-card-footer">';
-            html += '        <span class="pmz-player-card-status"><span class="pmz-status-dot"></span>' + escapeHtml(role || 'PMZ Craft') + '</span>';
+            html += '        <span class="pmz-player-card-status"><span class="pmz-status-dot"></span>' + escapeHtml(role || (yearVal !== null ? ('З ' + yearVal) : 'PMZ Craft')) + '</span>';
             html += '        <span class="pmz-player-card-cta">Профіль →</span>';
             html += '      </div>';
             html += '    </a>';
           });
+          html += '    <div class="pmz-players-empty" id="players-empty-msg" style="display: none;">Гравців за цим фільтром не знайдено</div>';
           html += '  </div>';
         }
         html += '</div>';
@@ -1963,6 +3064,9 @@
 
         // Render skins on every player card
         var currentListMode = 'body2d';
+        var sortBy = 'name'; // 'name' | 'year'
+        var sortDir = 'asc'; // 'asc' | 'desc'
+        var skinsOnly = false;
         var loadedCards = [];
 
         function renderCardPreview(entry, mode) {
@@ -1993,7 +3097,7 @@
           var headCanvas = card.querySelector('canvas[data-role="head"]');
           var previewCanvas = card.querySelector('canvas[data-role="preview"]');
           var info = getPlayerSkinInfo(item);
-          var entry = { item: item, info: info, headCanvas: headCanvas, previewCanvas: previewCanvas, skin: null };
+          var entry = { item: item, info: info, card: card, headCanvas: headCanvas, previewCanvas: previewCanvas, skin: null };
           loadedCards.push(entry);
 
           window.PMZSkinRenderer.loadSkin(info.sources, function(skinData) {
@@ -2029,25 +3133,148 @@
           });
         });
 
-        // Search filter (matches name, nick, role, tags)
+        // Sorting & Filtering controls
+        var gridElem = document.getElementById('players-roster-grid');
+        var emptyMsgElem = document.getElementById('players-empty-msg');
         var searchBox = document.getElementById('player-search-box');
         var countBadge = document.getElementById('players-visible-count');
-        if (searchBox) {
-          searchBox.addEventListener('input', function() {
-            var q = this.value.trim().toLowerCase();
-            var cards = rootElem.querySelectorAll('#players-roster-grid .pmz-player-card');
-            var visible = 0;
-            cards.forEach(function(card) {
-              var hay = card.getAttribute('data-search') || '';
-              var show = !q || hay.indexOf(q) !== -1;
-              card.style.display = show ? '' : 'none';
-              if (show) visible++;
-            });
-            if (countBadge) {
-              countBadge.textContent = q ? ('Знайдено: ' + visible + ' з ' + matchingItems.length) : ('Усього: ' + matchingItems.length);
+        var sortBtns = rootElem.querySelectorAll('[data-sort-by]');
+        var sortDirBtn = document.getElementById('player-sort-dir-btn');
+        var skinsOnlySwitch = document.getElementById('player-skins-only-switch');
+
+        function updateSortDirButton() {
+          if (!sortDirBtn) return;
+          if (sortBy === 'name') {
+            sortDirBtn.textContent = (sortDir === 'asc') ? 'А → Я ↓' : 'Я → А ↑';
+          } else {
+            sortDirBtn.textContent = (sortDir === 'asc') ? 'Рік: спочатку старіші ↑' : 'Рік: спочатку новіші ↓';
+          }
+        }
+
+        function applyPlayersFiltersAndSort() {
+          if (!gridElem) return;
+          var q = searchBox ? searchBox.value.trim().toLowerCase() : '';
+          var cards = Array.prototype.slice.call(gridElem.querySelectorAll('.pmz-player-card'));
+
+          // Remove any existing year section dividers
+          var oldDividers = gridElem.querySelectorAll('.pmz-year-divider');
+          oldDividers.forEach(function(div) { div.remove(); });
+
+          // Sort DOM cards without re-rendering canvases
+          cards.sort(function(a, b) {
+            var titleA = a.getAttribute('data-title') || '';
+            var titleB = b.getAttribute('data-title') || '';
+            if (sortBy === 'year') {
+              var rawA = a.getAttribute('data-year');
+              var rawB = b.getAttribute('data-year');
+              var hasA = rawA !== '' && rawA !== null;
+              var hasB = rawB !== '' && rawB !== null;
+              // Always keep players without a year at the bottom
+              if (hasA && !hasB) return -1;
+              if (!hasA && hasB) return 1;
+              if (hasA && hasB) {
+                var numA = parseInt(rawA, 10);
+                var numB = parseInt(rawB, 10);
+                if (numA !== numB) {
+                  return (sortDir === 'asc') ? (numA - numB) : (numB - numA);
+                }
+              }
+              // Within the same year: sort by chronological order from "Список Гравців.md"
+              var ordA = parseInt(a.getAttribute('data-list-order'), 10);
+              var ordB = parseInt(b.getAttribute('data-list-order'), 10);
+              if (isNaN(ordA)) ordA = 999999;
+              if (isNaN(ordB)) ordB = 999999;
+              if (ordA !== ordB) {
+                return (sortDir === 'asc') ? (ordA - ordB) : (ordB - ordA);
+              }
+              return titleA.localeCompare(titleB, 'uk');
+            } else {
+              var cmp = titleA.localeCompare(titleB, 'uk');
+              return (sortDir === 'asc') ? cmp : -cmp;
             }
           });
+
+          // Pre-compute visibility and per-year visible counts
+          var visible = 0;
+          var yearCounts = {};
+          var cardStates = cards.map(function(card) {
+            var hay = card.getAttribute('data-search') || '';
+            var hasSkin = card.getAttribute('data-has-skin') === '1';
+            var matchesQuery = !q || hay.indexOf(q) !== -1;
+            var matchesSkin = !skinsOnly || hasSkin;
+            var show = matchesQuery && matchesSkin;
+            var yrKey = card.getAttribute('data-year') || '__none__';
+            if (show) {
+              visible++;
+              yearCounts[yrKey] = (yearCounts[yrKey] || 0) + 1;
+            }
+            return { card: card, show: show, yrKey: yrKey };
+          });
+
+          var currentYearKey = null;
+          cardStates.forEach(function(st) {
+            st.card.style.display = st.show ? '' : 'none';
+            if (sortBy === 'year' && st.show && st.yrKey !== currentYearKey) {
+              currentYearKey = st.yrKey;
+              var divider = document.createElement('div');
+              divider.className = 'pmz-year-divider';
+              var labelText = (st.yrKey === '__none__') ? 'Без року' : st.yrKey;
+              divider.innerHTML =
+                '<span class="pmz-year-divider-label">' + escapeHtml(labelText) + '</span>' +
+                '<span class="pmz-year-divider-line"></span>' +
+                '<span class="pmz-year-divider-count">' + escapeHtml(formatPlayersCountUk(yearCounts[st.yrKey] || 0)) + '</span>';
+              gridElem.appendChild(divider);
+            }
+            gridElem.appendChild(st.card);
+          });
+
+          if (emptyMsgElem) {
+            gridElem.appendChild(emptyMsgElem);
+            emptyMsgElem.style.display = (visible === 0) ? '' : 'none';
+          }
+          if (countBadge) {
+            countBadge.textContent = (q || skinsOnly)
+              ? ('Показано: ' + visible + ' з ' + matchingItems.length)
+              : ('Усього: ' + matchingItems.length);
+          }
         }
+
+        sortBtns.forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var nextSort = btn.getAttribute('data-sort-by');
+            if (sortBy === nextSort) {
+              sortDir = (sortDir === 'asc') ? 'desc' : 'asc';
+            } else {
+              sortBy = nextSort;
+              sortDir = 'asc';
+              sortBtns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+            }
+            updateSortDirButton();
+            applyPlayersFiltersAndSort();
+          });
+        });
+
+        if (sortDirBtn) {
+          sortDirBtn.addEventListener('click', function() {
+            sortDir = (sortDir === 'asc') ? 'desc' : 'asc';
+            updateSortDirButton();
+            applyPlayersFiltersAndSort();
+          });
+        }
+
+        if (skinsOnlySwitch) {
+          skinsOnlySwitch.addEventListener('change', function() {
+            skinsOnly = !!this.checked;
+            this.setAttribute('aria-checked', skinsOnly ? 'true' : 'false');
+            applyPlayersFiltersAndSort();
+          });
+        }
+
+        if (searchBox) {
+          searchBox.addEventListener('input', applyPlayersFiltersAndSort);
+        }
+
+        updateSortDirButton();
         return;
       }
 
@@ -2204,15 +3431,19 @@
     }
 
     // CASE 2: Article View (e.g. "Платон", "Матвій", "Magic Village")
-    if (articles[page]) {
-      var article = articles[page];
+    var resolvedArticleKey = articles[page] ? page : findArticleTitle(page);
+    if (resolvedArticleKey && articles[resolvedArticleKey]) {
+      var article = articles[resolvedArticleKey];
+      document.title = article.title + " - PMZ Craft Wiki";
+      if (pageHeading) pageHeading.textContent = article.title;
       var contentMd = article.content || '';
       var processedMd = parseObsidianLinks(contentMd);
       var parsedHtml = (typeof marked !== 'undefined') ? marked.parse(processedMd) : '<p>' + escapeHtml(processedMd) + '</p>';
 
       var tags = (article.tags || []).map(function(t) { return (t || '').toLowerCase(); });
       var category = (article.category || '').toLowerCase();
-      var isPlayer = tags.indexOf('player') !== -1 || category === 'players';
+      var isPlayerListDoc = (article.title || '').trim().toLowerCase() === 'список гравців';
+      var isPlayer = !isPlayerListDoc && (tags.indexOf('player') !== -1 || category === 'players');
       var isLocation = tags.indexOf('location') !== -1 || tags.indexOf('локація') !== -1 || tags.indexOf('локації') !== -1 || category === 'location' || category === 'locations';
 
       var parentSection = getParentSection(article, isPlayer, isLocation);
@@ -2254,6 +3485,19 @@
           'клан': 'Клан',
           'season': 'Сезон',
           'сезон': 'Сезон',
+          'year': 'Рік на сервері',
+          'joined': 'На сервері з',
+          'joined_year': 'Рік на сервері',
+          'join_year': 'Рік на сервері',
+          'added': 'Рік на сервері',
+          'рік': 'Рік на сервері',
+          'рік_додавання': 'Рік на сервері',
+          'рік додавання': 'Рік на сервері',
+          'invited_by': 'Запросив(ла)',
+          'invitedby': 'Запросив(ла)',
+          'inviter': 'Запросив(ла)',
+          'запросив': 'Запросив(ла)',
+          'запросила': 'Запросив(ла)',
           'birthday': 'День народження',
           'день народження': 'День народження',
           'discord': 'Discord',
@@ -2283,6 +3527,30 @@
           dossierRowsHtml += '  <span class="pmz-dossier-key">' + escapeHtml(prettyKey) + ':</span>';
           dossierRowsHtml += '  <span class="pmz-dossier-val">' + formatMetaValue(mv) + '</span>';
           dossierRowsHtml += '</div>';
+        }
+
+        // Automatically compute players invited by this player
+        if (typeof window.PMZEvolutionGraph !== 'undefined' && window.PMZEvolutionGraph.parseInvitedByRaw) {
+          var myTitleLow = article.title.trim().toLowerCase();
+          var invitedList = [];
+          for (var ik in articles) {
+            if (!Object.prototype.hasOwnProperty.call(articles, ik)) continue;
+            var cand = articles[ik];
+            if (isTemplateArticle(cand) || ik.toLowerCase() === 'список гравців' || ik.toLowerCase() === myTitleLow) continue;
+            var invRefs = window.PMZEvolutionGraph.parseInvitedByRaw(cand.metadata || {});
+            var matchedMe = invRefs.some(function(r) { return r.trim().toLowerCase() === myTitleLow; });
+            if (matchedMe) invitedList.push(cand.title);
+          }
+          invitedList.sort(function(a, b) { return a.localeCompare(b, 'uk'); });
+          if (invitedList.length > 0) {
+            var invLinksHtml = invitedList.map(function(name) {
+              return '<a href="empty.html?page=' + encodeURIComponent(name) + '">' + escapeHtml(name) + '</a>';
+            }).join(', ');
+            dossierRowsHtml += '<div class="pmz-dossier-row">';
+            dossierRowsHtml += '  <span class="pmz-dossier-key">Запросив на сервер (' + invitedList.length + '):</span>';
+            dossierRowsHtml += '  <span class="pmz-dossier-val">' + invLinksHtml + '</span>';
+            dossierRowsHtml += '</div>';
+          }
         }
 
         artHtml += '<a class="pmz-profile-back" href="empty.html?page=' + encodeURIComponent('Гравці') + '">← Усі гравці</a>';
@@ -2330,6 +3598,7 @@
         artHtml += '    </div>';
         artHtml += '    <div class="pmz-dossier-actions">';
         artHtml += '      <button type="button" class="pmz-action-btn" id="download-skin-btn">⬇ Завантажити скін (.png)</button>';
+        artHtml += '      <a class="pmz-action-btn secondary" href="empty.html?page=' + encodeURIComponent('Еволюція гравців') + '&focus=' + encodeURIComponent(article.title) + '">🌳 Показати на мапі</a>';
         artHtml += '    </div>';
         artHtml += '  </div>';
         artHtml += '</div>';
@@ -2960,6 +4229,9 @@
         artHtml += '  </div>';
         artHtml += '</div>';
       } else {
+        if (isPlayerListDoc) {
+          artHtml += '<a class="pmz-profile-back" href="empty.html?page=' + encodeURIComponent('Гравці') + '">← Повернутися до карток гравців</a>';
+        }
         artHtml += '<div style="margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #3a3c3e;">';
         artHtml += '  <h2 style="margin: 0; font-size: 22px; color: #fff; border: none; padding: 0;">' + escapeHtml(article.title) + '</h2>';
         artHtml += '</div>';
