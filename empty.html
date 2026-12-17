@@ -1700,11 +1700,11 @@
     background: #1b1d21;
     color: #dce1e7;
     border: 1px solid #32363e;
-    padding: 3px 8px;
-    font-size: 11.5px;
-    font-weight: 600;
+    padding: 4px 9px;
+    font-family: 'MinecraftSeven', sans-serif !important;
+    font-size: 12.5px;
+    font-weight: normal;
     cursor: pointer;
-    font-family: inherit;
     transition: border-color 0.12s ease, background-color 0.12s ease;
   }
   .pmz-evo-legend-chip:hover {
@@ -1719,8 +1719,54 @@
     flex-shrink: 0;
   }
   .pmz-evo-legend-num {
+    font-family: 'MinecraftSeven', sans-serif !important;
+    color: #9ba3ad;
+    font-size: 12px;
+  }
+
+  /* Compact Minecraft switches row for Timelapse camera behavior */
+  .pmz-evo-tl-switches {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 5px 10px 6px;
+    background: #1e2024;
+    border: 2px solid #1b1c1f;
+  }
+  .pmz-evo-tl-switches-title {
+    font-size: 11.5px;
+    font-weight: 600;
     color: #8f98a3;
-    font-size: 11px;
+    white-space: nowrap;
+  }
+  .pmz-mc-switch-label.is-compact {
+    gap: 8px;
+    padding-top: 3px;
+  }
+  .pmz-mc-switch-label.is-compact .pmz-mc-switch-text {
+    font-size: 12px;
+  }
+  .pmz-mc-switch-label.is-compact .pmz-mc-switch-track {
+    width: 42px;
+    height: 20px;
+  }
+  .pmz-mc-switch-label.is-compact .pmz-mc-switch-icon-on {
+    left: 9px;
+    height: 8px;
+  }
+  .pmz-mc-switch-label.is-compact .pmz-mc-switch-icon-off {
+    right: 5px;
+    width: 8px;
+    height: 8px;
+  }
+  .pmz-mc-switch-label.is-compact .pmz-mc-switch-thumb {
+    width: 22px;
+    height: 23px;
+    box-shadow: inset 2px 2px 0 #f2f2f3, inset -2px 0 0 #e2e3e5, inset 0 -4px 0 #58585a;
+  }
+  .pmz-mc-switch-label.is-compact .pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-thumb {
+    transform: translateX(20px);
   }
 
   .pmz-evo-viewport {
@@ -2213,6 +2259,161 @@
   }
 
   /* =====================================================================
+     ARTICLE IMAGES — MINECRAFT PARCHMENT MAP FRAME & LIGHTBOX
+     ===================================================================== */
+  .pmz-mc-map-figure {
+    display: table;
+    margin: 18px auto;
+    max-width: 100%;
+    text-align: center;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+  }
+  .pmz-mc-map-frame {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+    border-style: solid;
+    border-width: 18px;
+    border-image-source: url("images/icons/map-frame.png");
+    border-image-slice: 14 fill;
+    border-image-repeat: round;
+    image-rendering: pixelated;
+    cursor: zoom-in;
+    transition: transform 0.16s ease, filter 0.16s ease;
+  }
+  .pmz-mc-map-frame:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.03);
+  }
+  .pmz-mc-map-frame:focus-visible {
+    outline: 2px solid #4ade80;
+    outline-offset: 4px;
+  }
+  .pmz-mc-map-img {
+    display: block;
+    max-width: 100%;
+    max-height: 540px;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    image-rendering: auto;
+    background: #1b1d21;
+  }
+  .pmz-mc-map-img.is-pixel-art {
+    image-rendering: pixelated;
+  }
+  .pmz-mc-map-zoom-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: rgba(24, 20, 14, 0.78);
+    border: 2px solid #d7c192;
+    color: #f3e6c6;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+  .pmz-mc-map-frame:hover .pmz-mc-map-zoom-badge,
+  .pmz-mc-map-frame:focus-visible .pmz-mc-map-zoom-badge {
+    opacity: 1;
+  }
+  .pmz-mc-map-caption {
+    display: block;
+    padding: 7px 10px 4px;
+    margin-top: 6px;
+    border-top: 2px solid #9f8352;
+    color: #3a2713;
+    font-family: 'MinecraftSeven', sans-serif !important;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    word-break: break-word;
+    image-rendering: auto;
+  }
+
+  /* Native <dialog> Lightbox for clicking any article screenshot */
+  dialog.pmz-img-lightbox {
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: min(94vw, 1240px);
+    max-height: 94dvh;
+    overflow: visible;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.18s ease, transform 0.18s ease, display 0.18s allow-discrete, overlay 0.18s allow-discrete;
+  }
+  dialog.pmz-img-lightbox[open] {
+    opacity: 1;
+    transform: scale(1);
+  }
+  @starting-style {
+    dialog.pmz-img-lightbox[open] {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+  dialog.pmz-img-lightbox::backdrop {
+    background: rgba(10, 11, 14, 0.84);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    transition: opacity 0.18s ease, display 0.18s allow-discrete, overlay 0.18s allow-discrete;
+  }
+  dialog.pmz-img-lightbox[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    dialog.pmz-img-lightbox[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  .pmz-lightbox-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .pmz-lightbox-close {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    z-index: 10;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #2b2d31;
+    color: #ffffff;
+    border: 2px solid #d7c192;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+  }
+  .pmz-lightbox-close:hover {
+    background: #137342;
+    border-color: #ffffff;
+  }
+  dialog.pmz-img-lightbox .pmz-mc-map-frame {
+    cursor: default;
+    transform: none !important;
+    filter: drop-shadow(0 14px 36px rgba(0, 0, 0, 0.8));
+  }
+  dialog.pmz-img-lightbox .pmz-mc-map-img {
+    max-width: calc(92vw - 36px);
+    max-height: calc(84dvh - 54px);
+    object-fit: contain;
+  }
+
+  /* =====================================================================
      MOBILE RESPONSIVE SUPPORT (Phones & Narrow Tablets <= 820px)
      ===================================================================== */
   .pmz-mobile-nav-bar {
@@ -2638,12 +2839,23 @@
       flex-shrink: 0;
       min-height: 32px;
     }
+    .pmz-evo-tl-switches {
+      padding: 6px 8px;
+      gap: 8px 12px;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .pmz-evo-tl-switches .pmz-mc-switch-label.is-compact {
+      width: auto;
+      justify-content: flex-start;
+    }
     .pmz-evo-viewport {
       width: 100%;
       max-width: 100%;
       box-sizing: border-box;
-      height: calc(100dvh - 280px);
-      min-height: 380px;
+      height: calc(100dvh - 310px);
+      min-height: 360px;
     }
     .pmz-evo-hint {
       left: 8px;
@@ -2679,6 +2891,27 @@
       right: 8px;
       width: auto;
       max-height: 62%;
+    }
+    .pmz-mc-map-figure {
+      margin: 14px auto;
+      width: 100%;
+    }
+    .pmz-mc-map-frame {
+      border-width: 12px;
+      display: block;
+    }
+    .pmz-mc-map-img {
+      max-height: 380px;
+    }
+    .pmz-mc-map-caption {
+      font-size: 12px;
+      padding: 6px 6px 2px;
+    }
+    .pmz-lightbox-close {
+      top: -8px;
+      right: -4px;
+      width: 36px;
+      height: 36px;
     }
     body.pmz-evo-fullscreen-active .pmz-mobile-nav-bar,
     body.pmz-evo-fullscreen-active .pmz-mobile-drawer-backdrop {
@@ -2875,20 +3108,167 @@
     var databases = window.WIKI_DATABASES || {};
     var articles = window.WIKI_ARTICLES || {};
     var embeddedSkins = window.WIKI_SKINS || {};
+    var wikiImages = window.WIKI_IMAGES || {};
 
     // Helper: Escape HTML
     function escapeHtml(str) {
       return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    // Helper: Convert Obsidian wikilinks [[Page|Title]] or [[Page]] to wiki links
+    // Helper: Resolve an article image reference (filename or path) via WIKI_IMAGES index
+    function resolveArticleImagePath(rawRef) {
+      if (!rawRef) return '';
+      var p = String(rawRef).trim().replace(/\\/g, '/');
+      if (!p) return '';
+      if (/^(https?:|data:)/i.test(p)) return p;
+      var pmzMatch = p.match(/(?:PMZ_Wiki)\/(.*)$/i);
+      if (pmzMatch) p = pmzMatch[1];
+      p = p.replace(/^\.?\//, '');
+      if (wikiImages[p]) return wikiImages[p];
+      if (wikiImages[p.toLowerCase()]) return wikiImages[p.toLowerCase()];
+      var base = p.split('/').pop();
+      if (wikiImages[base]) return wikiImages[base];
+      if (wikiImages[base.toLowerCase()]) return wikiImages[base.toLowerCase()];
+      if (p.indexOf('/') === -1) return 'images/screenshots/' + p;
+      return p;
+    }
+
+    // Helper: Build Minecraft Parchment Map Frame figure HTML
+    function buildMapImageFigureHtml(src, caption, widthPx) {
+      var safeSrc = escapeHtml(src);
+      var safeCap = escapeHtml(caption || '');
+      var styleAttr = widthPx ? (' style="max-width:' + Math.max(80, Math.min(1200, widthPx)) + 'px;"') : '';
+      var zoomSvg = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><line x1="10.5" y1="10.5" x2="14.5" y2="14.5"/></svg>';
+      var html = '\n\n<figure class="pmz-mc-map-figure"' + styleAttr + '>';
+      html += '<div class="pmz-mc-map-frame" role="button" tabindex="0" data-lightbox-src="' + safeSrc + '" data-lightbox-caption="' + safeCap + '" aria-label="Збільшити зображення' + (safeCap ? (': ' + safeCap) : '') + '">';
+      html += '<img class="pmz-mc-map-img" src="' + safeSrc + '" alt="' + (safeCap || 'Зображення') + '" loading="lazy" decoding="async" onload="if(this.naturalWidth<=128&&this.naturalHeight<=128){this.classList.add(\'is-pixel-art\');}" />';
+      html += '<span class="pmz-mc-map-zoom-badge" aria-hidden="true">' + zoomSvg + '</span>';
+      if (safeCap) {
+        html += '<figcaption class="pmz-mc-map-caption">' + safeCap + '</figcaption>';
+      }
+      html += '</div></figure>\n\n';
+      return html;
+    }
+
+    // Helper: Convert Obsidian image embeds ![[file.png|caption|width]] and wikilinks [[Page|Title]]
     function parseObsidianLinks(md) {
       if (!md) return '';
-      return md.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]\]?/g, function(match, target, alias) {
+      var imgExtRe = /\.(png|jpe?g|webp|gif|svg)$/i;
+      // 1. Handle Obsidian image embeds ![[...]] FIRST so they don't get parsed as page links
+      var out = md.replace(/!\[\[([^\]]+)\]\]/g, function(match, inner) {
+        var parts = inner.split('|').map(function(s) { return s.trim(); });
+        var target = parts[0] || '';
+        if (!target || !imgExtRe.test(target)) {
+          return match;
+        }
+        var caption = '';
+        var widthPx = 0;
+        for (var i = 1; i < parts.length; i++) {
+          var part = parts[i];
+          if (!part) continue;
+          var sizeMatch = part.match(/^(\d+)(?:x\d+)?$/i);
+          if (sizeMatch) {
+            widthPx = parseInt(sizeMatch[1], 10);
+          } else if (!caption) {
+            caption = part;
+          }
+        }
+        var resolvedSrc = resolveArticleImagePath(target);
+        return buildMapImageFigureHtml(resolvedSrc, caption, widthPx);
+      });
+      // 2. Handle normal Obsidian wikilinks [[Page|Alias]]
+      return out.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]\]?/g, function(match, target, alias) {
         var cleanTarget = target.trim();
         var resolved = findArticleTitle(cleanTarget) || cleanTarget;
         var label = (alias || target).trim();
         return '<a href="empty.html?page=' + encodeURIComponent(resolved) + '">' + escapeHtml(label) + '</a>';
+      });
+    }
+
+    // Helper: Ensure Lightbox <dialog> exists and wire click-to-zoom on all article images
+    var imgLightboxDialog = null;
+    function openImageLightbox(src, caption) {
+      if (!src) return;
+      if (!imgLightboxDialog) {
+        imgLightboxDialog = document.createElement('dialog');
+        imgLightboxDialog.className = 'pmz-img-lightbox';
+        imgLightboxDialog.setAttribute('aria-label', 'Перегляд зображення');
+        imgLightboxDialog.innerHTML =
+          '<div class="pmz-lightbox-inner">' +
+          '  <button type="button" class="pmz-lightbox-close" aria-label="Закрити">&times;</button>' +
+          '  <div class="pmz-mc-map-frame">' +
+          '    <img class="pmz-mc-map-img" id="pmz-lightbox-img" alt="" />' +
+          '    <div class="pmz-mc-map-caption" id="pmz-lightbox-cap" style="display:none;"></div>' +
+          '  </div>' +
+          '</div>';
+        document.body.appendChild(imgLightboxDialog);
+        imgLightboxDialog.querySelector('.pmz-lightbox-close').addEventListener('click', function() {
+          imgLightboxDialog.close();
+        });
+        imgLightboxDialog.addEventListener('click', function(e) {
+          if (e.target === imgLightboxDialog) imgLightboxDialog.close();
+        });
+      }
+      var lbImg = imgLightboxDialog.querySelector('#pmz-lightbox-img');
+      var lbCap = imgLightboxDialog.querySelector('#pmz-lightbox-cap');
+      if (lbImg) {
+        lbImg.classList.remove('is-pixel-art');
+        lbImg.src = src;
+        lbImg.alt = caption || 'Зображення';
+        lbImg.onload = function() {
+          if (this.naturalWidth <= 128 && this.naturalHeight <= 128) {
+            this.classList.add('is-pixel-art');
+          }
+        };
+      }
+      if (lbCap) {
+        if (caption) {
+          lbCap.textContent = caption;
+          lbCap.style.display = '';
+        } else {
+          lbCap.style.display = 'none';
+        }
+      }
+      if (typeof imgLightboxDialog.showModal === 'function') {
+        if (!imgLightboxDialog.open) imgLightboxDialog.showModal();
+      } else {
+        imgLightboxDialog.setAttribute('open', '');
+      }
+    }
+
+    function enhanceArticleImages(container) {
+      if (!container) return;
+      // Wrap any standard Markdown ![](...) images inside .wiki-article-body into the Minecraft map frame
+      var rawImgs = container.querySelectorAll('.wiki-article-body img:not(.pmz-mc-map-img)');
+      rawImgs.forEach(function(img) {
+        if (img.closest('.pmz-mc-map-figure')) return;
+        var rawSrc = img.getAttribute('src') || '';
+        var resolvedSrc = resolveArticleImagePath(rawSrc);
+        var cap = (img.getAttribute('alt') || '').trim();
+        var tmp = document.createElement('div');
+        tmp.innerHTML = buildMapImageFigureHtml(resolvedSrc, cap, 0).trim();
+        var fig = tmp.firstElementChild;
+        if (fig && img.parentNode) {
+          img.parentNode.replaceChild(fig, img);
+        }
+      });
+
+      // Attach click & keyboard Lightbox handlers to all Minecraft map frames
+      var frames = container.querySelectorAll('.pmz-mc-map-frame[data-lightbox-src]');
+      frames.forEach(function(frame) {
+        function triggerOpen() {
+          openImageLightbox(
+            frame.getAttribute('data-lightbox-src') || '',
+            frame.getAttribute('data-lightbox-caption') || ''
+          );
+        }
+        frame.addEventListener('click', triggerOpen);
+        frame.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerOpen();
+          }
+        });
       });
     }
 
@@ -4100,6 +4480,7 @@
         artHtml += '</div>'; // close mp-wrapper
 
         rootElem.innerHTML = artHtml;
+        enhanceArticleImages(rootElem);
 
         // Wire copy nick button
         var copyBtn = document.getElementById('copy-nick-btn');
@@ -4652,6 +5033,7 @@
         artHtml += '</div>'; // close mp-wrapper
 
         rootElem.innerHTML = artHtml;
+        enhanceArticleImages(rootElem);
 
         // Render skins for Visual Owner cards ("Кому належить") and Resident head chips ("Мешканці")
         if (typeof window.PMZSkinRenderer !== 'undefined') {
@@ -4732,6 +5114,7 @@
       artHtml += '</div>'; // close mp-wrapper
 
       rootElem.innerHTML = artHtml;
+      enhanceArticleImages(rootElem);
       return;
     }
 

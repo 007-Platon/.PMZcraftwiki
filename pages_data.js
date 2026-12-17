@@ -120,26 +120,26 @@ window.WIKI_ARTICLES = {
                             "category":  "Players",
                             "title":  "Herr Brechender"
                         },
-    "Аксололус":  {
-                      "content":  "",
-                      "tags":  [
-                                   "Player"
-                               ],
-                      "relPath":  "Players\\Аксололус.md",
-                      "metadata":  {
-                                       "nick":  "",
-                                       "invited_by":  "[[Матвій]]",
-                                       "base":  "",
-                                       "role":  "",
-                                       "joined":  "2023",
-                                       "model":  "classic",
-                                       "head":  "",
-                                       "skin":  "images/skins/Axolotls.png"
-                                   },
-                      "fileName":  "Аксололус.md",
-                      "category":  "Players",
-                      "title":  "Аксололус"
-                  },
+    "Атаман":  {
+                   "content":  "",
+                   "tags":  [
+                                "Player"
+                            ],
+                   "relPath":  "Players\\Атаман.md",
+                   "metadata":  {
+                                    "nick":  "",
+                                    "invited_by":  "[[Herr Brechender]], [[Матвій]]",
+                                    "base":  "",
+                                    "role":  "",
+                                    "joined":  "2026",
+                                    "model":  "classic",
+                                    "head":  "",
+                                    "skin":  "images/skins/Ataman.png"
+                                },
+                   "fileName":  "Атаман.md",
+                   "category":  "Players",
+                   "title":  "Атаман"
+               },
     "Село міського  типу Потужне™":  {
                                          "content":  "",
                                          "tags":  [
@@ -290,25 +290,26 @@ window.WIKI_ARTICLES = {
                    "category":  "Players",
                    "title":  "Матвій"
                },
-    "Größe Westtirolerisch  Republik Hyperborea":  {
-                                                       "content":  "\n",
-                                                       "tags":  [
-                                                                    "location"
-                                                                ],
-                                                       "relPath":  "Location\\Größe Westtirolerisch  Republik Hyperborea.md",
-                                                       "metadata":  {
-                                                                        "residents":  "[[Олександр The Great Brokul]], [[Валерія]], [[Ліза]], [[Олійник]], [[Микита]]",
-                                                                        "owner":  "[[Олександр The Great Brokul]]",
-                                                                        "map":  "",
-                                                                        "old_name":  "Велика пінусоїдська республіка \"ДНР\"",
-                                                                        "banner":  "images/banners/PRDNR.png",
-                                                                        "built":  "2024",
-                                                                        "logo":  ""
-                                                                    },
-                                                       "fileName":  "Größe Westtirolerisch  Republik Hyperborea.md",
-                                                       "category":  "Location",
-                                                       "title":  "Größe Westtirolerisch  Republik Hyperborea"
-                                                   },
+    "Аксололус":  {
+                      "content":  "",
+                      "tags":  [
+                                   "Player"
+                               ],
+                      "relPath":  "Players\\Аксололус.md",
+                      "metadata":  {
+                                       "nick":  "",
+                                       "invited_by":  "[[Матвій]]",
+                                       "base":  "",
+                                       "role":  "",
+                                       "joined":  "2023",
+                                       "model":  "classic",
+                                       "head":  "",
+                                       "skin":  "images/skins/Axolotls.png"
+                                   },
+                      "fileName":  "Аксололус.md",
+                      "category":  "Players",
+                      "title":  "Аксололус"
+                  },
     "Спавн":  {
                   "content":  "",
                   "tags":  [
@@ -982,26 +983,6 @@ window.WIKI_ARTICLES = {
                            "category":  "Location",
                            "title":  "Острів Олексія"
                        },
-    "Атаман":  {
-                   "content":  "",
-                   "tags":  [
-                                "Player"
-                            ],
-                   "relPath":  "Players\\Атаман.md",
-                   "metadata":  {
-                                    "nick":  "",
-                                    "invited_by":  "[[Herr Brechender]], [[Матвій]]",
-                                    "base":  "",
-                                    "role":  "",
-                                    "joined":  "2026",
-                                    "model":  "classic",
-                                    "head":  "",
-                                    "skin":  "images/skins/Ataman.png"
-                                },
-                   "fileName":  "Атаман.md",
-                   "category":  "Players",
-                   "title":  "Атаман"
-               },
     "Валерія":  {
                     "content":  "",
                     "tags":  [
@@ -1113,8 +1094,27 @@ window.WIKI_ARTICLES = {
                  "category":  "Players",
                  "title":  "Соня"
              },
+    "Größe Westtirolerisch Republik Hyperborea":  {
+                                                      "content":  "\n",
+                                                      "tags":  [
+                                                                   "location"
+                                                               ],
+                                                      "relPath":  "Location\\Größe Westtirolerisch Republik Hyperborea.md",
+                                                      "metadata":  {
+                                                                       "residents":  "[[Олександр The Great Brokul]], [[Валерія]], [[Ліза]], [[Олійник]], [[Микита]]",
+                                                                       "owner":  "[[Олександр The Great Brokul]]",
+                                                                       "map":  "",
+                                                                       "old_name":  "Велика пінусоїдська республіка \"ДНР\"",
+                                                                       "banner":  "images/banners/PRDNR.png",
+                                                                       "built":  "2024",
+                                                                       "logo":  ""
+                                                                   },
+                                                      "fileName":  "Größe Westtirolerisch Republik Hyperborea.md",
+                                                      "category":  "Location",
+                                                      "title":  "Größe Westtirolerisch Republik Hyperborea"
+                                                  },
     "Платон":  {
-                   "content":  "Яйця\n\n```\nіаа\n```\n\n[[Матвій]]\n\n",
+                   "content":  "Один з отців засновників PMZ разом з [[Матвій|Матвієм]], [[Зорян|Зоряном]] та [[Ян|Яном]]\n \n\n\n",
                    "tags":  [
                                 "Player"
                             ],
@@ -1154,7 +1154,7 @@ window.WIKI_ARTICLES = {
                    "title":  "Каріна"
                },
     "Олійник":  {
-                    "content":  "Похоронений в [[Größe Westtirolerisch  Republik Hyperborea]]",
+                    "content":  "Олійник приєднався до сервера, щоб побудувати землю під хрущовкою в тоді ще так званій [[Größe Westtirolerisch Republik Hyperborea|ДНР]]. Свою роботу виконав лише наполовину.\n\n11 січня 2026 року брав участь у пошуках зачарування для булави (пізніше буде посилання на цю подію, коли розділ «[[Лор]]» буде завершено).\n![[2026-01-11_15.56.21.png|Пошуки зачарування|]]\n\nПохований у [[Größe Westtirolerisch Republik Hyperborea]]",
                     "tags":  [
                                  "Player"
                              ],
@@ -1310,4 +1310,97 @@ window.WIKI_SKINS = {
     "images/skins/Karina.png":  "data:image/png;base64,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",
     "Steve":  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAJxElEQVR4Aeyab4wdVRXAzwy723bfbt+KqHRBvtg0TTAq6LJSQNkEjaQqVsOGP+WDkfVP4odqTdpPVqNf/IDBDyQmxdQoitKQRkzaSIh2iSmWGjqpmgY2QkK3S2go6evu2+6/9nF/Z+cM9837M2/7XtlHu6S/Oeeec+7de869M/OYmVAy/rvxht4SfHr9B1Sabu2ffuPWUj0yhl92d2YBmOHqrg7pcaR12kZxZk58zN7uMmxkgiQ/NbeQhL41NZPo+a4uTTwxxArFwBc321Y0VACSn3EFYCeQCdJvY3u/0lABSNYSZDfQpgjo2HOruxBlVLOVBbRJI7MAJArMl8TZDeiWfGFuTtjqJOyDrdRZIrStySwAsydZKwJtdAoBa3OdQhGQ+EyS/NniPKa2JrMA/qqTCcVAYgeSJOlnXzgm/zp2XEyandh2JuS+DtzXAX39tauTez6rTQIkfk3PalS9JZr9qSP/lccPHpWxyRl5ffa8nCoFitkZz8ZFt7HNpgMu40F3AMmwmjA7N6/TwQaFqXPaZrur4g7oFAQ/RUE6s9CXMcBs2IE4JBCH9G20l4OQiVoyTGBVV6fke9boKlv7u5//rPzk3q/IzvuH5Uf33C07vvol2XrrZyQIArFi0Ie+9LHEGJs2EIe0GHSzoS8XIat18u1JQTJhYNX5sYNt2xdul3y+T+e3MD0p52YXdwi273xuUPsRSx/6grXpT5vOvk4RaGNfbkImwOohgYl9f2hQSJytSqL3PvJH2fPPGzX5QuGM/OnIpwQbPmKIpQ99GQP8MQvuNCIOuxXE2tiWEz0F/AkwsVx3t5p2bB4SEt67/QG5byCSgy8dl6P/f0N1bPiIIZg+9EU3SNYviukWZ22LXw4ZsjpMhEk9NPAJIaGp+aJMnDkjs+eLUpyelpNvnZQ9fz0gvWGn8uu9f1GbxSDpQ1/GYCzGZOx0UtjTtuVshw/ddpOM3HazsIVZRRLp6cwJ9/bTk/PSsaok3NNn3f/tHTsxJkfG/ier3E9fbMQszAYaSx/6MgZjMSZjDw98XJBhGMr8wnkFHRu+9zr59N8Ldz39QrDtyVFl5DcHgr3/2Sx7XrpTkH979Wvy++Ozsn/8gkzkbpDXrrpW/n5iOjgwdiag3w9+97z2Q9JX5fd+Jv3r+oVC8HMY+vv65Of33SOvPPO8XPORXQpjw6abflHySU+wor1vX0mMJ54o7f7W3aWnfnh/QkV8hiHM8EuhUFDy+bxAVjz+grtQcuqgAzo29FaTz/fpkIw/8caE6ks5ZBaApKEQF2Ipg1+q2O7e3oqhKQQ7r8KRYcgsgCVOESBjPHUzGU4BbbgDOjanNv+vWJTpyclknILbbTSQF7UDhgZ2l4DzENmz5noxGHhd73a5es03pfvCwwoxX9z0hxLQp+Oxx0o+cuKEDN+8WfJua5I4oGPD9+LDPeJz6Mcb5ND26xTsNpa48zs5171znjmJK4LKXE5Grr9Fhns3qNy24U6p6KOBtQ+6A2YX3q4dkfJ0di7+RsBMoZCBWxFAV9zEHvjY4i9IkkcXZ1OfOxALTl38h8+x0N8vC+5ag/TjNciSpuFiEQlvvikCZiAWrF1HagHwr+q4GlFGNVtZgGuQyIWzZwXQbXVIZPiOYXnww5/UpFyo4COGWEDvmCi/cHW4a43GukPis2RyOUkK42yJ38WW/SMOg4tB1CMpQL2gtG9+floAO4kgAT1JIJ5EiQtWrOMjhlhAp1DoSmrC6osikbGxRaJIJIpEokjbC6dOla88uyCKRKJI/dpPB659qCgAiU2dGxewbuwEO02wowO6xZhkVVlpa/tSfb4hpVMgTdqz7x5/UYxHXzmoui8fLRyXMuIY6+MNVVWtKADnOAkDOr1IFgnYkYAerl2Lqvh6rSL4MegkrZ3tEO8Wmvi4hhh2QTXJbQ+dWCRgs3gkvnpUFIBgEgd0g2TRsXPxA3RsJALoyZYnEdvSJglwEAtOLftXtvpxH25vFpROyPdZDBI7oGehBbDksoKr+TXh2IHub3NWMEnKJYQf4nDxdbOpdLEqaxzShbAwfnGi4wf0LEK2N6QDuRYAdgpEDGDzwQ9+Mnp1tiTYCUBQjB+bFCj22alD8fxi1ltRtr51X6oM+9aNCpAccGEDdB9iYM2H9okPf9BPiDYkCfiFwBFT1ocYB31wIy35eiuZ9l1MIcLTp0+7ohe1CCQI163/d1kbW9FN0GKZJGC747ddcsvjU2Jy4M9B0r796Q/KpkdOSufLL+tvAPqQGPFAn6FfnZPO8XGxpE0yztAzH6VLVertiHq+9GB6DZiZmRFLjqSAQCTgIwYbEhugYzM4VcC/QKJTCJIkeXTiiUNyISVRikHSFkM//JYMq40O2AHdznuT2PABOrIe4eHDhwNjdHQ0GHXs378/AHQwv0lsQPsfR0aCQ0d3BEjj2UMPBkDb5PzOnQFg8+Pxg9ktBhvwnGH4l08GgA6+zrMMbCbRwWLqJY9PdwDKlcpKAa7Ulbe8V3aAVeJKlSs7oN1Xvvu550q10MdfPDrzcY/P/Pis/Np+B0zfdVdQC9myJZCtW8vZsqUs/n1fgKwEmvW3/Q5oNsGs/isFyKrQ5e5f2QGX+wpn5XfZ7YCshNP+lheA94U+GzduLMHg4GAJ0hOoaPOjxv2Y0R85Tvrv/vkWoCK+SUPLC5CeD2+UoeBeeUHan9XmjW8hfgPMU6Gs+KX6L3kBCnHiFAEanaB9A2AvOhrtt9S4S14AkgYrRKMT1G8A3INYfwcU4p3Q6BiNxDVdAL4XAM57JA8zgYeewHcFV819XfjOAPiuwCBedu0qlWHvEFzyJLBt84iMfPnbwptmpF0bEklQEzRdgPTf5qUJNp72AjrwjgHpk/h5qwu+0wqBLS4GqkIbtNHcoeUFqJYoO6HRadZ8q2QJm/QL1OjgVeJaXoBGkmWXgM7HX3mn6zt/vgeIIpEoEomid9/1R1G5HkWin9Jw6zTcrdN/HlBP5zRqSQFYdT9xXq1BkqRmunjATjygl73b511//H7f/wbA3vWnJTFZzwNqPUvAzvOElhSA1EgICRQDknMcYwz2WBV03ucBNqTd9tC575tET0Ms/ZqhJQUgEX8SJA6+zXTs3CUA3ewm07c6kk77iAGzNyNbUgB/Av5O8O3pIpnP3ulZ26SfuNlM4gNrNyObLgAJg59gtXOfGMDnY5Nnq5uelq1a7fS4tJsuAK/OgeSAQZFc4AAdiAH/2wL0dOL1Vraej797MTRdAF6d86qc5IylfF9QbdKNrHgjMdXGTtuaLgAD8p2AFYJiAHYk4CMGGxIboGOz6wDSTwwdbOXRgT6AjmyGdwAAAP//8CtFAAAAAAZJREFUAwB9g7v36KymOgAAAABJRU5ErkJggg==",
     "Axolotls.png":  "data:image/png;base64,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"
+};
+window.WIKI_IMAGES = {
+    "images/logos/pmzcity.png":  "images/logos/PMZcity.png",
+    "images/icons/icon-lore.svg":  "images/icons/icon-lore.svg",
+    "images/skins/diamond.png":  "images/skins/Diamond.png",
+    "icon-iceberg.png":  "images/icons/icon-iceberg.png",
+    "images/skins/steve.png":  "images/skins/Steve.png",
+    "Honeyby.png":  "images/banners/Honeyby.png",
+    "images/icons/default-head.svg":  "images/icons/default-head.svg",
+    "icon-memes.svg":  "images/icons/icon-memes.svg",
+    "images/icons/icon-players.svg":  "images/icons/icon-players.svg",
+    "Oliynyk.png":  "images/skins/Oliynyk.png",
+    "images/logos/magicvillage.png":  "images/logos/MagicVillage.png",
+    "images/banners/mudchester.png":  "images/banners/Mudchester.png",
+    "images/skins/liza.png":  "images/skins/Liza.png",
+    "Misha.png":  "images/skins/Misha.png",
+    "Mykyta.png":  "images/skins/Mykyta.png",
+    "Ataman.png":  "images/skins/Ataman.png",
+    "images/skins/kostya.png":  "images/skins/Kostya.png",
+    "icon-lore.svg":  "images/icons/icon-lore.svg",
+    "images/skins/yan.png":  "images/skins/Yan.png",
+    "images/skins/platon.png":  "images/skins/Platon.png",
+    "Alex.png":  "images/skins/Alex.png",
+    "images/banners/prdnr.png":  "images/banners/PRDNR.png",
+    "images/skins/zoryan.png":  "images/skins/Zoryan.png",
+    "Arina.png":  "images/skins/Arina.png",
+    "icon-portal-minecraft.png":  "images/icons/icon-portal-minecraft.png",
+    "images/icons/icon-portal-discord.svg":  "images/icons/icon-portal-discord.svg",
+    "Abama.png":  "images/skins/Abama.png",
+    "images/skins/arina.png":  "images/skins/Arina.png",
+    "images/skins/brokul.png":  "images/skins/Brokul.png",
+    "images/icons/icon-iceberg.png":  "images/icons/icon-iceberg.png",
+    "Liza.png":  "images/skins/Liza.png",
+    "images/icons/icon-memes.svg":  "images/icons/icon-memes.svg",
+    "images/icons/icon-portal-minecraft.png":  "images/icons/icon-portal-minecraft.png",
+    "Mudchester.png":  "images/banners/Mudchester.png",
+    "images/icons/icon-map.svg":  "images/icons/icon-map.svg",
+    "Matvii.png":  "images/skins/Matvii.png",
+    "Brokul.png":  "images/skins/Brokul.png",
+    "images/skins/axolotls.png":  "images/skins/Axolotls.png",
+    "images/skins/alex.png":  "images/skins/Alex.png",
+    "images/skins/valeria.png":  "images/skins/Valeria.png",
+    "2026-01-11_15.56.21.png":  "images/screenshots/2026-01-11_15.56.21.png",
+    "Valeria.png":  "images/skins/Valeria.png",
+    "images/skins/pidima.png":  "images/skins/PiDima.png",
+    "MagicVillage.png":  "images/banners/MagicVillage.png",
+    "Yan.png":  "images/skins/Yan.png",
+    "images/banners/magicvillage.png":  "images/banners/MagicVillage.png",
+    "icon-locations.png":  "images/icons/icon-locations.png",
+    "icon-portal-discord.svg":  "images/icons/icon-portal-discord.svg",
+    "images/logo.png":  "images/logo.png",
+    "images/screenshots/2026-01-11_15.56.21.png":  "images/screenshots/2026-01-11_15.56.21.png",
+    "PRDNR.png":  "images/banners/PRDNR.png",
+    "Diamond.png":  "images/skins/Diamond.png",
+    "images/skins/oliynyk.png":  "images/skins/Oliynyk.png",
+    "images/skins/enj.png":  "images/skins/Enj.png",
+    "map-frame.png":  "images/icons/map-frame.png",
+    "images/skins/danya.png":  "images/skins/Danya.png",
+    "logo.png":  "images/logo.png",
+    "PiDima.png":  "images/skins/PiDima.png",
+    "Danya.png":  "images/skins/Danya.png",
+    "images/skins/mykyta.png":  "images/skins/Mykyta.png",
+    "Kostya.png":  "images/skins/Kostya.png",
+    "icon-map.svg":  "images/icons/icon-map.svg",
+    "ZoryanFlag.png":  "images/banners/ZoryanFlag.png",
+    "GottLand.png":  "images/banners/GottLand.png",
+    "Steve.png":  "images/skins/Steve.png",
+    "images/icons/icon-characters.svg":  "images/icons/icon-characters.svg",
+    "images/banners/gottland.png":  "images/banners/GottLand.png",
+    "Zoryan.png":  "images/skins/Zoryan.png",
+    "images/skins/ataman.png":  "images/skins/Ataman.png",
+    "images/icons/map-frame.png":  "images/icons/map-frame.png",
+    "icon-players.svg":  "images/icons/icon-players.svg",
+    "icon-characters.svg":  "images/icons/icon-characters.svg",
+    "images/icons/icon-locations.png":  "images/icons/icon-locations.png",
+    "PapaSvyn.png":  "images/skins/PapaSvyn.png",
+    "images/skins/abama.png":  "images/skins/Abama.png",
+    "Enj.png":  "images/skins/Enj.png",
+    "Karina.png":  "images/skins/Karina.png",
+    "images/skins/misha.png":  "images/skins/Misha.png",
+    "images/skins/karina.png":  "images/skins/Karina.png",
+    "SeloMiskTypu.png":  "images/banners/SeloMiskTypu.png",
+    "default-head.svg":  "images/icons/default-head.svg",
+    "images/banners/honeyby.png":  "images/banners/Honeyby.png",
+    "HiddenInTheDark.png":  "images/logos/HiddenInTheDark.png",
+    "images/skins/papasvyn.png":  "images/skins/PapaSvyn.png",
+    "images/banners/selomisktypu.png":  "images/banners/SeloMiskTypu.png",
+    "images/skins/matvii.png":  "images/skins/Matvii.png",
+    "PMZcity.png":  "images/logos/PMZcity.png",
+    "images/logos/hiddeninthedark.png":  "images/logos/HiddenInTheDark.png",
+    "Platon.png":  "images/skins/Platon.png",
+    "Axolotls.png":  "images/skins/Axolotls.png",
+    "images/banners/zoryanflag.png":  "images/banners/ZoryanFlag.png"
 };

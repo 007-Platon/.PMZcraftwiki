@@ -544,6 +544,7 @@
       playTimer: null,
       timelapseRevealed: null,
       timelapseYear: null,
+      tlCameraMode: 'none', // 'none' | 'follow' | 'autofit'
       showStats: false
     };
 
@@ -590,6 +591,27 @@
       '    </div>',
       '    <div class="pmz-evo-legend">' + legendHtml + '</div>',
       '  </div>',
+      '  <div class="pmz-evo-tl-switches">',
+      '    <span class="pmz-evo-tl-switches-title">Камера в таймлапсі:</span>',
+      '    <label class="pmz-mc-switch-label is-compact" for="evo-tl-follow-switch" title="Плавно переміщати камеру за кожним новим гравцем під час таймлапсу">',
+      '      <span class="pmz-mc-switch-text">Слідкувати за гравцем</span>',
+      '      <input type="checkbox" id="evo-tl-follow-switch" class="pmz-mc-switch-input" role="switch" aria-checked="false">',
+      '      <span class="pmz-mc-switch-track" aria-hidden="true">',
+      '        <span class="pmz-mc-switch-icon-on"></span>',
+      '        <span class="pmz-mc-switch-icon-off"><svg width="8" height="8" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#1b1c1d" d="M1 0h5v1H1zM1 6h5v1H1zM0 1h1v5H0zM6 1h1v5H6z"/></svg></span>',
+      '        <span class="pmz-mc-switch-thumb"></span>',
+      '      </span>',
+      '    </label>',
+      '    <label class="pmz-mc-switch-label is-compact" for="evo-tl-autofit-switch" title="Автоматично виконувати «Вмістити» при появі кожного нового гравця">',
+      '      <span class="pmz-mc-switch-text">Автовмістити</span>',
+      '      <input type="checkbox" id="evo-tl-autofit-switch" class="pmz-mc-switch-input" role="switch" aria-checked="false">',
+      '      <span class="pmz-mc-switch-track" aria-hidden="true">',
+      '        <span class="pmz-mc-switch-icon-on"></span>',
+      '        <span class="pmz-mc-switch-icon-off"><svg width="8" height="8" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#1b1c1d" d="M1 0h5v1H1zM1 6h5v1H1zM0 1h1v5H0zM6 1h1v5H6z"/></svg></span>',
+      '        <span class="pmz-mc-switch-thumb"></span>',
+      '      </span>',
+      '    </label>',
+      '  </div>',
       '  <div class="pmz-evo-viewport" id="pmz-evo-viewport">',
       '    <div class="pmz-evo-world" id="pmz-evo-world">',
       '      <div class="pmz-evo-columns" id="pmz-evo-columns"></div>',
@@ -616,6 +638,8 @@
     var searchInput = document.getElementById('evo-search-input');
     var searchResults = document.getElementById('evo-search-results');
     var playBtn = document.getElementById('evo-play-btn');
+    var followSwitch = document.getElementById('evo-tl-follow-switch');
+    var autofitSwitch = document.getElementById('evo-tl-autofit-switch');
 
     // Create persistent DOM nodes + 2D head canvases once
     var nodeElements = {};
@@ -1362,10 +1386,13 @@
       var steps = buildTimelapseSteps();
       if (steps.length === 0) return;
 
-      // Clear any selection & fit full map so user watches the whole graph blossom smoothly
+      // Clear any selection & prepare camera according to selected timelapse switch
       if (state.selectedId) selectNode(null);
       state.playing = true;
       state.maxYear = null;
+      if (state.tlCameraMode === 'none') {
+        fitToScreen(false);
+      }
       state.timelapseRevealed = { '__PMZ_ROOT__': true };
       state.timelapseYear = steps[0].year;
 
@@ -1374,7 +1401,9 @@
         playBtn.classList.add('active');
       }
 
-      fitToScreen(false);
+      if (state.tlCameraMode === 'autofit') {
+        fitToScreen(false);
+      }
       highlightYearPill(steps[0].year);
       updateHighlight();
 
@@ -1392,6 +1421,9 @@
       function revealNext() {
         if (!state.playing) return;
         if (stepIdx >= steps.length) {
+          if (state.tlCameraMode === 'follow' || state.tlCameraMode === 'autofit') {
+            fitToScreen(true);
+          }
           updateTimelapseHud(
             graph.years.length ? (graph.years[0] + '–' + graph.years[graph.years.length - 1]) : 'PMZ',
             'Усі ' + steps.length + ' гравців на мапі!',
@@ -1420,7 +1452,15 @@
         animateIncomingEdges(st.node.id);
         updateTimelapseHud(st.year, st.node.title, st.indexInYear, st.yearTotal, st.globalIdx, st.globalTotal, false);
 
+        // Apply active timelapse camera mode
+        if (state.tlCameraMode === 'follow') {
+          focusOnNode(st.node.id, true);
+        } else if (state.tlCameraMode === 'autofit') {
+          fitToScreen(true);
+        }
+
         stepIdx++;
+        var playerDelay = (state.tlCameraMode === 'follow') ? 540 : 380;
         if (stepIdx < steps.length && steps[stepIdx].year !== st.year) {
           // Pause cleanly after completing a whole year before moving to the next year
           state.playTimer = setTimeout(function() {
@@ -1428,11 +1468,37 @@
           }, 950);
         } else {
           // Smooth player-by-player cadence within the same year
-          state.playTimer = setTimeout(revealNext, 360);
+          state.playTimer = setTimeout(revealNext, playerDelay);
         }
       }
 
       runYearIntro(steps[0].year, 0);
+    }
+
+    // Mutually exclusive timelapse camera switches (only one ON at a time, or both OFF)
+    function syncTlSwitches() {
+      if (followSwitch) {
+        var isFollow = (state.tlCameraMode === 'follow');
+        followSwitch.checked = isFollow;
+        followSwitch.setAttribute('aria-checked', isFollow ? 'true' : 'false');
+      }
+      if (autofitSwitch) {
+        var isAutofit = (state.tlCameraMode === 'autofit');
+        autofitSwitch.checked = isAutofit;
+        autofitSwitch.setAttribute('aria-checked', isAutofit ? 'true' : 'false');
+      }
+    }
+    if (followSwitch) {
+      followSwitch.addEventListener('change', function() {
+        state.tlCameraMode = this.checked ? 'follow' : 'none';
+        syncTlSwitches();
+      });
+    }
+    if (autofitSwitch) {
+      autofitSwitch.addEventListener('change', function() {
+        state.tlCameraMode = this.checked ? 'autofit' : 'none';
+        syncTlSwitches();
+      });
     }
 
     shellEl.querySelectorAll('[data-evo-year]').forEach(function(btn) {

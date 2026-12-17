@@ -119,3 +119,11 @@ input[type="submit"],
 .pmz-modal-ok {
   letter-spacing: 0.5px;
 }
+
+/* Чіпси засновників у мапі еволюції (імена + циферки) — MinecraftSeven */
+button.pmz-evo-legend-chip,
+button.pmz-evo-legend-chip span,
+.pmz-evo-legend-num {
+  font-family: 'MinecraftSeven', sans-serif !important;
+  letter-spacing: 0.2px;
+}

@@ -280,17 +280,49 @@ if (Test-Path $pagesDir) {
     }
 }
 
+# Build lightweight path index of all images (screenshots, banners, logos, attachments in images/ and pages/)
+# so Obsidian embeds like ![[2026-01-11_15.56.21.png]] resolve automatically without Base64 bloat
+$wikiImages = @{}
+$imgExts = @('.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg')
+$scanRoots = @(
+    (Join-Path $PSScriptRoot "images\screenshots"),
+    (Join-Path $PSScriptRoot "images"),
+    $pagesDir
+)
+foreach ($root in $scanRoots) {
+    if (Test-Path $root) {
+        Get-ChildItem -Path $root -Recurse -File | ForEach-Object {
+            $ext = $_.Extension.ToLower()
+            if ($ext -in $imgExts) {
+                $rel = $_.FullName.Substring($PSScriptRoot.Length).TrimStart('\/') -replace '\\', '/'
+                $fileKey = $_.Name
+                $fileKeyLow = $_.Name.ToLower()
+                $relLow = $rel.ToLower()
+                if (-not $wikiImages.ContainsKey($fileKey)) {
+                    $wikiImages[$fileKey] = $rel
+                }
+                if (-not $wikiImages.ContainsKey($fileKeyLow)) {
+                    $wikiImages[$fileKeyLow] = $rel
+                }
+                $wikiImages[$relLow] = $rel
+            }
+        }
+    }
+}
+
 $jsonDatabases = $databases | ConvertTo-Json -Depth 5
 $jsonArticles = $articles | ConvertTo-Json -Depth 5
 $jsonSkins = if ($skins.Count -gt 0) { $skins | ConvertTo-Json -Depth 3 } else { "{}" }
+$jsonWikiImages = if ($wikiImages.Count -gt 0) { $wikiImages | ConvertTo-Json -Depth 3 } else { "{}" }
 
 $jsContent = @"
 // Auto-generated from Obsidian files in pages/
 window.WIKI_DATABASES = $jsonDatabases;
 window.WIKI_ARTICLES = $jsonArticles;
 window.WIKI_SKINS = $jsonSkins;
+window.WIKI_IMAGES = $jsonWikiImages;
 "@
 
 [System.IO.File]::WriteAllText($outputJs, $jsContent, [System.Text.Encoding]::UTF8)
 $skinFileCount = if (Test-Path $skinsDir) { (Get-ChildItem -Path $skinsDir -Filter "*.png" -File).Count } else { 0 }
-Write-Host "Synced $($databases.Count) database(s), $($articles.Count) article(s), and $skinFileCount skin(s) to pages_data.js"
+Write-Host "Synced $($databases.Count) database(s), $($articles.Count) article(s), $skinFileCount skin(s), and $($wikiImages.Count) image ref(s) to pages_data.js"
