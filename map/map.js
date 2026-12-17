@@ -279,6 +279,7 @@
     toolBrush: document.getElementById('tool-brush'),
     toolEraser: document.getElementById('tool-eraser'),
     toolBucket: document.getElementById('tool-bucket'),
+    toolDuplicate: document.getElementById('tool-duplicate'),
     toolbarBrushSize: document.getElementById('toolbar-brush-size'),
     toolGrid: document.getElementById('tool-grid'),
     toolUndo: document.getElementById('tool-undo'),
@@ -363,6 +364,7 @@
     btnMergeZones: document.getElementById('btn-merge-zones'),
     btnDeleteSelectedMulti: document.getElementById('btn-delete-selected-multi'),
     btnExportMulti: document.getElementById('btn-export-multi'),
+    btnDuplicateMulti: document.getElementById('btn-duplicate-multi'),
     toolMerge: document.getElementById('tool-merge'),
     multiSelectionBox: document.getElementById('multi-selection-box'),
     multiSelectionTitle: document.getElementById('multi-selection-title'),
@@ -3316,6 +3318,109 @@
       }
       ctx.restore();
     }
+
+    // 6. Duplicate location tool live ghost preview
+    if (state.tool === 'duplicate' && state.mouseScreenPos.x >= 0) {
+      ctx.save();
+      const src = getSelectedObject();
+      const worldPos = screenToWorld(state.mouseScreenPos.x, state.mouseScreenPos.y);
+      const zoom = state.viewport.zoom;
+      const w = state.viewport.cssWidth || els.canvas.width;
+      const h = state.viewport.cssHeight || els.canvas.height;
+
+      if (src) {
+        if (src.type === 'marker') {
+          const tx = state.snapGrid ? snap(worldPos.x, 0.5) : worldPos.x;
+          const ty = state.snapGrid ? snap(worldPos.y, 0.5) : worldPos.y;
+          const sp = worldToScreen(tx, ty);
+          const mInfo = getMarkerIconMetrics(src, zoom);
+          ctx.globalAlpha = 0.72;
+          ctx.imageSmoothingEnabled = false;
+          if (mInfo.kind === 'banner' && mInfo.img) {
+            const bOff = src.bannerOffset || { x: 0, y: 0 };
+            const sb = worldToScreen(tx + bOff.x, ty + bOff.y);
+            ctx.drawImage(mInfo.img, Math.round(sb.x - mInfo.w / 2), Math.round(sb.y - mInfo.h), mInfo.w, mInfo.h);
+          } else if (mInfo.img) {
+            ctx.drawImage(mInfo.img, Math.round(sp.x - mInfo.w / 2), Math.round(sp.y - mInfo.h / 2), mInfo.w, mInfo.h);
+          }
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = '#2ecc71';
+          ctx.setLineDash([4, 3]);
+          ctx.lineWidth = 2;
+          ctx.strokeRect(Math.round(sp.x - 10), Math.round(sp.y - 10), 20, 20);
+        } else {
+          const srcCenter = src.labelPos || calculateZoneCenter(src);
+          const dx = Math.round(worldPos.x - srcCenter.x);
+          const dy = Math.round(worldPos.y - srcCenter.y);
+
+          if (src.pixels && src.pixels.length > 0) {
+            const cache = ensureZoneCache(src);
+            if (cache && !cache.sparse && cache.fillCanvas) {
+              const sx = (cache.originX + dx - state.viewport.x) * zoom + w / 2;
+              const sy = (cache.originY + dy - state.viewport.y) * zoom + h / 2;
+              ctx.globalAlpha = 0.45;
+              ctx.imageSmoothingEnabled = zoom < 1;
+              ctx.drawImage(cache.fillCanvas, sx, sy, cache.bw * zoom, cache.bh * zoom);
+              ctx.globalAlpha = 1;
+            }
+            if (cache && cache.borderPath) {
+              ctx.save();
+              ctx.translate(w / 2 - (state.viewport.x - dx) * zoom, h / 2 - (state.viewport.y - dy) * zoom);
+              ctx.scale(zoom, zoom);
+              ctx.strokeStyle = '#2ecc71';
+              ctx.setLineDash([5 / zoom, 4 / zoom]);
+              ctx.lineWidth = 2 / zoom;
+              ctx.stroke(cache.borderPath);
+              ctx.restore();
+            }
+          } else if (src.points && src.points.length >= 3) {
+            ctx.beginPath();
+            const first = worldToScreen(src.points[0].x + dx, src.points[0].y + dy);
+            ctx.moveTo(first.x, first.y);
+            for (let i = 1; i < src.points.length; i++) {
+              const sp = worldToScreen(src.points[i].x + dx, src.points[i].y + dy);
+              ctx.lineTo(sp.x, sp.y);
+            }
+            ctx.closePath();
+            ctx.fillStyle = hexToRgba(src.fillColor || '#2ecc71', 0.35);
+            ctx.fill();
+            ctx.strokeStyle = '#2ecc71';
+            ctx.setLineDash([5, 4]);
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+        }
+
+        // Cursor badge showing what will be stamped
+        const badgeText = `Копія: ${(src.name || 'Локація').replace(/\n/g, ' ')}`;
+        ctx.font = '12px MinecraftSeven, monospace';
+        const tw = ctx.measureText(badgeText).width;
+        const bx = Math.min(w - tw - 22, state.mouseScreenPos.x + 14);
+        const by = Math.max(24, state.mouseScreenPos.y - 14);
+        ctx.fillStyle = 'rgba(20, 22, 26, 0.88)';
+        ctx.fillRect(bx - 5, by - 13, tw + 10, 19);
+        ctx.strokeStyle = '#2ecc71';
+        ctx.setLineDash([]);
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(bx - 5, by - 13, tw + 10, 19);
+        ctx.fillStyle = '#a3f7bf';
+        ctx.fillText(badgeText, bx, by);
+      } else {
+        const hintText = 'Клікніть по локації, щоб скопіювати';
+        ctx.font = '12px MinecraftSeven, monospace';
+        const tw = ctx.measureText(hintText).width;
+        const bx = Math.min(w - tw - 22, state.mouseScreenPos.x + 14);
+        const by = Math.max(24, state.mouseScreenPos.y - 14);
+        ctx.fillStyle = 'rgba(20, 22, 26, 0.88)';
+        ctx.fillRect(bx - 5, by - 13, tw + 10, 19);
+        ctx.strokeStyle = '#f1c40f';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(bx - 5, by - 13, tw + 10, 19);
+        ctx.fillStyle = '#f1c40f';
+        ctx.fillText(hintText, bx, by);
+      }
+      ctx.restore();
+    }
   }
 
   // --- Minimap (Cached 170x135 Background Texture) ---
@@ -3566,7 +3671,8 @@
       { el: els.toolPixelPoly, tool: 'pixel-poly' },
       { el: els.toolBrush, tool: 'brush' },
       { el: els.toolEraser, tool: 'eraser' },
-      { el: els.toolBucket, tool: 'bucket' }
+      { el: els.toolBucket, tool: 'bucket' },
+      { el: els.toolDuplicate, tool: 'duplicate' }
     ];
     toolBtns.forEach(b => {
       if (b.el) b.el.addEventListener('click', () => setTool(b.tool));
@@ -4039,12 +4145,15 @@
         } else {
           els.canvas.style.cursor = 'default';
         }
+      } else if (state.tool === 'duplicate') {
+        const hasSrc = !!getSelectedObject();
+        els.canvas.style.cursor = hasSrc ? 'copy' : (hit ? 'pointer' : 'crosshair');
       } else if (state.tool === 'marker' || state.tool === 'pixel-poly' || state.tool === 'brush' || state.tool === 'eraser' || state.tool === 'bucket') {
         els.canvas.style.cursor = 'crosshair';
       }
     }
 
-    const isDrawingTool = (state.mode === 'edit' && (state.tool === 'marker' || state.tool === 'pixel-poly' || state.tool === 'brush' || state.tool === 'eraser' || state.tool === 'bucket'));
+    const isDrawingTool = (state.mode === 'edit' && (state.tool === 'marker' || state.tool === 'pixel-poly' || state.tool === 'brush' || state.tool === 'eraser' || state.tool === 'bucket' || state.tool === 'duplicate'));
     const hoverChanged = (state.hoveredId !== prevHoveredId || state.hoveredPart !== prevHoveredPart || state.hoveredVertexIdx !== prevHoveredVertexIdx);
 
     if (hoverChanged || isDrawingTool) {
@@ -4239,6 +4348,19 @@
         const bx = Math.floor(worldPos.x);
         const by = Math.floor(worldPos.y);
         executeFloodFill(bx, by);
+      } else if (state.tool === 'duplicate') {
+        const src = getSelectedObject();
+        if (!src || e.altKey) {
+          const hit = hitTest(sx, sy);
+          if (hit && hit.target) {
+            selectObject(hit.id, false);
+            showToast(`Обрано для дублювання: «${(hit.target.name || 'Локація').replace(/\n/g, ' ')}». Клікніть куди вставити!`, 'success');
+          } else {
+            showToast('Клікніть по локації (зоні або точці), яку хочете продублювати', 'info');
+          }
+        } else {
+          duplicateObjectAt(src, worldPos.x, worldPos.y);
+        }
       }
     }
   }
@@ -4876,13 +4998,22 @@
       { el: els.toolPixelPoly, tool: 'pixel-poly' },
       { el: els.toolBrush, tool: 'brush' },
       { el: els.toolEraser, tool: 'eraser' },
-      { el: els.toolBucket, tool: 'bucket' }
+      { el: els.toolBucket, tool: 'bucket' },
+      { el: els.toolDuplicate, tool: 'duplicate' }
     ];
     toolBtns.forEach(b => {
       if (b.el) b.el.classList.toggle('active', b.tool === tool);
     });
 
     state.drawingPolygon = null;
+    if (tool === 'duplicate') {
+      const src = getSelectedObject();
+      if (src) {
+        showToast(`Режим дублювання: клікніть куди вставити копію «${(src.name || 'Локація').replace(/\n/g, ' ')}» (Alt+клік — обрати іншу)`, 'info');
+      } else {
+        showToast('Режим дублювання: клікніть по локації, щоб скопіювати її', 'info');
+      }
+    }
     render();
   }
 
@@ -4905,6 +5036,9 @@
         state.drawingPolygon = null;
         render();
         showToast('Малювання скасовано');
+      } else if (state.tool === 'duplicate') {
+        setTool('select');
+        showToast('Вихід з інструменту дублювання');
       } else if (els.searchContainer.style.display !== 'none') {
         els.searchContainer.style.display = 'none';
       } else {
@@ -4928,6 +5062,11 @@
     } else if (e.ctrlKey && (e.key === 's' || e.key === 'S')) {
       e.preventDefault();
       saveMapToBase(!!e.shiftKey);
+    } else if ((e.ctrlKey || e.metaKey) && (e.key === 'd' || e.key === 'D')) {
+      if (state.mode === 'edit') {
+        e.preventDefault();
+        duplicateSelected();
+      }
     } else if (e.ctrlKey && (e.key === 'f' || e.key === 'F')) {
       e.preventDefault();
       toggleSearch();
@@ -4953,6 +5092,7 @@
       else if (e.key === 'b' || e.key === 'B') setTool('brush');
       else if (e.key === 'e' || e.key === 'E') setTool('eraser');
       else if (e.key === 'f' || e.key === 'F') setTool('bucket');
+      else if (e.key === 'd' || e.key === 'D') setTool('duplicate');
     }
   }
 
@@ -5412,6 +5552,9 @@
     }
 
     els.btnDuplicateSelected.addEventListener('click', duplicateSelected);
+    if (els.btnDuplicateMulti) {
+      els.btnDuplicateMulti.addEventListener('click', duplicateSelected);
+    }
     if (els.btnMoveSelected) els.btnMoveSelected.addEventListener('click', openMoveModal);
     if (els.modalMoveClose) els.modalMoveClose.addEventListener('click', closeMoveModal);
     if (els.btnCancelMove) els.btnCancelMove.addEventListener('click', closeMoveModal);
@@ -6224,6 +6367,58 @@
     showToast(count > 1 ? `Видалено ${count} об'єктів` : 'Об\'єкт видалено');
   }
 
+  function formatCopyName(name) {
+    const base = (name || 'Локація').trim();
+    if (base.endsWith('(Копія)')) return base;
+    return `${base} (Копія)`;
+  }
+
+  function duplicateObjectAt(src, worldX, worldY) {
+    if (!src) return null;
+    pushHistoryState();
+
+    let clone = null;
+    if (src.type === 'marker') {
+      const orig = state.data.markers.find(m => m.id === src.id) || src;
+      clone = JSON.parse(JSON.stringify(orig));
+      delete clone.type;
+      clone.id = generateId('m');
+      clone.name = formatCopyName(orig.name);
+      clone.x = state.snapGrid ? snap(worldX, 0.5) : worldX;
+      clone.y = state.snapGrid ? snap(worldY, 0.5) : worldY;
+      state.data.markers.push(clone);
+    } else {
+      const orig = state.data.zones.find(z => z.id === src.id) || src;
+      const srcCenter = orig.labelPos || calculateZoneCenter(orig);
+      const dx = Math.round(worldX - srcCenter.x);
+      const dy = Math.round(worldY - srcCenter.y);
+
+      clone = JSON.parse(JSON.stringify(orig));
+      delete clone.type;
+      clone.id = generateId('z');
+      clone.name = formatCopyName(orig.name);
+      if (clone.points) clone.points.forEach(p => { p.x += dx; p.y += dy; });
+      if (clone.pixels) clone.pixels.forEach(p => { p.x += dx; p.y += dy; });
+      if (clone.labelPos) {
+        clone.labelPos.x += dx;
+        clone.labelPos.y += dy;
+      } else {
+        clone.labelPos = { x: srcCenter.x + dx, y: srcCenter.y + dy };
+      }
+      state.data.zones.push(clone);
+      invalidateZoneCache(clone);
+    }
+
+    state.selectedIds.clear();
+    state.selectedIds.add(clone.id);
+    state.selectedId = clone.id;
+    saveUserData();
+    updateInspectorUI();
+    render();
+    showToast(`Продубльовано «${(clone.name || 'Локація').replace(/\n/g, ' ')}»!`, 'success');
+    return clone;
+  }
+
   function duplicateSelected() {
     const ids = Array.from(state.selectedIds);
     if (ids.length === 0 && state.selectedId) ids.push(state.selectedId);
@@ -6236,7 +6431,7 @@
       if (item) {
         const clone = JSON.parse(JSON.stringify(item));
         clone.id = generateId('m');
-        clone.name = `${item.name} (Копія)`;
+        clone.name = formatCopyName(item.name);
         clone.x += 16;
         clone.y += 16;
         state.data.markers.push(clone);
@@ -6247,11 +6442,12 @@
       if (item) {
         const clone = JSON.parse(JSON.stringify(item));
         clone.id = generateId('z');
-        clone.name = `${item.name} (Копія)`;
+        clone.name = formatCopyName(item.name);
         if (clone.points) clone.points.forEach(p => { p.x += 16; p.y += 16; });
         if (clone.pixels) clone.pixels.forEach(p => { p.x += 16; p.y += 16; });
         if (clone.labelPos) { clone.labelPos.x += 16; clone.labelPos.y += 16; }
         state.data.zones.push(clone);
+        invalidateZoneCache(clone);
         newIds.push(clone.id);
       }
     });

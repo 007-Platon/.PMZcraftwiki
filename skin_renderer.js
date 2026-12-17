@@ -540,9 +540,14 @@
     var eps = 0.0005;
     var verts = [];
 
-    function pushQuad(p0, p1, p2, p3, uPx, vPx, wPx, hPx, nx, ny, nz) {
+    function pushQuad(p0, p1, p2, p3, uPx, vPx, wPx, hPx, nx, ny, nz, flipV) {
       var u0 = (uPx + eps) / 64, u1 = (uPx + wPx - eps) / 64;
       var v0 = (vPx + eps) / 64, v1 = (vPx + hPx - eps) / 64;
+      if (flipV) {
+        var tmpV = v0;
+        v0 = v1;
+        v1 = tmpV;
+      }
       // 2 triangles: (p0, p1, p2) & (p0, p2, p3)
       var pts = [
         [p0, u0, v0], [p1, u0, v1], [p2, u1, v1],
@@ -563,8 +568,8 @@
     pushQuad([x1, y1, z1], [x1, y0, z1], [x1, y0, z0], [x1, y1, z0], u + td + tw, v + td, td, th, 1, 0, 0);
     // Top (+Y)
     pushQuad([x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], u + td, v, tw, td, 0, 1, 0);
-    // Bottom (-Y)
-    pushQuad([x0, y0, z1], [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], u + td + tw, v, tw, td, 0, -1, 0);
+    // Bottom (-Y): in Minecraft skin UVs, v=0 is the back edge (-Z) and v=td is the front edge (+Z)
+    pushQuad([x0, y0, z1], [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], u + td + tw, v, tw, td, 0, -1, 0, true);
 
     return new Float32Array(verts);
   }

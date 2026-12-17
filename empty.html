@@ -6,18 +6,18 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>PMZ Craft Wiki</title>
-<link rel="stylesheet" href="style.css?v=20261217124513">
-<link rel="stylesheet" href="template_styles.css?v=20261217124513">
+<link rel="stylesheet" href="style.css?v=20261217195705">
+<link rel="stylesheet" href="template_styles.css?v=20261217195705">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="apple-touch-icon" href="images/logo.png">
 <link rel="icon" href="images/logo.png">
-<script src="marked.min.js?v=20261217124513"></script>
-<script src="pages_data.js?v=20261217124513"></script>
-<script src="skin_renderer.js?v=20261217124513"></script>
-<script src="evolution_graph.js?v=20261217124513"></script>
-<script src="map/base_map_data.js?v=20261217124513"></script>
-<script src="map/tiles_manifest.js?v=20261217124513"></script>
-<script src="location_map_widget.js?v=20261217124513"></script>
+<script src="marked.min.js?v=20261217195705"></script>
+<script src="pages_data.js?v=20261217195705"></script>
+<script src="skin_renderer.js?v=20261217195705"></script>
+<script src="evolution_graph.js?v=20261217195705"></script>
+<script src="map/base_map_data.js?v=20261217195705"></script>
+<script src="map/tiles_manifest.js?v=20261217195705"></script>
+<script src="location_map_widget.js?v=20261217195705"></script>
 <style>
   @font-face {
     font-family: 'MinecraftSeven';
@@ -87,6 +87,36 @@
   }
   .wiki-article-body a:hover {
     text-decoration: underline;
+  }
+  /* Inline Minecraft-Wiki-style player head icon next to [[Player]] links */
+  a.pmz-player-inline-link,
+  .wiki-article-body a.pmz-player-inline-link,
+  .pmz-dossier-val a.pmz-player-inline-link,
+  .pmz-lore-entry-body a.pmz-player-inline-link {
+    display: inline;
+    text-decoration: none !important;
+  }
+  a.pmz-player-inline-link:hover .pmz-inline-link-text {
+    text-decoration: underline;
+  }
+  .pmz-inline-head-wrap {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    vertical-align: -3px;
+    margin-right: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.55);
+    background: #1b1d21;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    box-sizing: content-box;
+    line-height: 0;
+  }
+  .pmz-inline-head-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
   }
   .wiki-article-body pre {
     background: #141516;
@@ -2277,8 +2307,8 @@
     max-width: 100%;
     box-sizing: border-box;
     border: 18px solid transparent;
-    -webkit-border-image: url("images/icons/map-frame.png?v=20261217124513") 14 fill round;
-    border-image-source: url("images/icons/map-frame.png?v=20261217124513");
+    -webkit-border-image: url("images/icons/map-frame.png?v=20261217195705") 14 fill round;
+    border-image-source: url("images/icons/map-frame.png?v=20261217195705");
     border-image-slice: 14 fill;
     border-image-repeat: round;
     image-rendering: pixelated;
@@ -2414,6 +2444,504 @@
     max-width: calc(92vw - 36px);
     max-height: calc(84dvh - 54px);
     object-fit: contain;
+  }
+  .pmz-lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 42px;
+    height: 54px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(31, 33, 38, 0.88);
+    color: #f3e6c6;
+    border: 2px solid #d7c192;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .pmz-lightbox-nav:hover {
+    background: #137342;
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+  .pmz-lightbox-nav.prev {
+    left: -54px;
+  }
+  .pmz-lightbox-nav.next {
+    right: -54px;
+  }
+  .pmz-lightbox-counter {
+    margin-top: 8px;
+    padding: 4px 12px;
+    background: rgba(24, 26, 30, 0.88);
+    border: 1px solid #4a4e57;
+    color: #d7dbe2;
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 12.5px;
+    letter-spacing: 0.4px;
+  }
+
+  /* =====================================================================
+     LORE CATALOG ("Лор") — BOOK COVER CARDS & CHRONICLE TIMELINE
+     ===================================================================== */
+  .pmz-lore-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: 16px;
+    width: 100%;
+  }
+  .pmz-lore-card {
+    display: flex;
+    flex-direction: column;
+    background: #27292d;
+    border: 2px solid #1b1c1f;
+    border-top: 3px solid var(--lore-accent, #137342);
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.06), inset -2px -2px rgba(0, 0, 0, 0.35);
+    text-decoration: none !important;
+    color: inherit !important;
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    overflow: hidden;
+  }
+  .pmz-lore-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--lore-accent, #1f8a52);
+    background: #2c2f34;
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.09), inset -2px -2px rgba(0, 0, 0, 0.35), 0 10px 22px rgba(0, 0, 0, 0.42);
+  }
+  .pmz-lore-card:focus-visible {
+    outline: 2px solid #4ade80;
+    outline-offset: 2px;
+  }
+  .pmz-lore-card-stage {
+    position: relative;
+    height: 172px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 14px 14px;
+    box-sizing: border-box;
+    background: radial-gradient(circle at 50% 48%, #353942 0%, #23262c 62%, #1a1c20 100%);
+    box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 -3px 8px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+  .pmz-lore-book-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.18s ease, filter 0.18s ease;
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.65));
+  }
+  .pmz-lore-card:hover .pmz-lore-book-wrap {
+    transform: translateY(-3px) scale(1.06) rotate(-2deg);
+    filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.72));
+  }
+  .pmz-lore-book-svg,
+  .pmz-lore-book-img {
+    width: 96px;
+    height: 96px;
+    display: block;
+    image-rendering: pixelated;
+    object-fit: contain;
+  }
+  .pmz-lore-book-custom-img {
+    max-width: 120px;
+    max-height: 112px;
+    object-fit: contain;
+    display: block;
+  }
+  .pmz-lore-year-tag {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    padding: 2px 7px;
+    background: rgba(18, 20, 24, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: 3px solid var(--lore-accent, #137342);
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 11.5px;
+    color: #e4e8ee;
+    letter-spacing: 0.5px;
+  }
+  .pmz-lore-card-body {
+    padding: 12px 14px 11px;
+    background: #222428;
+    border-top: 2px solid #1b1c1f;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+  }
+  .pmz-lore-card-title {
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+    line-height: 1.25;
+  }
+  .pmz-lore-card-stats {
+    font-size: 12px;
+    color: #9ba3ad;
+    line-height: 1.35;
+  }
+  .pmz-lore-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: #1e2024;
+    border-top: 1px solid #17191c;
+    font-size: 12px;
+  }
+  .pmz-lore-card-type {
+    color: #a8b0ba;
+  }
+
+  /* LORE ARTICLE / CHRONICLE VIEW */
+  .pmz-lore-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #202125;
+  }
+  .pmz-lore-header-id {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .pmz-lore-header-book {
+    width: 56px;
+    height: 56px;
+    padding: 6px;
+    background: #202226;
+    border: 2px solid #17181b;
+    border-top: 3px solid var(--lore-accent, #137342);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .pmz-lore-header-book svg,
+  .pmz-lore-header-book img {
+    width: 44px;
+    height: 44px;
+    image-rendering: pixelated;
+    object-fit: contain;
+  }
+  .pmz-lore-header-title {
+    font-family: 'MinecraftSeven', 'MinecraftFive', sans-serif;
+    font-size: 26px !important;
+    color: #ffffff;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    line-height: 1.2;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  }
+  .pmz-lore-header-meta {
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: #9ba3ad;
+  }
+  .pmz-lore-year-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .pmz-lore-year-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    background: #2b2d31;
+    border: 2px solid #1c1d21;
+    color: #cfd5dd !important;
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 13px;
+    text-decoration: none !important;
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.06), inset -2px -2px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+  .pmz-lore-year-pill:hover {
+    background: #35383e;
+    color: #ffffff !important;
+    border-color: #4b5059;
+  }
+  .pmz-lore-year-pill.active {
+    background: #137342;
+    border-color: #0d4f2d;
+    color: #ffffff !important;
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.16), inset -2px -2px rgba(0, 0, 0, 0.25);
+  }
+
+  .pmz-lore-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    background: #202226;
+    border: 2px solid #181a1d;
+    box-shadow: inset 1px 1px rgba(255, 255, 255, 0.04);
+  }
+  .pmz-lore-months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .pmz-lore-month-btn {
+    background: #2b2d32;
+    border: 1px solid #3c4048;
+    color: #c7cdd6;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  .pmz-lore-month-btn:hover {
+    background: #363940;
+    color: #ffffff;
+  }
+  .pmz-lore-month-btn.active {
+    background: #137342;
+    border-color: #1e9658;
+    color: #ffffff;
+    font-weight: bold;
+  }
+  .pmz-lore-controls-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Timeline entries */
+  .pmz-chronicle-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-left: 22px;
+    border-left: 3px solid #343840;
+    margin-left: 8px;
+  }
+  .pmz-chronicle-entry {
+    position: relative;
+    background: #24262b;
+    border: 2px solid #1b1d21;
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.04), inset -2px -2px rgba(0, 0, 0, 0.3);
+    padding: 14px 16px 15px;
+  }
+  .pmz-chronicle-entry::before {
+    content: "";
+    position: absolute;
+    left: -31px;
+    top: 17px;
+    width: 12px;
+    height: 12px;
+    background: var(--lore-accent, #137342);
+    border: 2px solid #e6e9ef;
+    box-shadow: 0 0 0 3px #1b1c1f;
+  }
+  .pmz-chronicle-entry-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .pmz-chronicle-entry.no-text .pmz-chronicle-entry-head {
+    margin-bottom: 10px;
+  }
+  .pmz-chronicle-date {
+    display: inline-block;
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 15px;
+    color: #ffffff;
+    background: #1b1d21;
+    border: 1px solid #353840;
+    border-left: 3px solid var(--lore-accent, #137342);
+    padding: 3px 10px;
+    letter-spacing: 0.4px;
+  }
+  .pmz-chronicle-img-count {
+    font-size: 11.5px;
+    color: #9ba3ad;
+    background: #1e2024;
+    border: 1px solid #31343b;
+    padding: 2px 8px;
+  }
+  .pmz-chronicle-text {
+    color: #e6e6e6;
+    font-size: 14.8px;
+    line-height: 1.6;
+  }
+  .pmz-chronicle-text p {
+    margin: 6px 0;
+  }
+  .pmz-chronicle-text p:first-child {
+    margin-top: 0;
+  }
+  .pmz-chronicle-text p:last-child {
+    margin-bottom: 0;
+  }
+  .pmz-chronicle-text a {
+    color: #8bb3f8;
+    text-decoration: none;
+  }
+  .pmz-chronicle-text a:hover {
+    text-decoration: underline;
+  }
+
+  /* Smart Screenshot Gallery inside Chronicle entries */
+  .pmz-chronicle-timeline.is-hide-images .pmz-chronicle-gallery,
+  .pmz-chronicle-timeline.is-hide-images .pmz-gallery-expand-btn {
+    display: none;
+  }
+  .pmz-chronicle-timeline.is-hide-images .pmz-chronicle-img-count {
+    cursor: pointer;
+    border-color: #4a505c;
+    color: #c7d0dc;
+  }
+  .pmz-chronicle-timeline.is-hide-images .pmz-chronicle-img-count:hover {
+    background: #137342;
+    border-color: #1e9658;
+    color: #ffffff;
+  }
+  .pmz-chronicle-gallery {
+    margin-top: 12px;
+    display: grid;
+    gap: 10px;
+  }
+  .pmz-chronicle-gallery.count-1 {
+    grid-template-columns: minmax(0, 640px);
+  }
+  .pmz-chronicle-gallery.count-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pmz-chronicle-gallery.count-many {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pmz-chronicle-shot {
+    position: relative;
+    display: block;
+    background: #1a1c20;
+    border: 10px solid transparent;
+    -webkit-border-image: url("images/icons/map-frame.png?v=20261217195705") 14 fill round;
+    border-image-source: url("images/icons/map-frame.png?v=20261217195705");
+    border-image-slice: 14 fill;
+    border-image-repeat: round;
+    image-rendering: pixelated;
+    cursor: zoom-in;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: transform 0.14s ease, filter 0.14s ease;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+  }
+  .pmz-chronicle-shot:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)) brightness(1.04);
+  }
+  .pmz-chronicle-shot:focus-visible {
+    outline: 2px solid #4ade80;
+    outline-offset: 3px;
+  }
+  .pmz-chronicle-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: auto;
+    background: #181a1e;
+  }
+  .pmz-chronicle-gallery.count-1 .pmz-chronicle-shot img {
+    max-height: 440px;
+    object-fit: contain;
+  }
+  .pmz-chronicle-gallery.count-2 .pmz-chronicle-shot img,
+  .pmz-chronicle-gallery.count-many .pmz-chronicle-shot img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .pmz-chronicle-shot.is-hidden-extra {
+    display: none;
+  }
+  .pmz-chronicle-shot:hover .pmz-mc-map-zoom-badge,
+  .pmz-chronicle-shot:focus-visible .pmz-mc-map-zoom-badge {
+    opacity: 1;
+  }
+  .pmz-gallery-expand-btn {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: #2d3036;
+    border: 2px solid #1b1c1f;
+    color: #e6ebf2;
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.08), inset -2px -2px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+  .pmz-gallery-expand-btn:hover {
+    background: #137342;
+    border-color: #0e522f;
+    color: #ffffff;
+  }
+  .pmz-lore-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 2px solid #202125;
+  }
+  .pmz-lore-pager-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: #2b2d31;
+    border: 2px solid #1b1c1f;
+    color: #e6ebf2 !important;
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 13.5px;
+    text-decoration: none !important;
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.07), inset -2px -2px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+  .pmz-lore-pager-btn:hover {
+    background: #137342;
+    border-color: #0e522f;
+    color: #ffffff !important;
+  }
+  .pmz-lore-empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: #9ba3ad;
+    background: #202226;
+    border: 2px solid #191b1f;
   }
 
   /* =====================================================================
@@ -2919,6 +3447,48 @@
       width: 36px;
       height: 36px;
     }
+    .pmz-lightbox-nav {
+      width: 36px;
+      height: 46px;
+      font-size: 22px;
+    }
+    .pmz-lightbox-nav.prev {
+      left: 6px;
+    }
+    .pmz-lightbox-nav.next {
+      right: 6px;
+    }
+    .pmz-lore-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .pmz-lore-card-stage {
+      height: 142px;
+      padding: 12px 10px;
+    }
+    .pmz-lore-book-svg,
+    .pmz-lore-book-img {
+      width: 78px;
+      height: 78px;
+    }
+    .pmz-chronicle-timeline {
+      padding-left: 14px;
+      margin-left: 4px;
+    }
+    .pmz-chronicle-entry {
+      padding: 11px 12px 12px;
+    }
+    .pmz-chronicle-entry::before {
+      left: -22px;
+      width: 10px;
+      height: 10px;
+    }
+    .pmz-chronicle-gallery.count-many {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pmz-chronicle-shot {
+      border-width: 7px;
+    }
     body.pmz-evo-fullscreen-active .pmz-mobile-nav-bar,
     body.pmz-evo-fullscreen-active .pmz-mobile-drawer-backdrop {
       display: none !important;
@@ -2945,18 +3515,26 @@
     .pmz-card-preview-canvas,
     .pmz-player-card-cta,
     .pmz-location-card,
-    .pmz-loc-media-pair {
+    .pmz-loc-media-pair,
+    .pmz-lore-card,
+    .pmz-lore-book-wrap,
+    .pmz-chronicle-shot {
       transition: none !important;
     }
     .pmz-player-card:hover,
     .pmz-player-card:hover .pmz-card-preview-canvas,
     .pmz-location-card:hover,
-    .pmz-location-card:hover .pmz-loc-media-pair {
+    .pmz-location-card:hover .pmz-loc-media-pair,
+    .pmz-lore-card:hover,
+    .pmz-lore-card:hover .pmz-lore-book-wrap,
+    .pmz-chronicle-shot:hover {
       transform: none !important;
     }
   }
 </style>
-<link rel="stylesheet" href="minecraft_fonts.css?v=20261217124513" id="pmz-minecraft-fonts">
+<link rel="stylesheet" href="wiki_common.css">
+<link rel="stylesheet" href="minecraft_fonts.css?v=20261217195705" id="pmz-minecraft-fonts">
+<script>try{if(localStorage.getItem('pmz_font_mode')==='default'){var l=document.getElementById('pmz-minecraft-fonts');if(l)l.disabled=true;}}catch(e){}</script>
 </head>
 <body class="skin-vector-legacy mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Minecraft_Wiki page-Main_Page rootpage-Minecraft_Wiki skin-vector action-view wgl-darkmode wgl-theme-dark"><div id="mw-page-base" class="noprint"></div>
 <div id="mw-head-base" class="noprint"></div>
@@ -2989,19 +3567,39 @@
       <img src="images/logo.png" alt="PMZ Craft" />
       <span>PMZ Craft Wiki</span>
     </a>
-    <button type="button" class="pmz-mobile-menu-btn" id="pmz-mobile-menu-btn" aria-expanded="false" aria-controls="mw-panel">☰ Меню</button>
+    <div class="pmz-mobile-nav-actions">
+      <label class="pmz-mc-switch-label is-compact" for="pmz-font-switch-mobile" title="Увімкнути або вимкнути шрифт Minecraft">
+        <span class="pmz-mc-switch-text">MC</span>
+        <input type="checkbox" id="pmz-font-switch-mobile" class="pmz-mc-switch-input" role="switch" aria-checked="true" data-pmz-font-switch checked>
+        <span class="pmz-mc-switch-track" aria-hidden="true">
+          <span class="pmz-mc-switch-icon-on"></span>
+          <span class="pmz-mc-switch-icon-off"><svg width="8" height="8" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#1b1c1d" d="M1 0h5v1H1zM1 6h5v1H1zM0 1h1v5H0zM6 1h1v5H6z"/></svg></span>
+          <span class="pmz-mc-switch-thumb"></span>
+        </span>
+      </label>
+      <button type="button" class="pmz-mobile-menu-btn" id="pmz-mobile-menu-btn" aria-expanded="false" aria-controls="mw-panel">☰ Меню</button>
+    </div>
   </div>
   <div class="pmz-mobile-drawer-backdrop" id="pmz-mobile-backdrop"></div>
   <div id="mw-head">
     
 <nav id="p-personal" class="mw-portlet mw-portlet-personal vector-user-menu-legacy vector-menu" aria-labelledby="p-personal-label">
   <h3 id="p-personal-label" class="vector-menu-heading">
-    <span class="vector-menu-heading-label">Особисті інструменти</span>
+    <span class="vector-menu-heading-label">Налаштування</span>
   </h3>
   <div class="vector-menu-content">
     <ul class="vector-menu-content-list">
-      <li id="pt-createaccount" class="mw-list-item"><a href="empty.html?page=Створити+обліковий+запис"><span>Створити обліковий запис</span></a></li>
-      <li id="pt-login" class="mw-list-item"><a href="empty.html?page=Увійти"><span>Увійти</span></a></li>
+      <li id="pt-font-toggle" class="mw-list-item">
+        <label class="pmz-mc-switch-label is-compact" for="pmz-font-switch-desktop" title="Увімкнути або вимкнути шрифт Minecraft">
+          <span class="pmz-mc-switch-text">Minecraft шрифт</span>
+          <input type="checkbox" id="pmz-font-switch-desktop" class="pmz-mc-switch-input" role="switch" aria-checked="true" data-pmz-font-switch checked>
+          <span class="pmz-mc-switch-track" aria-hidden="true">
+            <span class="pmz-mc-switch-icon-on"></span>
+            <span class="pmz-mc-switch-icon-off"><svg width="8" height="8" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#1b1c1d" d="M1 0h5v1H1zM1 6h5v1H1zM0 1h1v5H0zM6 1h1v5H6z"/></svg></span>
+            <span class="pmz-mc-switch-thumb"></span>
+          </span>
+        </label>
+      </li>
     </ul>
   </div>
 </nav>
@@ -3039,7 +3637,7 @@
       <form action="empty.html" method="get" id="searchform" class="cdx-search-input cdx-search-input--has-end-button">
         <div id="simpleSearch" class="cdx-search-input__input-wrapper" data-search-loc="header-navigation">
           <div class="cdx-text-input cdx-text-input--has-start-icon">
-            <input class="cdx-text-input__input mw-searchInput" autocomplete="off" type="search" name="page" placeholder="Пошук у PMZ Craft Wiki" aria-label="Пошук у PMZ Craft Wiki" autocapitalize="sentences" spellcheck="false" title="Пошук [f]" accesskey="f" id="searchInput">
+            <input class="cdx-text-input__input mw-searchInput" autocomplete="off" type="search" name="search" placeholder="Пошук у PMZ Craft Wiki" aria-label="Пошук у PMZ Craft Wiki" autocapitalize="sentences" spellcheck="false" title="Пошук [f]" accesskey="f" id="searchInput">
             <span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
           </div>
         </div>
@@ -3064,7 +3662,6 @@
       <div class="vector-menu-content">
         <ul class="vector-menu-content-list">
           <li id="n-mainpage" class="mw-list-item"><a href="index.html"><span>Головна сторінка</span></a></li>
-          <li id="n-recentchanges" class="mw-list-item"><a href="empty.html?page=Нові+редагування"><span>Нові редагування</span></a></li>
           <li id="n-randompage" class="mw-list-item"><a href="empty.html?page=Випадкова+сторінка"><span>Випадкова сторінка</span></a></li>
           <li id="n-Wiki-Discord" class="mw-list-item"><a href="empty.html?page=Discord"><span>Wiki Discord</span></a></li>
         </ul>
@@ -3101,11 +3698,14 @@
   </ul>
 </footer>
 
+<script src="wiki_common.js"></script>
 <script>
   (function() {
     var params = new URLSearchParams(window.location.search);
-    var rawPage = params.get('page') || params.get('title') || params.get('search') || '';
+    var searchParam = params.get('search');
+    var rawPage = params.get('page') || params.get('title') || '';
     var page = decodeURIComponent(rawPage).replace(/\+/g, ' ').trim();
+    var searchQuery = searchParam !== null ? decodeURIComponent(searchParam).replace(/\+/g, ' ').trim() : '';
     
     var pageHeading = document.getElementById('page-heading-title');
     var tabsListElem = document.getElementById('breadcrumb-tabs-list');
@@ -3156,6 +3756,47 @@
       return html;
     }
 
+    // Helper: Build [[Page#Section|Alias]] link HTML (supports date anchors like [[2021 рік#06.09.2021]])
+    function makeDateAnchorId(dateStr) {
+      return 'date-' + String(dateStr || '').trim().replace(/\./g, '-');
+    }
+
+    function buildWikilinkHtml(rawTarget, rawAlias) {
+      var cleanTarget = String(rawTarget || '').trim();
+      var hashIdx = cleanTarget.indexOf('#');
+      var baseTarget = (hashIdx !== -1 ? cleanTarget.slice(0, hashIdx) : cleanTarget).trim();
+      var rawAnchor = (hashIdx !== -1 ? cleanTarget.slice(hashIdx + 1) : '').trim();
+      var pArt = baseTarget ? findPlayerArticle(baseTarget) : null;
+      var resolved = pArt ? pArt.title : (baseTarget ? (findArticleTitle(baseTarget) || baseTarget) : '');
+
+      var anchorSuffix = '';
+      if (rawAnchor) {
+        if (/^\d{2}\.\d{2}\.\d{4}$/.test(rawAnchor)) {
+          anchorSuffix = '#' + makeDateAnchorId(rawAnchor);
+        } else if (/^date-\d{2}-\d{2}-\d{4}$/i.test(rawAnchor)) {
+          anchorSuffix = '#' + rawAnchor.toLowerCase();
+        } else {
+          anchorSuffix = '#' + encodeURIComponent(rawAnchor);
+        }
+      }
+
+      var defaultLabel = rawAnchor
+        ? (baseTarget ? (baseTarget + ' (' + rawAnchor + ')') : rawAnchor)
+        : cleanTarget;
+      var label = String(rawAlias || defaultLabel).trim();
+      var href = resolved
+        ? ('empty.html?page=' + encodeURIComponent(resolved) + anchorSuffix)
+        : (anchorSuffix || '#');
+
+      if (pArt && !rawAnchor) {
+        return '<a class="pmz-player-inline-link" href="' + href + '">' +
+          '<span class="pmz-inline-head-wrap" aria-hidden="true">' +
+          '<canvas class="pmz-inline-head-icon" width="32" height="32" data-player-head="' + escapeHtml(pArt.title) + '"></canvas>' +
+          '</span>&#x2060;<span class="pmz-inline-link-text">' + escapeHtml(label) + '</span></a>';
+      }
+      return '<a href="' + href + '">' + escapeHtml(label) + '</a>';
+    }
+
     // Helper: Convert Obsidian image embeds ![[file.png|caption|width]] and wikilinks [[Page|Title]]
     function parseObsidianLinks(md) {
       if (!md) return '';
@@ -3184,43 +3825,28 @@
       });
       // 2. Handle normal Obsidian wikilinks [[Page|Alias]]
       return out.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]\]?/g, function(match, target, alias) {
-        var cleanTarget = target.trim();
-        var resolved = findArticleTitle(cleanTarget) || cleanTarget;
-        var label = (alias || target).trim();
-        return '<a href="empty.html?page=' + encodeURIComponent(resolved) + '">' + escapeHtml(label) + '</a>';
+        return buildWikilinkHtml(target, alias);
       });
     }
 
-    // Helper: Ensure Lightbox <dialog> exists and wire click-to-zoom on all article images
+    // Helper: Ensure Lightbox <dialog> exists and wire click-to-zoom (+ gallery Prev/Next)
     var imgLightboxDialog = null;
-    function openImageLightbox(src, caption) {
-      if (!src) return;
-      if (!imgLightboxDialog) {
-        imgLightboxDialog = document.createElement('dialog');
-        imgLightboxDialog.className = 'pmz-img-lightbox';
-        imgLightboxDialog.setAttribute('aria-label', 'Перегляд зображення');
-        imgLightboxDialog.innerHTML =
-          '<div class="pmz-lightbox-inner">' +
-          '  <button type="button" class="pmz-lightbox-close" aria-label="Закрити">&times;</button>' +
-          '  <div class="pmz-mc-map-frame">' +
-          '    <img class="pmz-mc-map-img" id="pmz-lightbox-img" alt="" />' +
-          '    <div class="pmz-mc-map-caption" id="pmz-lightbox-cap" style="display:none;"></div>' +
-          '  </div>' +
-          '</div>';
-        document.body.appendChild(imgLightboxDialog);
-        imgLightboxDialog.querySelector('.pmz-lightbox-close').addEventListener('click', function() {
-          imgLightboxDialog.close();
-        });
-        imgLightboxDialog.addEventListener('click', function(e) {
-          if (e.target === imgLightboxDialog) imgLightboxDialog.close();
-        });
-      }
+    var lightboxGallery = [];
+    var lightboxIndex = 0;
+
+    function updateLightboxSlide() {
+      if (!imgLightboxDialog || !lightboxGallery.length) return;
+      var item = lightboxGallery[lightboxIndex] || lightboxGallery[0];
       var lbImg = imgLightboxDialog.querySelector('#pmz-lightbox-img');
       var lbCap = imgLightboxDialog.querySelector('#pmz-lightbox-cap');
+      var lbPrev = imgLightboxDialog.querySelector('.pmz-lightbox-nav.prev');
+      var lbNext = imgLightboxDialog.querySelector('.pmz-lightbox-nav.next');
+      var lbCount = imgLightboxDialog.querySelector('#pmz-lightbox-counter');
+
       if (lbImg) {
         lbImg.classList.remove('is-pixel-art');
-        lbImg.src = src;
-        lbImg.alt = caption || 'Зображення';
+        lbImg.src = item.src;
+        lbImg.alt = item.caption || 'Зображення';
         lbImg.onload = function() {
           if (this.naturalWidth <= 128 && this.naturalHeight <= 128) {
             this.classList.add('is-pixel-art');
@@ -3228,13 +3854,85 @@
         };
       }
       if (lbCap) {
-        if (caption) {
-          lbCap.textContent = caption;
+        if (item.caption) {
+          lbCap.textContent = item.caption;
           lbCap.style.display = '';
         } else {
           lbCap.style.display = 'none';
         }
       }
+      var hasMulti = lightboxGallery.length > 1;
+      if (lbPrev) lbPrev.style.display = hasMulti ? '' : 'none';
+      if (lbNext) lbNext.style.display = hasMulti ? '' : 'none';
+      if (lbCount) {
+        if (hasMulti) {
+          lbCount.textContent = (lightboxIndex + 1) + ' / ' + lightboxGallery.length;
+          lbCount.style.display = '';
+        } else {
+          lbCount.style.display = 'none';
+        }
+      }
+    }
+
+    function openImageLightbox(src, caption, galleryItems, startIdx) {
+      if (!src && (!galleryItems || !galleryItems.length)) return;
+      if (!imgLightboxDialog) {
+        imgLightboxDialog = document.createElement('dialog');
+        imgLightboxDialog.className = 'pmz-img-lightbox';
+        imgLightboxDialog.setAttribute('aria-label', 'Перегляд зображення');
+        imgLightboxDialog.innerHTML =
+          '<div class="pmz-lightbox-inner">' +
+          '  <button type="button" class="pmz-lightbox-close" aria-label="Закрити">&times;</button>' +
+          '  <button type="button" class="pmz-lightbox-nav prev" aria-label="Попереднє зображення" style="display:none;">&#8249;</button>' +
+          '  <button type="button" class="pmz-lightbox-nav next" aria-label="Наступне зображення" style="display:none;">&#8250;</button>' +
+          '  <div class="pmz-mc-map-frame">' +
+          '    <img class="pmz-mc-map-img" id="pmz-lightbox-img" alt="" />' +
+          '    <div class="pmz-mc-map-caption" id="pmz-lightbox-cap" style="display:none;"></div>' +
+          '  </div>' +
+          '  <div class="pmz-lightbox-counter" id="pmz-lightbox-counter" style="display:none;"></div>' +
+          '</div>';
+        document.body.appendChild(imgLightboxDialog);
+        imgLightboxDialog.querySelector('.pmz-lightbox-close').addEventListener('click', function() {
+          imgLightboxDialog.close();
+        });
+        imgLightboxDialog.querySelector('.pmz-lightbox-nav.prev').addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (lightboxGallery.length > 1) {
+            lightboxIndex = (lightboxIndex - 1 + lightboxGallery.length) % lightboxGallery.length;
+            updateLightboxSlide();
+          }
+        });
+        imgLightboxDialog.querySelector('.pmz-lightbox-nav.next').addEventListener('click', function(e) {
+          e.stopPropagation();
+          if (lightboxGallery.length > 1) {
+            lightboxIndex = (lightboxIndex + 1) % lightboxGallery.length;
+            updateLightboxSlide();
+          }
+        });
+        imgLightboxDialog.addEventListener('click', function(e) {
+          if (e.target === imgLightboxDialog) imgLightboxDialog.close();
+        });
+        document.addEventListener('keydown', function(e) {
+          if (!imgLightboxDialog || !imgLightboxDialog.open || lightboxGallery.length <= 1) return;
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            lightboxIndex = (lightboxIndex - 1 + lightboxGallery.length) % lightboxGallery.length;
+            updateLightboxSlide();
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            lightboxIndex = (lightboxIndex + 1) % lightboxGallery.length;
+            updateLightboxSlide();
+          }
+        });
+      }
+      if (Array.isArray(galleryItems) && galleryItems.length > 0) {
+        lightboxGallery = galleryItems;
+        lightboxIndex = Math.max(0, Math.min(galleryItems.length - 1, startIdx || 0));
+      } else {
+        lightboxGallery = [{ src: src, caption: caption || '' }];
+        lightboxIndex = 0;
+      }
+      updateLightboxSlide();
       if (typeof imgLightboxDialog.showModal === 'function') {
         if (!imgLightboxDialog.open) imgLightboxDialog.showModal();
       } else {
@@ -3242,8 +3940,306 @@
       }
     }
 
+    // Helpers for Lore & Chronicles ("Лор")
+    function buildLoreBookSvg() {
+      return '<img class="pmz-lore-book-img" src="images/icons/mc-book.png" alt="" aria-hidden="true" decoding="async" />';
+    }
+
+    function extractLoreYear(item) {
+      if (!item) return null;
+      var meta = item.metadata || {};
+      var raw = meta.year || meta['рік'] || '';
+      if (raw) {
+        var m = String(raw).match(/(19|20)\d{2}/);
+        if (m) return parseInt(m[0], 10);
+      }
+      var tm = String(item.title || '').match(/(19|20)\d{2}/);
+      return tm ? parseInt(tm[0], 10) : null;
+    }
+
+    function parseChronicleEntries(md) {
+      if (!md) return { intro: '', entries: [], totalImages: 0 };
+      var lines = String(md).split(/\r?\n/);
+      var introLines = [];
+      var entries = [];
+      var current = null;
+      var dateHeadingRe = /^(?:#{1,4}\s+|\*\*)(\d{2}\.\d{2}\.\d{4})(?:\*\*)?\s*$/;
+      var imgEmbedRe = /!\[\[([^\]]+)\]\]/g;
+      var imgExtRe = /\.(png|jpe?g|webp|gif|svg)$/i;
+
+      function pushImageFromMatch(entry, inner) {
+        var parts = inner.split('|').map(function(s) { return s.trim(); });
+        var target = parts[0] || '';
+        if (!target || !imgExtRe.test(target)) return false;
+        var cap = '';
+        for (var i = 1; i < parts.length; i++) {
+          if (parts[i] && !/^\d+(?:x\d+)?$/i.test(parts[i])) {
+            cap = parts[i];
+            break;
+          }
+        }
+        entry.images.push({
+          src: resolveArticleImagePath(target),
+          caption: cap || entry.date
+        });
+        return true;
+      }
+
+      lines.forEach(function(line) {
+        var dm = line.trim().match(dateHeadingRe);
+        if (dm) {
+          var dateStr = dm[1];
+          var dParts = dateStr.split('.');
+          var monthNum = parseInt(dParts[1], 10) || 0;
+          current = {
+            date: dateStr,
+            month: monthNum,
+            textLines: [],
+            images: []
+          };
+          entries.push(current);
+          return;
+        }
+        if (!current) {
+          introLines.push(line);
+          return;
+        }
+        var stripped = line.replace(imgEmbedRe, function(m, inner) {
+          return pushImageFromMatch(current, inner) ? '' : m;
+        });
+        if (stripped.trim() !== '' || current.textLines.length > 0) {
+          current.textLines.push(stripped);
+        }
+      });
+
+      var totalImages = 0;
+      entries.forEach(function(e) {
+        e.textMd = e.textLines.join('\n').trim();
+        e.hasText = e.textMd.length > 0;
+        totalImages += e.images.length;
+      });
+
+      return {
+        intro: introLines.join('\n').trim(),
+        entries: entries,
+        totalImages: totalImages
+      };
+    }
+
+    // Helper: Extract resolved players & locations mentioned via [[...]] inside a chronicle entry
+    function extractEntryMentions(textMd) {
+      var res = [];
+      var seen = {};
+      if (!textMd) return res;
+      var re = /\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g;
+      var m;
+      while ((m = re.exec(textMd)) !== null) {
+        var raw = String(m[1] || '').split('#')[0].trim();
+        if (!raw) continue;
+        var pArt = findPlayerArticle(raw);
+        var resolvedTitle = pArt ? pArt.title : (findArticleTitle(raw) || '');
+        if (!resolvedTitle) continue;
+        var key = resolvedTitle.toLowerCase();
+        if (seen[key]) continue;
+        seen[key] = true;
+        var artObj = articles[resolvedTitle];
+        var kind = 'other';
+        if (pArt) {
+          kind = 'player';
+        } else if (artObj) {
+          var tgs = (artObj.tags || []).map(function(t) { return (t || '').toLowerCase(); });
+          var cat = (artObj.category || '').toLowerCase();
+          if (cat === 'location' || cat === 'locations' || tgs.indexOf('location') !== -1 || tgs.indexOf('локація') !== -1) {
+            kind = 'location';
+          } else if (cat === 'players' || tgs.indexOf('player') !== -1) {
+            kind = 'player';
+          }
+        }
+        res.push({ title: resolvedTitle, kind: kind });
+      }
+      return res;
+    }
+
+    // Helper: Find all chronicle mentions for a given Player or Location title across all Lore years
+    function findChronicleMentionsFor(targetTitle) {
+      var targetKey = String(targetTitle || '').trim().toLowerCase();
+      if (!targetKey) return [];
+      var mentions = [];
+      var chronicles = getAllLoreChronicles();
+      chronicles.forEach(function(ch) {
+        var art = ch.article;
+        var meta = art.metadata || {};
+        var accent = (meta.accent || meta.color || '#137342').trim();
+        var parsed = parseChronicleEntries(art.content || '');
+        parsed.entries.forEach(function(en) {
+          if (!en.hasText) return;
+          var entMentions = extractEntryMentions(en.textMd);
+          var matched = false;
+          for (var i = 0; i < entMentions.length; i++) {
+            if (entMentions[i].title.toLowerCase() === targetKey) {
+              matched = true;
+              break;
+            }
+          }
+          if (!matched) return;
+          var plain = en.textMd
+            .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function(_, t, a) { return (a || t).trim(); })
+            .replace(/[*_`>#~]+/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (plain.length > 185) {
+            plain = plain.slice(0, 182).trim() + '…';
+          }
+          mentions.push({
+            year: ch.year,
+            bookTitle: art.title,
+            date: en.date,
+            anchorId: makeDateAnchorId(en.date),
+            snippet: plain,
+            imageCount: en.images.length,
+            accent: accent
+          });
+        });
+      });
+      return mentions;
+    }
+
+    // Helper: Render "Згадки в літописі" block for Player & Location pages
+    function buildChronicleMentionsHtml(targetTitle) {
+      var mentions = findChronicleMentionsFor(targetTitle);
+      if (!mentions.length) return '';
+      var LIMIT = 6;
+      var h = '<section class="pmz-lore-mentions-box" aria-label="Згадки в літописі">';
+      h += '  <div class="pmz-lore-mentions-header">';
+      h += '    <h3 class="pmz-lore-mentions-title">Згадки в літописі</h3>';
+      h += '    <span class="pmz-lore-mentions-badge">' + escapeHtml(formatUkPlural(mentions.length, 'подія', 'події', 'подій')) + '</span>';
+      h += '  </div>';
+      h += '  <div class="pmz-lore-mentions-list">';
+      mentions.forEach(function(m, idx) {
+        var isExtra = (mentions.length > LIMIT && idx >= LIMIT);
+        var url = 'empty.html?page=' + encodeURIComponent(m.bookTitle) + '#' + m.anchorId;
+        h += '    <a class="pmz-lore-mention-row' + (isExtra ? ' is-hidden-extra' : '') + '" href="' + url + '" style="--lore-accent: ' + escapeHtml(m.accent) + ';" title="Перейти до ' + escapeHtml(m.date) + ' у «' + escapeHtml(m.bookTitle) + '»">';
+        h += '      <span class="pmz-lore-mention-date">' + escapeHtml(m.date) + '</span>';
+        h += '      <span class="pmz-lore-mention-body">' + escapeHtml(m.snippet);
+        if (m.imageCount > 0) {
+          h += '<span class="pmz-lore-mention-meta">(' + escapeHtml(formatUkPlural(m.imageCount, 'фото', 'фото', 'фото')) + ')</span>';
+        }
+        h += '      </span>';
+        h += '    </a>';
+      });
+      h += '  </div>';
+      if (mentions.length > LIMIT) {
+        var hiddenCount = mentions.length - LIMIT;
+        h += '  <button type="button" class="pmz-lore-mentions-more-btn" data-mentions-toggle data-hidden="' + hiddenCount + '" data-total="' + mentions.length + '">Показати ще ' + escapeHtml(formatUkPlural(hiddenCount, 'згадку', 'згадки', 'згадок')) + ' (усього ' + mentions.length + ') ↓</button>';
+      }
+      h += '</section>';
+      return h;
+    }
+
+    function wireChronicleMentions(container) {
+      if (!container) return;
+      container.querySelectorAll('[data-mentions-toggle]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var box = btn.closest('.pmz-lore-mentions-box');
+          if (!box) return;
+          var expanded = btn.getAttribute('data-expanded') === '1';
+          var extras = box.querySelectorAll('.pmz-lore-mention-row.is-hidden-extra, .pmz-lore-mention-row[data-was-extra="1"]');
+          if (!expanded) {
+            extras.forEach(function(el) {
+              el.classList.remove('is-hidden-extra');
+              el.setAttribute('data-was-extra', '1');
+            });
+            btn.setAttribute('data-expanded', '1');
+            btn.textContent = 'Згорнути ↑';
+          } else {
+            extras.forEach(function(el) { el.classList.add('is-hidden-extra'); });
+            btn.setAttribute('data-expanded', '0');
+            var hCnt = parseInt(btn.getAttribute('data-hidden'), 10) || 0;
+            var tCnt = parseInt(btn.getAttribute('data-total'), 10) || 0;
+            btn.textContent = 'Показати ще ' + formatUkPlural(hCnt, 'згадку', 'згадки', 'згадок') + ' (усього ' + tCnt + ') ↓';
+          }
+        });
+      });
+    }
+
+    function formatUkPlural(n, one, few, many) {
+      var mod10 = n % 10;
+      var mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return n + ' ' + one;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return n + ' ' + few;
+      return n + ' ' + many;
+    }
+
+    function getAllLoreChronicles() {
+      var list = [];
+      for (var k in articles) {
+        if (!Object.prototype.hasOwnProperty.call(articles, k)) continue;
+        var a = articles[k];
+        if (isTemplateArticle(a)) continue;
+        var aTags = (a.tags || []).map(function(t) { return (t || '').toLowerCase(); });
+        var aCat = (a.category || '').toLowerCase();
+        var isL = aTags.indexOf('lore') !== -1 || aTags.indexOf('лор') !== -1 || aTags.indexOf('chronicle') !== -1 || aTags.indexOf('літопис') !== -1 || aCat === 'lore';
+        if (!isL) continue;
+        var yr = extractLoreYear(a);
+        if (yr !== null) {
+          list.push({ article: a, year: yr });
+        }
+      }
+      list.sort(function(x, y) { return x.year - y.year; });
+      return list;
+    }
+
+    var inlinePlayerHeadCache = {};
+    function hydrateInlinePlayerHeads(container) {
+      if (!container || typeof window.PMZSkinRenderer === 'undefined') return;
+      var canvases = container.querySelectorAll('canvas.pmz-inline-head-icon[data-player-head]');
+      if (!canvases.length) return;
+
+      var grouped = {};
+      canvases.forEach(function(cv) {
+        var pName = cv.getAttribute('data-player-head') || '';
+        if (!pName) return;
+        if (!grouped[pName]) grouped[pName] = [];
+        grouped[pName].push(cv);
+      });
+
+      function blitCachedHead(srcCanvas, targets) {
+        targets.forEach(function(cv) {
+          var ctx = cv.getContext('2d');
+          if (!ctx) return;
+          ctx.imageSmoothingEnabled = false;
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          ctx.drawImage(srcCanvas, 0, 0, cv.width, cv.height);
+        });
+      }
+
+      Object.keys(grouped).forEach(function(pName) {
+        var targets = grouped[pName];
+        if (inlinePlayerHeadCache[pName]) {
+          blitCachedHead(inlinePlayerHeadCache[pName], targets);
+          return;
+        }
+        var pArt = findPlayerArticle(pName);
+        if (!pArt) return;
+        var skinInfo = getPlayerSkinInfo(pArt);
+        window.PMZSkinRenderer.loadSkin(skinInfo.sources, function(skinData) {
+          var off = document.createElement('canvas');
+          off.width = 32;
+          off.height = 32;
+          if (skinData && skinData.canvas) {
+            window.PMZSkinRenderer.renderHead2D(off, skinData.canvas, { overlay: true });
+            inlinePlayerHeadCache[pName] = off;
+            blitCachedHead(off, targets);
+          }
+        });
+      });
+    }
+
     function enhanceArticleImages(container) {
       if (!container) return;
+      // Render crisp 16x16 inline Minecraft heads next to all [[Player]] links
+      hydrateInlinePlayerHeads(container);
+
       // Wrap any standard Markdown ![](...) images inside .wiki-article-body into the Minecraft map frame
       var rawImgs = container.querySelectorAll('.wiki-article-body img:not(.pmz-mc-map-img)');
       rawImgs.forEach(function(img) {
@@ -3288,8 +4284,7 @@
       }
       if (str.indexOf('[[') !== -1) {
         return str.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function(m, target, alias) {
-          var label = (alias || target).trim();
-          return '<a href="empty.html?page=' + encodeURIComponent(target.trim()) + '">' + escapeHtml(label) + '</a>';
+          return buildWikilinkHtml(target, alias);
         });
       }
       return escapeHtml(str);
@@ -3456,7 +4451,7 @@
       if (!target) return null;
       for (var key in articles) {
         var a = articles[key];
-        if (key.toLowerCase() === 'список гравців') continue;
+        if (isTemplateArticle(a) || key.toLowerCase() === 'список гравців') continue;
         var aTags = (a.tags || []).map(function(t) { return (t || '').toLowerCase(); });
         var aCat = (a.category || '').toLowerCase();
         var isP = aTags.indexOf('player') !== -1 || aCat === 'players';
@@ -3651,6 +4646,54 @@
       });
     }
 
+    // CASE 0: Full Search Results View (?search=...)
+    if (searchParam !== null && !page) {
+      document.title = (searchQuery ? ('Пошук: ' + searchQuery) : 'Пошук') + ' - PMZ Craft Wiki';
+      if (pageHeading) pageHeading.textContent = searchQuery ? ('Пошук: «' + searchQuery + '»') : 'Пошук по вікі';
+      var topSearchInput = document.getElementById('searchInput');
+      if (topSearchInput && searchQuery) topSearchInput.value = searchQuery;
+
+      renderNavTabs([
+        { label: 'Головна', href: 'index.html', title: 'Перейти на головну сторінку' },
+        { label: 'Пошук', href: 'empty.html?search=' + encodeURIComponent(searchQuery), active: true }
+      ]);
+
+      var results = (window.PMZWikiSearch && searchQuery) ? window.PMZWikiSearch.search(searchQuery) : [];
+      var highlightFn = (window.PMZWikiSearch && window.PMZWikiSearch.highlight) ? window.PMZWikiSearch.highlight : escapeHtml;
+
+      var sHtml = '<div class="mp-wrapper plainlinks">';
+      sHtml += '  <div class="mp-section" style="width: 100%;">';
+      sHtml += '    <form action="empty.html" method="get" class="pmz-search-page-form">';
+      sHtml += '      <input type="search" name="search" class="pmz-search-page-input" value="' + escapeHtml(searchQuery) + '" placeholder="Введіть назву статті, нік гравця або слово з тексту..." autofocus />';
+      sHtml += '      <button type="submit" class="pmz-search-page-btn">Пошук</button>';
+      sHtml += '    </form>';
+
+      if (!searchQuery) {
+        sHtml += '    <div class="pmz-search-count">Введіть запит, щоб знайти гравців, локації, лор або згадки в статтях.</div>';
+      } else if (results.length === 0) {
+        sHtml += '    <div class="pmz-search-count">За запитом <b>«' + escapeHtml(searchQuery) + '»</b> нічого не знайдено.</div>';
+      } else {
+        sHtml += '    <div class="pmz-search-count">Знайдено результатів: <b>' + results.length + '</b></div>';
+        sHtml += '    <div class="pmz-search-list">';
+        results.forEach(function(item) {
+          sHtml += '      <a class="pmz-search-card" href="' + escapeHtml(item.url) + '">';
+          sHtml += '        <div class="pmz-search-card-top">';
+          sHtml += '          <span class="pmz-search-card-title">' + highlightFn(item.title, searchQuery) + '</span>';
+          sHtml += '          <span class="pmz-search-item-badge">' + escapeHtml(item.badge) + '</span>';
+          sHtml += '        </div>';
+          if (item.snippet) {
+            sHtml += '        <div class="pmz-search-card-snippet">' + highlightFn(item.snippet, searchQuery) + '</div>';
+          }
+          sHtml += '      </a>';
+        });
+        sHtml += '    </div>';
+      }
+      sHtml += '  </div>';
+      sHtml += '</div>';
+      rootElem.innerHTML = sHtml;
+      return;
+    }
+
     if (!page) {
       renderNavTabs([
         { label: 'Головна', href: 'index.html', title: 'Перейти на головну сторінку', active: true }
@@ -3779,6 +4822,8 @@
           matches = true;
         } else if (filterTag === 'location' && (tags.indexOf('локація') !== -1 || tags.indexOf('локації') !== -1 || cat === 'location' || cat === 'locations')) {
           matches = true;
+        } else if (filterTag === 'lore' && (tags.indexOf('лор') !== -1 || tags.indexOf('chronicle') !== -1 || tags.indexOf('літопис') !== -1 || cat === 'lore')) {
+          matches = true;
         }
         
         if (matches) {
@@ -3788,6 +4833,7 @@
 
       var isPlayersDb = (page.toLowerCase() === 'гравці' || filterTag === 'player' || filterTag === 'гравець' || filterTag === 'гравці');
       var isLocationDb = (page.toLowerCase() === 'локації' || filterTag === 'location' || filterTag === 'locations');
+      var isLoreDb = (page.toLowerCase() === 'лор' || filterTag === 'lore' || filterTag === 'лор');
 
       // Sort items alphabetically (Ukrainian locale aware)
       matchingItems.sort(function(a, b) {
@@ -4243,6 +5289,167 @@
         return;
       }
 
+      if (isLoreDb) {
+        // ===============================================================
+        // SPECIALIZED LORE CATALOG VIEW (Minecraft Book Cover Cards)
+        // ===============================================================
+        var chronicleBooks = [];
+        var standaloneLore = [];
+        matchingItems.forEach(function(item) {
+          var yr = extractLoreYear(item);
+          var tgs = (item.tags || []).map(function(t) { return (t || '').toLowerCase(); });
+          var isChron = (yr !== null) || tgs.indexOf('chronicle') !== -1 || tgs.indexOf('літопис') !== -1;
+          if (isChron) chronicleBooks.push(item);
+          else standaloneLore.push(item);
+        });
+
+        chronicleBooks.sort(function(a, b) {
+          var yA = extractLoreYear(a);
+          var yB = extractLoreYear(b);
+          if (yA !== null && yB !== null && yA !== yB) return yA - yB;
+          if (yA !== null && yB === null) return -1;
+          if (yA === null && yB !== null) return 1;
+          return (a.title || '').localeCompare((b.title || ''), 'uk');
+        });
+        standaloneLore.sort(function(a, b) {
+          return (a.title || '').localeCompare((b.title || ''), 'uk');
+        });
+
+        var defaultBookAccents = ['#2e8b57', '#c28b2c', '#4b7ec4', '#8f55c4', '#c45143', '#2e9aa8'];
+        var loreTypeAccents = {
+          'подія': '#c45143',
+          'війна': '#b83b3b',
+          'історія': '#4b7ec4',
+          'легенда': '#8f55c4',
+          'івент': '#d48b28'
+        };
+
+        function buildLoreCardHtml(item, idx, isStandalone) {
+          var meta = item.metadata || {};
+          var yr = extractLoreYear(item);
+          var loreType = (meta.type || meta['тип'] || (yr !== null ? 'Літопис' : 'Історія')).trim();
+          var fallbackAccent = (isStandalone && loreTypeAccents[loreType.toLowerCase()])
+            ? loreTypeAccents[loreType.toLowerCase()]
+            : defaultBookAccents[idx % defaultBookAccents.length];
+          var accent = (meta.accent || meta.color || fallbackAccent).trim();
+          var customCover = (meta.cover || meta.image || '').trim();
+          var parsedInfo = parseChronicleEntries(item.content || '');
+          var entriesCount = parsedInfo.entries.length;
+          var shotsCount = parsedInfo.totalImages;
+          var statsStr = '';
+          if (entriesCount > 0) {
+            statsStr = formatUkPlural(entriesCount, 'дата', 'дати', 'дат') + ' • ' + formatUkPlural(shotsCount, 'скріншот', 'скріншоти', 'скріншотів');
+          } else {
+            statsStr = (meta.subtitle || meta['підпис'] || 'Стаття лору PMZ').trim();
+          }
+          var plainContent = String(item.content || '').replace(/!\[\[[^\]]+\]\]/g, ' ').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, '$2 $1').toLowerCase();
+          var searchIndex = (item.title + ' ' + loreType + ' ' + (yr || '') + ' ' + plainContent).replace(/\s+/g, ' ').trim();
+          var pageUrl = 'empty.html?page=' + encodeURIComponent(item.title);
+
+          var ch = '';
+          ch += '    <a class="pmz-lore-card" href="' + pageUrl + '" style="--lore-accent: ' + escapeHtml(accent) + ';" data-search="' + escapeHtml(searchIndex) + '" title="Відкрити «' + escapeHtml(item.title) + '»">';
+          ch += '      <div class="pmz-lore-card-stage">';
+          ch += '        <span class="pmz-stage-badge">' + escapeHtml(loreType.toUpperCase()) + '</span>';
+          ch += '        <div class="pmz-lore-book-wrap">';
+          if (customCover && customCover.toLowerCase() !== 'book') {
+            ch += '          <img class="pmz-lore-book-custom-img" src="' + escapeHtml(resolveArticleImagePath(customCover)) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" decoding="async" />';
+          } else {
+            ch += '          ' + buildLoreBookSvg(accent);
+          }
+          ch += '        </div>';
+          if (yr !== null) {
+            ch += '        <span class="pmz-lore-year-tag">' + yr + '</span>';
+          }
+          ch += '      </div>';
+          ch += '      <div class="pmz-lore-card-body">';
+          ch += '        <div class="pmz-lore-card-title">' + escapeHtml(item.title) + '</div>';
+          ch += '        <div class="pmz-lore-card-stats">' + escapeHtml(statsStr) + '</div>';
+          ch += '      </div>';
+          ch += '      <div class="pmz-lore-card-footer">';
+          ch += '        <span class="pmz-lore-card-type">' + escapeHtml(yr !== null ? 'Хроніка PMZ' : loreType) + '</span>';
+          ch += '        <span class="pmz-player-card-cta">Читати →</span>';
+          ch += '      </div>';
+          ch += '    </a>';
+          return ch;
+        }
+
+        html += '<div class="mp-section" style="width: 100%;">';
+        html += '  <div class="pmz-players-toolbar">';
+        html += '    <div class="pmz-players-title-group">';
+        html += '      <span class="pmz-players-heading">Лор та літописи</span>';
+        html += '      <span class="pmz-players-count" id="lore-visible-count">Усього: ' + matchingItems.length + '</span>';
+        html += '    </div>';
+        html += '    <div class="pmz-players-controls">';
+        html += '      <input type="search" id="lore-search-box" class="player-filter-input" style="margin: 0; max-width: 240px;" placeholder="Пошук по книгах і подіях...">';
+        html += '    </div>';
+        html += '  </div>';
+
+        if (matchingItems.length === 0) {
+          html += '  <p style="text-align: center; color: #888; width: 100%; padding: 24px;">Поки що немає доданих книг лору.</p>';
+        } else {
+          var showSections = (chronicleBooks.length > 0 && standaloneLore.length > 0);
+          if (chronicleBooks.length > 0) {
+            html += '  <div class="pmz-lore-group" data-lore-group="chronicles">';
+            if (showSections) {
+              html += '    <div class="pmz-lore-section-heading"><span>Літописи по роках</span><span class="pmz-lore-section-count">' + chronicleBooks.length + '</span></div>';
+            }
+            html += '    <div class="pmz-lore-grid" id="lore-books-grid">';
+            chronicleBooks.forEach(function(item, idx) {
+              html += buildLoreCardHtml(item, idx, false);
+            });
+            html += '    </div>';
+            html += '  </div>';
+          }
+          if (standaloneLore.length > 0) {
+            html += '  <div class="pmz-lore-group" data-lore-group="standalone">';
+            if (showSections) {
+              html += '    <div class="pmz-lore-section-heading"><span>Статті та події лору</span><span class="pmz-lore-section-count">' + standaloneLore.length + '</span></div>';
+            }
+            html += '    <div class="pmz-lore-grid" id="lore-stories-grid">';
+            standaloneLore.forEach(function(item, idx) {
+              html += buildLoreCardHtml(item, idx, true);
+            });
+            html += '    </div>';
+            html += '  </div>';
+          }
+          html += '  <div class="pmz-lore-empty-state" id="lore-empty-msg" style="display: none; margin-top: 12px;">За цим запитом нічого не знайдено.</div>';
+        }
+        html += '</div>';
+        html += '</div>'; // close mp-wrapper
+
+        rootElem.innerHTML = html;
+
+        var loreSearch = document.getElementById('lore-search-box');
+        var loreCount = document.getElementById('lore-visible-count');
+        var loreEmpty = document.getElementById('lore-empty-msg');
+        if (loreSearch) {
+          loreSearch.addEventListener('input', function() {
+            var q = this.value.trim().toLowerCase();
+            var visible = 0;
+            rootElem.querySelectorAll('.pmz-lore-group').forEach(function(group) {
+              var groupVisible = 0;
+              group.querySelectorAll('.pmz-lore-card').forEach(function(card) {
+                var hay = card.getAttribute('data-search') || '';
+                var show = !q || hay.indexOf(q) !== -1;
+                card.style.display = show ? '' : 'none';
+                if (show) {
+                  visible++;
+                  groupVisible++;
+                }
+              });
+              group.style.display = (groupVisible === 0) ? 'none' : '';
+            });
+            if (loreCount) {
+              loreCount.textContent = q ? ('Знайдено: ' + visible + ' з ' + matchingItems.length) : ('Усього: ' + matchingItems.length);
+            }
+            if (loreEmpty) {
+              loreEmpty.style.display = (visible === 0) ? '' : 'none';
+            }
+          });
+        }
+        return;
+      }
+
       // Standard database grid (other categories)
       html += '<div class="mp-section" style="width: 100%;">';
       html += '  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">';
@@ -4318,6 +5525,7 @@
       var isPlayerListDoc = (article.title || '').trim().toLowerCase() === 'список гравців';
       var isPlayer = !isPlayerListDoc && (tags.indexOf('player') !== -1 || category === 'players');
       var isLocation = tags.indexOf('location') !== -1 || tags.indexOf('локація') !== -1 || tags.indexOf('локації') !== -1 || category === 'location' || category === 'locations';
+      var isLore = tags.indexOf('lore') !== -1 || tags.indexOf('лор') !== -1 || tags.indexOf('chronicle') !== -1 || tags.indexOf('літопис') !== -1 || category === 'lore';
 
       var parentSection = getParentSection(article, isPlayer, isLocation);
       var navCrumbs = [
@@ -4417,7 +5625,7 @@
           invitedList.sort(function(a, b) { return a.localeCompare(b, 'uk'); });
           if (invitedList.length > 0) {
             var invLinksHtml = invitedList.map(function(name) {
-              return '<a href="empty.html?page=' + encodeURIComponent(name) + '">' + escapeHtml(name) + '</a>';
+              return buildWikilinkHtml(name, name);
             }).join(', ');
             dossierRowsHtml += '<div class="pmz-dossier-row">';
             dossierRowsHtml += '  <span class="pmz-dossier-key">Запросив на сервер (' + invitedList.length + '):</span>';
@@ -4482,11 +5690,14 @@
           artHtml += '</div>';
         }
 
+        artHtml += buildChronicleMentionsHtml(article.title);
+
         artHtml += '</div>'; // close mp-section
         artHtml += '</div>'; // close mp-wrapper
 
         rootElem.innerHTML = artHtml;
         enhanceArticleImages(rootElem);
+        wireChronicleMentions(rootElem);
 
         // Wire copy nick button
         var copyBtn = document.getElementById('copy-nick-btn');
@@ -5035,11 +6246,14 @@
         artHtml += '  </aside>';
         artHtml += '</div>'; // close pmz-loc-layout
 
+        artHtml += buildChronicleMentionsHtml(article.title);
+
         artHtml += '</div>'; // close mp-section
         artHtml += '</div>'; // close mp-wrapper
 
         rootElem.innerHTML = artHtml;
         enhanceArticleImages(rootElem);
+        wireChronicleMentions(rootElem);
 
         // Render skins for Visual Owner cards ("Кому належить") and Resident head chips ("Мешканці")
         if (typeof window.PMZSkinRenderer !== 'undefined') {
@@ -5091,6 +6305,413 @@
           if (mapWrap) {
             window.PMZLocationMap.createMiniMap(mapWrap, mapMatch);
           }
+        }
+        return;
+      }
+
+      if (isLore) {
+        // ===============================================================
+        // SPECIALIZED LORE / CHRONICLE BOOK PAGE (Timeline + Smart Galleries)
+        // ===============================================================
+        var loreMeta = article.metadata || {};
+        var loreYear = extractLoreYear(article);
+        var loreAccent = (loreMeta.accent || loreMeta.color || '#137342').trim();
+        var loreTypeLabel = (loreMeta.type || loreMeta['тип'] || (loreYear !== null ? 'Літопис' : 'Лор')).trim();
+        var chronicle = parseChronicleEntries(contentMd);
+        var hasTimeline = chronicle.entries.length > 0;
+        var allChronicles = getAllLoreChronicles();
+
+        artHtml += '<a class="pmz-profile-back" href="empty.html?page=' + encodeURIComponent('Лор') + '">← Усі книги лору</a>';
+
+        // Header bar with pixel-art book + year switcher
+        artHtml += '<div class="pmz-lore-topbar" style="--lore-accent: ' + escapeHtml(loreAccent) + ';">';
+        artHtml += '  <div class="pmz-lore-header-id">';
+        artHtml += '    <div class="pmz-lore-header-book">' + buildLoreBookSvg(loreAccent) + '</div>';
+        artHtml += '    <div>';
+        artHtml += '      <div class="pmz-profile-eyebrow">' + escapeHtml(loreTypeLabel.toUpperCase()) + ' / PMZ CRAFT</div>';
+        artHtml += '      <h2 class="pmz-lore-header-title">' + escapeHtml(article.title) + '</h2>';
+        if (hasTimeline) {
+          artHtml += '      <div class="pmz-lore-header-meta">' + escapeHtml(formatUkPlural(chronicle.entries.length, 'дата', 'дати', 'дат') + ' • ' + formatUkPlural(chronicle.totalImages, 'скріншот', 'скріншоти', 'скріншотів')) + '</div>';
+        }
+        artHtml += '    </div>';
+        artHtml += '  </div>';
+
+        if (loreYear !== null && allChronicles.length > 1) {
+          artHtml += '  <nav class="pmz-lore-year-nav" aria-label="Перемикач років літопису">';
+          allChronicles.forEach(function(ch) {
+            var isCur = (ch.article.title === article.title);
+            artHtml += '    <a class="pmz-lore-year-pill' + (isCur ? ' active' : '') + '" href="empty.html?page=' + encodeURIComponent(ch.article.title) + '">' + ch.year + '</a>';
+          });
+          artHtml += '  </nav>';
+        }
+        artHtml += '</div>';
+
+        if (hasTimeline) {
+          if (chronicle.intro) {
+            var introHtml = (typeof marked !== 'undefined') ? marked.parse(parseObsidianLinks(chronicle.intro)) : '<p>' + escapeHtml(chronicle.intro) + '</p>';
+            artHtml += '<div class="wiki-article-body" style="padding: 0 0 12px;">' + introHtml + '</div>';
+          }
+
+          var monthNames = ['', 'Січ', 'Лют', 'Бер', 'Кві', 'Тра', 'Чер', 'Лип', 'Сер', 'Вер', 'Жов', 'Лис', 'Гру'];
+          var presentMonths = [];
+          var seenMonths = {};
+          var hasNoTextEntries = false;
+          var yearPlayersMap = {};
+          var yearLocationsMap = {};
+          chronicle.entries.forEach(function(en) {
+            if (en.month >= 1 && en.month <= 12 && !seenMonths[en.month]) {
+              seenMonths[en.month] = true;
+              presentMonths.push(en.month);
+            }
+            if (!en.hasText) hasNoTextEntries = true;
+            en.mentions = extractEntryMentions(en.textMd);
+            en.mentions.forEach(function(mn) {
+              if (mn.kind === 'player') yearPlayersMap[mn.title] = true;
+              else if (mn.kind === 'location') yearLocationsMap[mn.title] = true;
+            });
+          });
+          presentMonths.sort(function(a, b) { return a - b; });
+          var yearPlayers = Object.keys(yearPlayersMap).sort(function(a, b) { return a.localeCompare(b, 'uk'); });
+          var yearLocations = Object.keys(yearLocationsMap).sort(function(a, b) { return a.localeCompare(b, 'uk'); });
+
+          // Controls bar: Month pills + Player/Location filter + switches + search
+          artHtml += '<div class="pmz-lore-controls">';
+          artHtml += '  <div class="pmz-lore-months" role="group" aria-label="Фільтр за місяцем">';
+          artHtml += '    <button type="button" class="pmz-lore-month-btn active" data-lore-month="all">Усі</button>';
+          presentMonths.forEach(function(mNum) {
+            artHtml += '    <button type="button" class="pmz-lore-month-btn" data-lore-month="' + mNum + '">' + monthNames[mNum] + '</button>';
+          });
+          artHtml += '  </div>';
+          artHtml += '  <div class="pmz-lore-controls-right">';
+          if (yearPlayers.length > 0 || yearLocations.length > 0) {
+            artHtml += '    <select id="lore-entity-filter" class="pmz-lore-entity-select" aria-label="Фільтр за гравцем або локацією">';
+            artHtml += '      <option value="">Усі гравці й локації</option>';
+            if (yearPlayers.length > 0) {
+              artHtml += '      <optgroup label="Гравці">';
+              yearPlayers.forEach(function(pn) {
+                artHtml += '        <option value="' + escapeHtml(pn.toLowerCase()) + '">' + escapeHtml(pn) + '</option>';
+              });
+              artHtml += '      </optgroup>';
+            }
+            if (yearLocations.length > 0) {
+              artHtml += '      <optgroup label="Локації">';
+              yearLocations.forEach(function(ln) {
+                artHtml += '        <option value="' + escapeHtml(ln.toLowerCase()) + '">' + escapeHtml(ln) + '</option>';
+              });
+              artHtml += '      </optgroup>';
+            }
+            artHtml += '    </select>';
+          }
+          if (chronicle.totalImages > 0) {
+            artHtml += '    <label class="pmz-mc-switch-label" for="lore-show-images-switch" title="Увімкнути або вимкнути показ скріншотів">';
+            artHtml += '      <span class="pmz-mc-switch-text">Зображення</span>';
+            artHtml += '      <input type="checkbox" id="lore-show-images-switch" class="pmz-mc-switch-input" role="switch" aria-checked="true" checked>';
+            artHtml += '      <span class="pmz-mc-switch-track" aria-hidden="true">';
+            artHtml += '        <span class="pmz-mc-switch-icon-on"></span>';
+            artHtml += '        <span class="pmz-mc-switch-icon-off"><svg width="10" height="10" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#1b1c1d" d="M1 0h5v1H1zM1 6h5v1H1zM0 1h1v5H0zM6 1h1v5H6z"/></svg></span>';
+            artHtml += '        <span class="pmz-mc-switch-thumb"></span>';
+            artHtml += '      </span>';
+            artHtml += '    </label>';
+          }
+          if (hasNoTextEntries) {
+            artHtml += '    <label class="pmz-mc-switch-label" for="lore-text-only-switch" title="Сховати дати, де є лише скріншоти без тексту">';
+            artHtml += '      <span class="pmz-mc-switch-text">Тільки з текстом</span>';
+            artHtml += '      <input type="checkbox" id="lore-text-only-switch" class="pmz-mc-switch-input" role="switch" aria-checked="false">';
+            artHtml += '      <span class="pmz-mc-switch-track" aria-hidden="true">';
+            artHtml += '        <span class="pmz-mc-switch-icon-on"></span>';
+            artHtml += '        <span class="pmz-mc-switch-icon-off"><svg width="10" height="10" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#1b1c1d" d="M1 0h5v1H1zM1 6h5v1H1zM0 1h1v5H0zM6 1h1v5H6z"/></svg></span>';
+            artHtml += '        <span class="pmz-mc-switch-thumb"></span>';
+            artHtml += '      </span>';
+            artHtml += '    </label>';
+          }
+          artHtml += '    <input type="search" id="lore-entry-search" class="player-filter-input" style="margin: 0; max-width: 210px;" placeholder="Пошук по даті чи тексту...">';
+          artHtml += '  </div>';
+          artHtml += '</div>';
+
+          var zoomIconSvg = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><line x1="10.5" y1="10.5" x2="14.5" y2="14.5"/></svg>';
+          var COLLAPSE_LIMIT = 9;
+
+          artHtml += '<div class="pmz-chronicle-timeline" id="pmz-chronicle-timeline" style="--lore-accent: ' + escapeHtml(loreAccent) + ';">';
+          chronicle.entries.forEach(function(en, eIdx) {
+            var anchorId = makeDateAnchorId(en.date);
+            var searchHay = (en.date + ' ' + en.textMd.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, '$2 $1')).toLowerCase();
+            var mentionsAttr = '|' + (en.mentions || []).map(function(mn) { return mn.title.toLowerCase(); }).join('|') + '|';
+            artHtml += '  <article class="pmz-chronicle-entry' + (en.hasText ? '' : ' no-text') + '" id="' + escapeHtml(anchorId) + '" data-date="' + escapeHtml(en.date) + '" data-entry-idx="' + eIdx + '" data-month="' + en.month + '" data-has-text="' + (en.hasText ? '1' : '0') + '" data-mentions="' + escapeHtml(mentionsAttr) + '" data-search="' + escapeHtml(searchHay) + '">';
+            artHtml += '    <div class="pmz-chronicle-entry-head">';
+            artHtml += '      <span class="pmz-chronicle-date-group">';
+            artHtml += '        <span class="pmz-chronicle-date">' + escapeHtml(en.date) + '</span>';
+            artHtml += '        <button type="button" class="pmz-chronicle-anchor-btn" data-copy-date-anchor="' + escapeHtml(anchorId) + '" title="Скопіювати посилання на дату ' + escapeHtml(en.date) + '">#</button>';
+            artHtml += '      </span>';
+            if (en.images.length > 0) {
+              artHtml += '      <span class="pmz-chronicle-img-count" data-open-gallery-entry="' + eIdx + '" title="Відкрити скріншоти">' + escapeHtml(formatUkPlural(en.images.length, 'скріншот', 'скріншоти', 'скріншотів')) + '</span>';
+            }
+            artHtml += '    </div>';
+            if (en.hasText) {
+              var entryMdHtml = (typeof marked !== 'undefined') ? marked.parse(parseObsidianLinks(en.textMd)) : '<p>' + escapeHtml(en.textMd) + '</p>';
+              artHtml += '    <div class="pmz-chronicle-text">' + entryMdHtml + '</div>';
+            }
+            if (en.images.length > 0) {
+              var galClass = en.images.length === 1 ? 'count-1' : (en.images.length === 2 ? 'count-2' : 'count-many');
+              artHtml += '    <div class="pmz-chronicle-gallery ' + galClass + '" data-gallery-entry="' + eIdx + '">';
+              en.images.forEach(function(imgObj, imgIdx) {
+                var isExtra = (en.images.length > COLLAPSE_LIMIT && imgIdx >= COLLAPSE_LIMIT);
+                artHtml += '      <div class="pmz-chronicle-shot' + (isExtra ? ' is-hidden-extra' : '') + '" role="button" tabindex="0" data-entry-idx="' + eIdx + '" data-shot-idx="' + imgIdx + '" aria-label="Відкрити скріншот від ' + escapeHtml(en.date) + ' (' + (imgIdx + 1) + ' з ' + en.images.length + ')">';
+                if (isExtra) {
+                  artHtml += '        <img data-src="' + escapeHtml(imgObj.src) + '" alt="Скріншот ' + escapeHtml(en.date) + '" loading="lazy" decoding="async" />';
+                } else {
+                  artHtml += '        <img src="' + escapeHtml(imgObj.src) + '" alt="Скріншот ' + escapeHtml(en.date) + '" loading="lazy" decoding="async" />';
+                }
+                artHtml += '        <span class="pmz-mc-map-zoom-badge" aria-hidden="true">' + zoomIconSvg + '</span>';
+                artHtml += '      </div>';
+              });
+              artHtml += '    </div>';
+              if (en.images.length > COLLAPSE_LIMIT) {
+                var hiddenCnt = en.images.length - COLLAPSE_LIMIT;
+                artHtml += '    <button type="button" class="pmz-gallery-expand-btn" data-expand-entry="' + eIdx + '" data-hidden-count="' + hiddenCnt + '" data-total-count="' + en.images.length + '">Показати ще ' + escapeHtml(formatUkPlural(hiddenCnt, 'скріншот', 'скріншоти', 'скріншотів')) + ' (усього ' + en.images.length + ') ↓</button>';
+              }
+            }
+            artHtml += '  </article>';
+          });
+          artHtml += '</div>';
+          artHtml += '<div class="pmz-lore-empty-state" id="chronicle-empty-msg" style="display: none;">За вибраним фільтром подій не знайдено.</div>';
+        } else {
+          artHtml += '<div class="wiki-article-body">' + parsedHtml + '</div>';
+        }
+
+        // Prev / Top / Next year footer navigation
+        if ((loreYear !== null && allChronicles.length > 1) || hasTimeline) {
+          var curChIdx = -1;
+          for (var ci = 0; ci < allChronicles.length; ci++) {
+            if (allChronicles[ci].article.title === article.title) {
+              curChIdx = ci;
+              break;
+            }
+          }
+          var prevCh = curChIdx > 0 ? allChronicles[curChIdx - 1] : null;
+          var nextCh = (curChIdx !== -1 && curChIdx < allChronicles.length - 1) ? allChronicles[curChIdx + 1] : null;
+          artHtml += '<div class="pmz-lore-pager">';
+          if (prevCh) {
+            artHtml += '  <a class="pmz-lore-pager-btn" href="empty.html?page=' + encodeURIComponent(prevCh.article.title) + '">← ' + escapeHtml(prevCh.article.title) + '</a>';
+          } else {
+            artHtml += '  <span></span>';
+          }
+          artHtml += '  <span class="pmz-lore-pager-mid">';
+          artHtml += '    <a class="pmz-lore-pager-btn" href="empty.html?page=' + encodeURIComponent('Лор') + '">Усі книги</a>';
+          artHtml += '    <button type="button" class="pmz-lore-pager-btn" id="lore-scroll-top-btn">Нагору ↑</button>';
+          artHtml += '  </span>';
+          if (nextCh) {
+            artHtml += '  <a class="pmz-lore-pager-btn" href="empty.html?page=' + encodeURIComponent(nextCh.article.title) + '">' + escapeHtml(nextCh.article.title) + ' →</a>';
+          } else {
+            artHtml += '  <span></span>';
+          }
+          artHtml += '</div>';
+        }
+
+        artHtml += '</div>'; // close mp-section
+        artHtml += '</div>'; // close mp-wrapper
+
+        rootElem.innerHTML = artHtml;
+        enhanceArticleImages(rootElem);
+
+        // Scroll-to-top button in footer pager (works even if article has no timeline)
+        var scrollTopBtn = document.getElementById('lore-scroll-top-btn');
+        if (scrollTopBtn) {
+          scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        if (hasTimeline) {
+          // Wire lightbox gallery for chronicle screenshots
+          rootElem.querySelectorAll('.pmz-chronicle-shot').forEach(function(shot) {
+            function openShot() {
+              var eIdx = parseInt(shot.getAttribute('data-entry-idx'), 10);
+              var sIdx = parseInt(shot.getAttribute('data-shot-idx'), 10) || 0;
+              var entryObj = chronicle.entries[eIdx];
+              if (!entryObj || !entryObj.images.length) return;
+              openImageLightbox(entryObj.images[sIdx].src, entryObj.images[sIdx].caption, entryObj.images, sIdx);
+            }
+            shot.addEventListener('click', openShot);
+            shot.addEventListener('keydown', function(e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openShot();
+              }
+            });
+          });
+
+          // Wire expand/collapse buttons for large screenshot galleries
+          rootElem.querySelectorAll('.pmz-gallery-expand-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              var eIdx = btn.getAttribute('data-expand-entry');
+              var gal = rootElem.querySelector('.pmz-chronicle-gallery[data-gallery-entry="' + eIdx + '"]');
+              if (!gal) return;
+              var expanded = btn.getAttribute('data-expanded') === '1';
+              var extras = gal.querySelectorAll('.pmz-chronicle-shot.is-hidden-extra, .pmz-chronicle-shot[data-was-extra="1"]');
+              if (!expanded) {
+                extras.forEach(function(el) {
+                  el.classList.remove('is-hidden-extra');
+                  el.setAttribute('data-was-extra', '1');
+                  var im = el.querySelector('img[data-src]');
+                  if (im) {
+                    im.setAttribute('src', im.getAttribute('data-src'));
+                    im.removeAttribute('data-src');
+                  }
+                });
+                btn.setAttribute('data-expanded', '1');
+                btn.textContent = 'Згорнути зайві скріншоти ↑';
+              } else {
+                extras.forEach(function(el) {
+                  el.classList.add('is-hidden-extra');
+                });
+                btn.setAttribute('data-expanded', '0');
+                var hCnt = parseInt(btn.getAttribute('data-hidden-count'), 10) || 0;
+                var tCnt = parseInt(btn.getAttribute('data-total-count'), 10) || 0;
+                btn.textContent = 'Показати ще ' + formatUkPlural(hCnt, 'скріншот', 'скріншоти', 'скріншотів') + ' (усього ' + tCnt + ') ↓';
+              }
+            });
+          });
+
+          // Wire Month + Entity + Images + Text-only + Search filters
+          var activeMonth = 'all';
+          var activeEntity = '';
+          var textOnly = false;
+          var showImages = true;
+          try {
+            if (localStorage.getItem('pmz_lore_hide_images') === '1') showImages = false;
+          } catch (e) {}
+          var monthBtns = rootElem.querySelectorAll('[data-lore-month]');
+          var entitySelect = document.getElementById('lore-entity-filter');
+          var showImagesSwitch = document.getElementById('lore-show-images-switch');
+          var textOnlySwitch = document.getElementById('lore-text-only-switch');
+          var entrySearchInput = document.getElementById('lore-entry-search');
+          var chronicleEmptyMsg = document.getElementById('chronicle-empty-msg');
+          var timelineElem = document.getElementById('pmz-chronicle-timeline');
+
+          // Copy direct link to specific date (#date-DD-MM-YYYY)
+          rootElem.querySelectorAll('[data-copy-date-anchor]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              var anchor = btn.getAttribute('data-copy-date-anchor');
+              if (!anchor) return;
+              var fullUrl = window.location.href.split('#')[0] + '#' + anchor;
+              try {
+                if (window.location.hash !== '#' + anchor) {
+                  history.replaceState(null, '', '#' + anchor);
+                }
+              } catch (e) {}
+              function markCopied() {
+                btn.classList.add('is-copied');
+                btn.textContent = '✓';
+                setTimeout(function() {
+                  btn.classList.remove('is-copied');
+                  btn.textContent = '#';
+                }, 1400);
+              }
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(fullUrl).then(markCopied).catch(markCopied);
+              } else {
+                markCopied();
+              }
+            });
+          });
+
+          // Clicking the screenshot count badge when images are hidden opens that entry's lightbox directly
+          rootElem.querySelectorAll('[data-open-gallery-entry]').forEach(function(badge) {
+            badge.addEventListener('click', function() {
+              if (showImages) return;
+              var eIdx = parseInt(badge.getAttribute('data-open-gallery-entry'), 10);
+              var entryObj = chronicle.entries[eIdx];
+              if (entryObj && entryObj.images.length) {
+                openImageLightbox(entryObj.images[0].src, entryObj.images[0].caption, entryObj.images, 0);
+              }
+            });
+          });
+
+          function applyChronicleFilters() {
+            var q = entrySearchInput ? entrySearchInput.value.trim().toLowerCase() : '';
+            if (timelineElem) {
+              timelineElem.classList.toggle('is-hide-images', !showImages);
+            }
+            var items = rootElem.querySelectorAll('.pmz-chronicle-entry');
+            var visible = 0;
+            items.forEach(function(el) {
+              var m = el.getAttribute('data-month') || '';
+              var hasT = el.getAttribute('data-has-text') === '1';
+              var hay = el.getAttribute('data-search') || '';
+              var mnts = el.getAttribute('data-mentions') || '';
+              var okMonth = (activeMonth === 'all' || m === activeMonth);
+              var okEntity = (!activeEntity || mnts.indexOf('|' + activeEntity + '|') !== -1);
+              var okText = ((!textOnly && showImages) || hasT);
+              var okSearch = (!q || hay.indexOf(q) !== -1);
+              var show = okMonth && okEntity && okText && okSearch;
+              el.style.display = show ? '' : 'none';
+              if (show) visible++;
+            });
+            if (timelineElem) timelineElem.style.display = (visible === 0) ? 'none' : '';
+            if (chronicleEmptyMsg) chronicleEmptyMsg.style.display = (visible === 0) ? '' : 'none';
+          }
+
+          if (showImagesSwitch) {
+            showImagesSwitch.checked = showImages;
+            showImagesSwitch.setAttribute('aria-checked', showImages ? 'true' : 'false');
+            showImagesSwitch.addEventListener('change', function() {
+              showImages = !!this.checked;
+              this.setAttribute('aria-checked', showImages ? 'true' : 'false');
+              try {
+                localStorage.setItem('pmz_lore_hide_images', showImages ? '0' : '1');
+              } catch (e) {}
+              applyChronicleFilters();
+            });
+          }
+
+          if (entitySelect) {
+            entitySelect.addEventListener('change', function() {
+              activeEntity = this.value || '';
+              applyChronicleFilters();
+            });
+          }
+
+          monthBtns.forEach(function(b) {
+            b.addEventListener('click', function() {
+              activeMonth = b.getAttribute('data-lore-month') || 'all';
+              monthBtns.forEach(function(x) { x.classList.toggle('active', x === b); });
+              applyChronicleFilters();
+            });
+          });
+          if (textOnlySwitch) {
+            textOnlySwitch.addEventListener('change', function() {
+              textOnly = !!this.checked;
+              this.setAttribute('aria-checked', textOnly ? 'true' : 'false');
+              applyChronicleFilters();
+            });
+          }
+          if (entrySearchInput) {
+            entrySearchInput.addEventListener('input', applyChronicleFilters);
+          }
+          if (!showImages) {
+            applyChronicleFilters();
+          }
+
+          // Auto-scroll and highlight when opening with a date anchor (#date-DD-MM-YYYY or #DD.MM.YYYY)
+          function focusChronicleHash() {
+            var rawHash = decodeURIComponent((window.location.hash || '').replace(/^#/, '')).trim();
+            if (!rawHash) return;
+            var targetId = /^\d{2}\.\d{2}\.\d{4}$/.test(rawHash) ? makeDateAnchorId(rawHash) : rawHash;
+            var targetEl = document.getElementById(targetId);
+            if (!targetEl || !targetEl.classList.contains('pmz-chronicle-entry')) return;
+            if (targetEl.style.display === 'none') {
+              targetEl.style.display = '';
+              if (timelineElem) timelineElem.style.display = '';
+            }
+            targetEl.classList.remove('is-targeted');
+            void targetEl.offsetWidth;
+            targetEl.classList.add('is-targeted');
+            setTimeout(function() {
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 80);
+          }
+          focusChronicleHash();
+          window.addEventListener('hashchange', focusChronicleHash);
         }
         return;
       }
@@ -5152,56 +6773,6 @@
   })();
 </script>
 <script>
-// Collapsible sidebar "Розділи" toggle + Mobile Menu Drawer
-(function() {
-  var mobileBtn = document.getElementById('pmz-mobile-menu-btn');
-  var mobileBackdrop = document.getElementById('pmz-mobile-backdrop');
-  function setMobileMenu(open) {
-    document.body.classList.toggle('pmz-mobile-menu-open', !!open);
-    if (mobileBtn) {
-      mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      mobileBtn.textContent = open ? '✕ Закрити' : '☰ Меню';
-    }
-  }
-  if (mobileBtn) {
-    mobileBtn.addEventListener('click', function() {
-      setMobileMenu(!document.body.classList.contains('pmz-mobile-menu-open'));
-    });
-  }
-  if (mobileBackdrop) {
-    mobileBackdrop.addEventListener('click', function() { setMobileMenu(false); });
-  }
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && document.body.classList.contains('pmz-mobile-menu-open')) {
-      setMobileMenu(false);
-    }
-  });
-
-  var portal = document.getElementById('p-useful-pages');
-  var heading = document.getElementById('p-useful-pages-label');
-  if (!portal || !heading) return;
-  try {
-    if (localStorage.getItem('pmz_sidebar_sections_collapsed') === '1') {
-      portal.classList.add('collapsed');
-      heading.setAttribute('aria-expanded', 'false');
-    }
-  } catch (e) {}
-  function togglePortal() {
-    var isCollapsed = portal.classList.toggle('collapsed');
-    heading.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
-    try {
-      localStorage.setItem('pmz_sidebar_sections_collapsed', isCollapsed ? '1' : '0');
-    } catch (e) {}
-  }
-  heading.addEventListener('click', togglePortal);
-  heading.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      togglePortal();
-    }
-  });
-})();
-
 // Redirect any unhandled link to empty.html
 document.addEventListener('click', function(e) {
   var a = e.target.closest('a');

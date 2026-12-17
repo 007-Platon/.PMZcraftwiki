@@ -1,6 +1,15 @@
 ﻿// Auto-generated from Obsidian files in pages/
-window.WIKI_BUILD_VERSION = "20261217124513";
+window.WIKI_BUILD_VERSION = "20261217195705";
 window.WIKI_DATABASES = {
+    "Гравці":  {
+                   "filterTag":  "Player",
+                   "excludeNames":  [
+                                        "Гравець"
+                                    ],
+                   "category":  "Databases",
+                   "name":  "Гравці",
+                   "relPath":  "Databases\\Гравці.base"
+               },
     "Локації":  {
                     "filterTag":  "location",
                     "excludeNames":  [
@@ -10,117 +19,17 @@ window.WIKI_DATABASES = {
                     "name":  "Локації",
                     "relPath":  "Databases\\Локації.base"
                 },
-    "Гравці":  {
-                   "filterTag":  "Player",
-                   "excludeNames":  [
-                                        "Гравець"
-                                    ],
-                   "category":  "Databases",
-                   "name":  "Гравці",
-                   "relPath":  "Databases\\Гравці.base"
-               }
+    "Лор":  {
+                "filterTag":  "lore",
+                "excludeNames":  [
+
+                                 ],
+                "category":  "Databases",
+                "name":  "Лор",
+                "relPath":  "Databases\\Лор.base"
+            }
 };
 window.WIKI_ARTICLES = {
-    "Зорян":  {
-                  "content":  "",
-                  "tags":  [
-                               "Player"
-                           ],
-                  "relPath":  "Players\\Зорян.md",
-                  "metadata":  {
-                                   "nick":  "",
-                                   "invited_by":  "",
-                                   "base":  "",
-                                   "role":  "",
-                                   "joined":  "2021",
-                                   "model":  "classic",
-                                   "head":  "",
-                                   "skin":  "images/skins/Zoryan.png"
-                               },
-                  "fileName":  "Зорян.md",
-                  "category":  "Players",
-                  "title":  "Зорян"
-              },
-    "Аня":  {
-                "content":  "",
-                "tags":  [
-                             "Player"
-                         ],
-                "relPath":  "Players\\Аня.md",
-                "metadata":  {
-                                 "nick":  "",
-                                 "invited_by":  "[[Enj]]",
-                                 "base":  "",
-                                 "role":  "",
-                                 "joined":  "2022",
-                                 "model":  "slim",
-                                 "head":  "",
-                                 "skin":  ""
-                             },
-                "fileName":  "Аня.md",
-                "category":  "Players",
-                "title":  "Аня"
-            },
-    "Дімон":  {
-                  "content":  "",
-                  "tags":  [
-                               "Player"
-                           ],
-                  "relPath":  "Players\\Дімон.md",
-                  "metadata":  {
-                                   "nick":  "",
-                                   "invited_by":  "[[Матвій]]",
-                                   "base":  "",
-                                   "role":  "",
-                                   "joined":  "2026",
-                                   "model":  "classic",
-                                   "head":  "",
-                                   "skin":  ""
-                               },
-                  "fileName":  "Дімон.md",
-                  "category":  "Players",
-                  "title":  "Дімон"
-              },
-    "Ліза":  {
-                 "content":  "",
-                 "tags":  [
-                              "Player"
-                          ],
-                 "relPath":  "Players\\Ліза.md",
-                 "metadata":  {
-                                  "nick":  "",
-                                  "invited_by":  "[[Валерія]]",
-                                  "base":  "",
-                                  "role":  "",
-                                  "joined":  "2026",
-                                  "model":  "slim",
-                                  "head":  "",
-                                  "skin":  "images/skins/Liza.png"
-                              },
-                 "fileName":  "Ліза.md",
-                 "category":  "Players",
-                 "title":  "Ліза"
-             },
-    "Herr Brechender":  {
-                            "content":  "",
-                            "tags":  [
-                                         "Player"
-                                     ],
-                            "relPath":  "Players\\Herr Brechender.md",
-                            "metadata":  {
-                                             "nick":  "",
-                                             "invited_by":  "[[Платон]]",
-                                             "base":  "",
-                                             "role":  "",
-                                             "joined":  "2025",
-                                             "model":  "classic",
-                                             "head":  "",
-                                             "skin":  ""
-                                         },
-                            "fileName":  "Herr Brechender.md",
-                            "category":  "Players",
-                            "title":  "Herr Brechender"
-                        },
     "Атаман":  {
                    "content":  "",
                    "tags":  [
@@ -141,43 +50,82 @@ window.WIKI_ARTICLES = {
                    "category":  "Players",
                    "title":  "Атаман"
                },
-    "Село міського  типу Потужне™":  {
-                                         "content":  "",
-                                         "tags":  [
-                                                      "location"
-                                                  ],
-                                         "relPath":  "Location\\Село міського  типу Потужне™.md",
-                                         "metadata":  {
-                                                          "residents":  "[[Пі Діма]]",
-                                                          "owner":  "[[Пі Діма]]",
-                                                          "banner":  "images/banners/SeloMiskTypu.png",
-                                                          "built":  "2025",
-                                                          "logo":  ""
-                                                      },
-                                         "fileName":  "Село міського  типу Потужне™.md",
-                                         "category":  "Location",
-                                         "title":  "Село міського  типу Потужне™"
-                                     },
-    "Дайоманд":  {
-                     "content":  "",
-                     "tags":  [
-                                  "Player"
-                              ],
-                     "relPath":  "Players\\Дайоманд.md",
-                     "metadata":  {
-                                      "nick":  "",
-                                      "invited_by":  "[[Міша]]",
-                                      "base":  "",
-                                      "role":  "",
-                                      "joined":  "2022",
-                                      "model":  "classic",
-                                      "head":  "",
-                                      "skin":  "images/skins/Diamond.png"
-                                  },
-                     "fileName":  "Дайоманд.md",
-                     "category":  "Players",
-                     "title":  "Дайоманд"
-                 },
+    "Папа Свин (Матвій)":  {
+                               "content":  "",
+                               "tags":  [
+                                            "Player"
+                                        ],
+                               "relPath":  "Players\\Папа Свин (Матвій).md",
+                               "metadata":  {
+                                                "nick":  "",
+                                                "invited_by":  "[[Абама]]",
+                                                "base":  "",
+                                                "role":  "",
+                                                "joined":  "2026",
+                                                "model":  "classic",
+                                                "head":  "",
+                                                "skin":  "images/skins/PapaSvyn.png"
+                                            },
+                               "fileName":  "Папа Свин (Матвій).md",
+                               "category":  "Players",
+                               "title":  "Папа Свин (Матвій)"
+                           },
+    "Забурмеха":  {
+                      "content":  "",
+                      "tags":  [
+                                   "Player"
+                               ],
+                      "relPath":  "Players\\Забурмеха.md",
+                      "metadata":  {
+                                       "nick":  "",
+                                       "invited_by":  "[[Міша]]",
+                                       "base":  "",
+                                       "role":  "",
+                                       "joined":  "2026",
+                                       "model":  "classic",
+                                       "head":  "",
+                                       "skin":  ""
+                                   },
+                      "fileName":  "Забурмеха.md",
+                      "category":  "Players",
+                      "title":  "Забурмеха"
+                  },
+    "Тимур":  {
+                  "content":  "",
+                  "tags":  [
+                               "Player"
+                           ],
+                  "relPath":  "Players\\Тимур.md",
+                  "metadata":  {
+                                   "nick":  "",
+                                   "invited_by":  "[[Валерія]]",
+                                   "base":  "",
+                                   "role":  "",
+                                   "joined":  "2025",
+                                   "model":  "classic",
+                                   "head":  "",
+                                   "skin":  ""
+                               },
+                  "fileName":  "Тимур.md",
+                  "category":  "Players",
+                  "title":  "Тимур"
+              },
+    "MudChester":  {
+                       "content":  "",
+                       "tags":  [
+                                    "location"
+                                ],
+                       "relPath":  "Location\\MudChester.md",
+                       "metadata":  {
+                                        "residents":  "[[Платон]]",
+                                        "banner":  "images/banners/Mudchester.png",
+                                        "logo":  "",
+                                        "owner":  "[[Платон]]"
+                                    },
+                       "fileName":  "MudChester.md",
+                       "category":  "Location",
+                       "title":  "MudChester"
+                   },
     "Ярік":  {
                  "content":  "",
                  "tags":  [
@@ -198,309 +146,62 @@ window.WIKI_ARTICLES = {
                  "category":  "Players",
                  "title":  "Ярік"
              },
-    "Hidden in the Dark":  {
-                               "content":  "",
-                               "tags":  [
-                                            "location"
-                                        ],
-                               "relPath":  "Location\\Hidden in the Dark.md",
-                               "metadata":  {
-                                                "residents":  "[[Enj]]",
-                                                "banner":  "",
-                                                "logo":  "images/logos/HiddenInTheDark.png",
-                                                "owner":  "[[Enj]]"
-                                            },
-                               "fileName":  "Hidden in the Dark.md",
-                               "category":  "Location",
-                               "title":  "Hidden in the Dark"
-                           },
-    "Рома":  {
-                 "content":  "",
-                 "tags":  [
-                              "Player"
-                          ],
-                 "relPath":  "Players\\Рома.md",
-                 "metadata":  {
-                                  "nick":  "",
-                                  "invited_by":  "[[Костя]]",
-                                  "base":  "",
-                                  "role":  "",
-                                  "joined":  "2022",
-                                  "model":  "classic",
-                                  "head":  "",
-                                  "skin":  ""
-                              },
-                 "fileName":  "Рома.md",
-                 "category":  "Players",
-                 "title":  "Рома"
-             },
-    "Римшин":  {
-                   "content":  "",
-                   "tags":  [
-                                "Player"
-                            ],
-                   "relPath":  "Players\\Римшин.md",
-                   "metadata":  {
-                                    "nick":  "",
-                                    "invited_by":  "[[Олексій (Льоша)]]",
-                                    "base":  "",
-                                    "role":  "",
-                                    "joined":  "2026",
-                                    "model":  "classic",
-                                    "head":  "",
-                                    "skin":  ""
-                                },
-                   "fileName":  "Римшин.md",
-                   "category":  "Players",
-                   "title":  "Римшин"
-               },
-    "Japan Village":  {
-                          "content":  "",
-                          "tags":  [
-                                       "location"
-                                   ],
-                          "relPath":  "Location\\Japan Village.md",
-                          "metadata":  {
-                                           "residents":  "[[Платон]], [[Матвій]], [[Міша]], [[Дайоманд]]",
-                                           "banner":  "",
-                                           "logo":  "",
-                                           "owner":  "[[Платон]]",
-                                           "built":  "2026"
-                                       },
-                          "fileName":  "Japan Village.md",
-                          "category":  "Location",
-                          "title":  "Japan Village"
-                      },
-    "Матвій":  {
-                   "content":  "яйцяяяяяя",
-                   "tags":  [
-                                "Player"
-                            ],
-                   "relPath":  "Players\\Матвій.md",
-                   "metadata":  {
-                                    "nick":  "",
-                                    "invited_by":  "",
-                                    "base":  "",
-                                    "role":  "",
-                                    "joined":  "2021",
-                                    "model":  "classic",
-                                    "head":  "",
-                                    "skin":  "images/skins/Matvii.png"
-                                },
-                   "fileName":  "Матвій.md",
-                   "category":  "Players",
-                   "title":  "Матвій"
-               },
-    "Аксололус":  {
-                      "content":  "",
-                      "tags":  [
-                                   "Player"
-                               ],
-                      "relPath":  "Players\\Аксололус.md",
-                      "metadata":  {
-                                       "nick":  "",
-                                       "invited_by":  "[[Матвій]]",
-                                       "base":  "",
-                                       "role":  "",
-                                       "joined":  "2023",
-                                       "model":  "classic",
-                                       "head":  "",
-                                       "skin":  "images/skins/Axolotls.png"
-                                   },
-                      "fileName":  "Аксололус.md",
-                      "category":  "Players",
-                      "title":  "Аксололус"
-                  },
-    "Спавн":  {
-                  "content":  "",
-                  "tags":  [
-                               "location"
-                           ],
-                  "relPath":  "Location\\Спавн.md",
-                  "metadata":  {
-                                   "residents":  "",
-                                   "banner":  "",
-                                   "logo":  "",
-                                   "owner":  "[[Платон]]",
-                                   "built":  "2022"
-                               },
-                  "fileName":  "Спавн.md",
-                  "category":  "Location",
-                  "title":  "Спавн"
-              },
-    "Мітя Напакостить Inc.":  {
-                                  "content":  "",
-                                  "tags":  [
-                                               "location"
-                                           ],
-                                  "relPath":  "Location\\Мітя Напакостить Inc..md",
-                                  "metadata":  {
-                                                   "residents":  "[[Абама]]",
-                                                   "owner":  "[[Абама]]",
-                                                   "banner":  "",
-                                                   "built":  "2026",
-                                                   "logo":  ""
-                                               },
-                                  "fileName":  "Мітя Напакостить Inc..md",
-                                  "category":  "Location",
-                                  "title":  "Мітя Напакостить Inc."
-                              },
-    "Enj":  {
-                "content":  "",
-                "tags":  [
-                             "Player"
-                         ],
-                "relPath":  "Players\\Enj.md",
-                "metadata":  {
-                                 "nick":  "",
-                                 "invited_by":  "[[Зорян]]",
-                                 "base":  "",
-                                 "role":  "",
-                                 "joined":  "2022",
-                                 "model":  "classic",
-                                 "head":  "",
-                                 "skin":  "images/skins/Enj.png"
+    "Дайоманд":  {
+                     "content":  "",
+                     "tags":  [
+                                  "Player"
+                              ],
+                     "relPath":  "Players\\Дайоманд.md",
+                     "metadata":  {
+                                      "nick":  "",
+                                      "invited_by":  "[[Міша]]",
+                                      "base":  "",
+                                      "role":  "",
+                                      "joined":  "2022",
+                                      "model":  "classic",
+                                      "head":  "",
+                                      "skin":  "images/skins/Diamond.png"
+                                  },
+                     "fileName":  "Дайоманд.md",
+                     "category":  "Players",
+                     "title":  "Дайоманд"
+                 },
+    "Гелловінська Локація":  {
+                                 "content":  "Локація в гелловінській тематиці, побудована [[Зорян|Зоряном]] та [[Enj|Enj-єм]]. Її було створено спеціально для гри в хованки, тому вона містить велику кількість облаштованих місць, де можна сховатися.",
+                                 "tags":  [
+                                              "location"
+                                          ],
+                                 "relPath":  "Location\\Гелловінська Локація.md",
+                                 "metadata":  {
+                                                  "residents":  "",
+                                                  "banner":  "",
+                                                  "logo":  "",
+                                                  "owner":  "[[Зорян]], [[Enj]]",
+                                                  "built":  ""
+                                              },
+                                 "fileName":  "Гелловінська Локація.md",
+                                 "category":  "Location",
+                                 "title":  "Гелловінська Локація"
                              },
-                "fileName":  "Enj.md",
-                "category":  "Players",
-                "title":  "Enj"
-            },
-    "Конюшня":  {
-                    "content":  "",
-                    "tags":  [
-                                 "location"
-                             ],
-                    "relPath":  "Location\\Конюшня.md",
-                    "metadata":  {
-                                     "residents":  "",
-                                     "banner":  "",
-                                     "logo":  "",
-                                     "owner":  "[[Платон]]",
-                                     "built":  "2026"
-                                 },
-                    "fileName":  "Конюшня.md",
-                    "category":  "Location",
-                    "title":  "Конюшня"
-                },
-    "Уляна":  {
+    "Дімон":  {
                   "content":  "",
                   "tags":  [
                                "Player"
                            ],
-                  "relPath":  "Players\\Уляна.md",
+                  "relPath":  "Players\\Дімон.md",
                   "metadata":  {
                                    "nick":  "",
-                                   "invited_by":  "[[Даня]]",
+                                   "invited_by":  "[[Матвій]]",
                                    "base":  "",
                                    "role":  "",
-                                   "joined":  "2022",
+                                   "joined":  "2026",
                                    "model":  "classic",
                                    "head":  "",
                                    "skin":  ""
                                },
-                  "fileName":  "Уляна.md",
+                  "fileName":  "Дімон.md",
                   "category":  "Players",
-                  "title":  "Уляна"
-              },
-    "Hillaynill":  {
-                       "content":  "",
-                       "tags":  [
-                                    "Player"
-                                ],
-                       "relPath":  "Players\\Hillaynill.md",
-                       "metadata":  {
-                                        "nick":  "",
-                                        "invited_by":  "[[Зорян]]",
-                                        "base":  "",
-                                        "role":  "",
-                                        "joined":  "2026",
-                                        "model":  "classic",
-                                        "head":  "",
-                                        "skin":  ""
-                                    },
-                       "fileName":  "Hillaynill.md",
-                       "category":  "Players",
-                       "title":  "Hillaynill"
-                   },
-    "Алексус":  {
-                    "content":  "",
-                    "tags":  [
-                                 "Player"
-                             ],
-                    "relPath":  "Players\\Алексус.md",
-                    "metadata":  {
-                                     "nick":  "",
-                                     "invited_by":  "[[Олександр The Great Brokul]]",
-                                     "base":  "",
-                                     "role":  "",
-                                     "joined":  "2024",
-                                     "model":  "classic",
-                                     "head":  "",
-                                     "skin":  ""
-                                 },
-                    "fileName":  "Алексус.md",
-                    "category":  "Players",
-                    "title":  "Алексус"
-                },
-    "Олексій (Льоша)":  {
-                            "content":  "",
-                            "tags":  [
-                                         "Player"
-                                     ],
-                            "relPath":  "Players\\Олексій (Льоша).md",
-                            "metadata":  {
-                                             "nick":  "",
-                                             "invited_by":  "[[Матвій]]",
-                                             "base":  "",
-                                             "role":  "",
-                                             "joined":  "2025",
-                                             "model":  "classic",
-                                             "head":  "",
-                                             "skin":  ""
-                                         },
-                            "fileName":  "Олексій (Льоша).md",
-                            "category":  "Players",
-                            "title":  "Олексій (Льоша)"
-                        },
-    "Ілля":  {
-                 "content":  "",
-                 "tags":  [
-                              "Player"
-                          ],
-                 "relPath":  "Players\\Ілля.md",
-                 "metadata":  {
-                                  "nick":  "",
-                                  "invited_by":  "[[Дайоманд]]",
-                                  "base":  "",
-                                  "role":  "",
-                                  "joined":  "2022",
-                                  "model":  "classic",
-                                  "head":  "",
-                                  "skin":  ""
-                              },
-                 "fileName":  "Ілля.md",
-                 "category":  "Players",
-                 "title":  "Ілля"
-             },
-    "Смоке":  {
-                  "content":  "",
-                  "tags":  [
-                               "Player"
-                           ],
-                  "relPath":  "Players\\Смоке.md",
-                  "metadata":  {
-                                   "nick":  "",
-                                   "invited_by":  "[[Дайоманд]]",
-                                   "base":  "",
-                                   "role":  "",
-                                   "joined":  "2022",
-                                   "model":  "classic",
-                                   "head":  "",
-                                   "skin":  ""
-                               },
-                  "fileName":  "Смоке.md",
-                  "category":  "Players",
-                  "title":  "Смоке"
+                  "title":  "Дімон"
               },
     "Пі Діма":  {
                     "content":  "",
@@ -522,163 +223,23 @@ window.WIKI_ARTICLES = {
                     "category":  "Players",
                     "title":  "Пі Діма"
                 },
-    "Martian Paw\u0027s Lighthouse":  {
-                                          "content":  "",
-                                          "tags":  [
-                                                       "location"
-                                                   ],
-                                          "relPath":  "Location\\Martian Paw\u0027s Lighthouse.md",
-                                          "metadata":  {
-                                                           "residents":  "[[Martian Paw]]",
-                                                           "banner":  "",
-                                                           "logo":  "",
-                                                           "owner":  "[[Martian Paw]]",
-                                                           "built":  ""
-                                                       },
-                                          "fileName":  "Martian Paw\u0027s Lighthouse.md",
-                                          "category":  "Location",
-                                          "title":  "Martian Paw\u0027s Lighthouse"
-                                      },
-    "Міша":  {
-                 "content":  "",
-                 "tags":  [
-                              "Player"
-                          ],
-                 "relPath":  "Players\\Міша.md",
-                 "metadata":  {
-                                  "nick":  "",
-                                  "invited_by":  "[[Платон]]",
-                                  "base":  "",
-                                  "role":  "",
-                                  "joined":  "2022",
-                                  "model":  "classic",
-                                  "head":  "",
-                                  "skin":  "images/skins/Misha.png"
-                              },
-                 "fileName":  "Міша.md",
-                 "category":  "Players",
-                 "title":  "Міша"
-             },
-    "Забурмеха":  {
-                      "content":  "",
-                      "tags":  [
-                                   "Player"
-                               ],
-                      "relPath":  "Players\\Забурмеха.md",
-                      "metadata":  {
-                                       "nick":  "",
-                                       "invited_by":  "[[Міша]]",
-                                       "base":  "",
-                                       "role":  "",
-                                       "joined":  "2026",
-                                       "model":  "classic",
-                                       "head":  "",
-                                       "skin":  ""
-                                   },
-                      "fileName":  "Забурмеха.md",
-                      "category":  "Players",
-                      "title":  "Забурмеха"
-                  },
-    "Папаша (Валера)":  {
-                            "content":  "",
-                            "tags":  [
-                                         "Player"
-                                     ],
-                            "relPath":  "Players\\Папаша (Валера).md",
-                            "metadata":  {
-                                             "nick":  "",
-                                             "invited_by":  "[[Матвій]]",
-                                             "base":  "",
-                                             "role":  "",
-                                             "joined":  "2025",
-                                             "model":  "classic",
-                                             "head":  "",
-                                             "skin":  ""
-                                         },
-                            "fileName":  "Папаша (Валера).md",
-                            "category":  "Players",
-                            "title":  "Папаша (Валера)"
-                        },
-    "Тимур":  {
-                  "content":  "",
-                  "tags":  [
-                               "Player"
-                           ],
-                  "relPath":  "Players\\Тимур.md",
-                  "metadata":  {
-                                   "nick":  "",
-                                   "invited_by":  "[[Валерія]]",
-                                   "base":  "",
-                                   "role":  "",
-                                   "joined":  "2025",
-                                   "model":  "classic",
-                                   "head":  "",
-                                   "skin":  ""
-                               },
-                  "fileName":  "Тимур.md",
-                  "category":  "Players",
-                  "title":  "Тимур"
-              },
-    "ZXC Іван":  {
-                     "content":  "",
-                     "tags":  [
-                                  "Player"
-                              ],
-                     "relPath":  "Players\\ZXC Іван.md",
-                     "metadata":  {
-                                      "nick":  "",
-                                      "invited_by":  "[[Платон]]",
-                                      "base":  "",
-                                      "role":  "",
-                                      "joined":  "2022",
-                                      "model":  "classic",
-                                      "head":  "",
-                                      "skin":  ""
-                                  },
-                     "fileName":  "ZXC Іван.md",
-                     "category":  "Players",
-                     "title":  "ZXC Іван"
-                 },
-    "Іван (John) Österreich":  {
-                                   "content":  "",
-                                   "tags":  [
-                                                "Player"
-                                            ],
-                                   "relPath":  "Players\\Іван (John) Österreich.md",
-                                   "metadata":  {
-                                                    "nick":  "",
-                                                    "invited_by":  "[[Олександр The Great Brokul]]",
-                                                    "base":  "",
-                                                    "role":  "",
-                                                    "joined":  "2024",
-                                                    "model":  "classic",
-                                                    "head":  "",
-                                                    "skin":  ""
-                                                },
-                                   "fileName":  "Іван (John) Österreich.md",
-                                   "category":  "Players",
-                                   "title":  "Іван (John) Österreich"
-                               },
-    "Даня":  {
-                 "content":  "",
-                 "tags":  [
-                              "Player"
-                          ],
-                 "relPath":  "Players\\Даня.md",
-                 "metadata":  {
-                                  "nick":  "",
-                                  "invited_by":  "[[Платон]]",
-                                  "base":  "",
-                                  "role":  "",
-                                  "joined":  "2022",
-                                  "model":  "classic",
-                                  "head":  "",
-                                  "skin":  "images/skins/Danya.png"
-                              },
-                 "fileName":  "Даня.md",
-                 "category":  "Players",
-                 "title":  "Даня"
-             },
+    "Острів Олексія":  {
+                           "content":  "",
+                           "tags":  [
+                                        "location"
+                                    ],
+                           "relPath":  "Location\\Острів Олексія.md",
+                           "metadata":  {
+                                            "residents":  "[[Олексій (Льоша)]], [[Римшин]]",
+                                            "banner":  "",
+                                            "logo":  "",
+                                            "owner":  "[[Олексій (Льоша)]]",
+                                            "built":  "2026"
+                                        },
+                           "fileName":  "Острів Олексія.md",
+                           "category":  "Location",
+                           "title":  "Острів Олексія"
+                       },
     "Аріна":  {
                   "content":  "",
                   "tags":  [
@@ -699,26 +260,177 @@ window.WIKI_ARTICLES = {
                   "category":  "Players",
                   "title":  "Аріна"
               },
-    "Богдан (Богдаша)":  {
-                             "content":  "",
-                             "tags":  [
-                                          "Player"
-                                      ],
-                             "relPath":  "Players\\Богдан (Богдаша).md",
-                             "metadata":  {
-                                              "nick":  "",
-                                              "invited_by":  "[[Матвій]]",
-                                              "base":  "",
-                                              "role":  "",
-                                              "joined":  "2026",
-                                              "model":  "classic",
-                                              "head":  "",
-                                              "skin":  ""
-                                          },
-                             "fileName":  "Богдан (Богдаша).md",
-                             "category":  "Players",
-                             "title":  "Богдан (Богдаша)"
-                         },
+    "Hidden in the Dark":  {
+                               "content":  "",
+                               "tags":  [
+                                            "location"
+                                        ],
+                               "relPath":  "Location\\Hidden in the Dark.md",
+                               "metadata":  {
+                                                "residents":  "[[Enj]]",
+                                                "banner":  "",
+                                                "logo":  "images/logos/HiddenInTheDark.png",
+                                                "owner":  "[[Enj]]"
+                                            },
+                               "fileName":  "Hidden in the Dark.md",
+                               "category":  "Location",
+                               "title":  "Hidden in the Dark"
+                           },
+    "Ян":  {
+               "content":  "",
+               "tags":  [
+                            "Player"
+                        ],
+               "relPath":  "Players\\Ян.md",
+               "metadata":  {
+                                "nick":  "",
+                                "invited_by":  "",
+                                "base":  "[[Село Яна]]",
+                                "role":  "",
+                                "joined":  "2021",
+                                "model":  "classic",
+                                "head":  "",
+                                "skin":  "images/skins/Yan.png"
+                            },
+               "fileName":  "Ян.md",
+               "category":  "Players",
+               "title":  "Ян"
+           },
+    "Олексій (Льоша)":  {
+                            "content":  "",
+                            "tags":  [
+                                         "Player"
+                                     ],
+                            "relPath":  "Players\\Олексій (Льоша).md",
+                            "metadata":  {
+                                             "nick":  "",
+                                             "invited_by":  "[[Матвій]]",
+                                             "base":  "",
+                                             "role":  "",
+                                             "joined":  "2025",
+                                             "model":  "classic",
+                                             "head":  "",
+                                             "skin":  ""
+                                         },
+                            "fileName":  "Олексій (Льоша).md",
+                            "category":  "Players",
+                            "title":  "Олексій (Льоша)"
+                        },
+    "Астора":  {
+                   "content":  "",
+                   "tags":  [
+                                "location"
+                            ],
+                   "relPath":  "Location\\Астора.md",
+                   "metadata":  {
+                                    "residents":  "[[Атаман]]",
+                                    "owner":  "[[Атаман]]",
+                                    "alt_name":  "Болл Атамана",
+                                    "banner":  "",
+                                    "built":  "",
+                                    "logo":  ""
+                                },
+                   "fileName":  "Астора.md",
+                   "category":  "Location",
+                   "title":  "Астора"
+               },
+    "Gottland":  {
+                     "content":  "",
+                     "tags":  [
+                                  "location"
+                              ],
+                     "relPath":  "Location\\Gottland.md",
+                     "metadata":  {
+                                      "residents":  "[[Herr Brechender]], [[Атаман]]",
+                                      "banner":  "images/banners/GottLand.png",
+                                      "logo":  "",
+                                      "owner":  "[[Herr Brechender]]",
+                                      "built":  "2025"
+                                  },
+                     "fileName":  "Gottland.md",
+                     "category":  "Location",
+                     "title":  "Gottland"
+                 },
+    "Олійник":  {
+                    "content":  "Олійник приєднався до сервера, щоб побудувати землю під хрущовкою в тоді ще так званій [[Größe Westtirolerisch Republik Hyperborea|ДНР]]. Свою роботу виконав лише наполовину.\n\n11 січня 2026 року брав участь у пошуках зачарування для булави (пізніше буде посилання на цю подію, коли розділ «[[Лор]]» буде завершено).\n![[2026-01-11_15.56.21.png|Пошуки зачарування|]]\n\nПохований у [[Größe Westtirolerisch Republik Hyperborea]]",
+                    "tags":  [
+                                 "Player"
+                             ],
+                    "relPath":  "Players\\Олійник.md",
+                    "metadata":  {
+                                     "nick":  "",
+                                     "invited_by":  "[[Платон]]",
+                                     "base":  "",
+                                     "role":  "",
+                                     "joined":  "2024",
+                                     "model":  "classic",
+                                     "head":  "",
+                                     "skin":  "images/skins/Oliynyk.png"
+                                 },
+                    "fileName":  "Олійник.md",
+                    "category":  "Players",
+                    "title":  "Олійник"
+                },
+    "Смоке":  {
+                  "content":  "",
+                  "tags":  [
+                               "Player"
+                           ],
+                  "relPath":  "Players\\Смоке.md",
+                  "metadata":  {
+                                   "nick":  "",
+                                   "invited_by":  "[[Дайоманд]]",
+                                   "base":  "",
+                                   "role":  "",
+                                   "joined":  "2022",
+                                   "model":  "classic",
+                                   "head":  "",
+                                   "skin":  ""
+                               },
+                  "fileName":  "Смоке.md",
+                  "category":  "Players",
+                  "title":  "Смоке"
+              },
+    "Вова (Максим)":  {
+                          "content":  "",
+                          "tags":  [
+                                       "Player"
+                                   ],
+                          "relPath":  "Players\\Вова (Максим).md",
+                          "metadata":  {
+                                           "nick":  "",
+                                           "invited_by":  "[[Матвій]]",
+                                           "base":  "",
+                                           "role":  "",
+                                           "joined":  "2025",
+                                           "model":  "classic",
+                                           "head":  "",
+                                           "skin":  ""
+                                       },
+                          "fileName":  "Вова (Максим).md",
+                          "category":  "Players",
+                          "title":  "Вова (Максим)"
+                      },
+    "Артем (ДіТомас)":  {
+                            "content":  "",
+                            "tags":  [
+                                         "Player"
+                                     ],
+                            "relPath":  "Players\\Артем (ДіТомас).md",
+                            "metadata":  {
+                                             "nick":  "",
+                                             "invited_by":  "[[Олексій (Льоша)]]",
+                                             "base":  "",
+                                             "role":  "",
+                                             "joined":  "2026",
+                                             "model":  "classic",
+                                             "head":  "",
+                                             "skin":  ""
+                                         },
+                            "fileName":  "Артем (ДіТомас).md",
+                            "category":  "Players",
+                            "title":  "Артем (ДіТомас)"
+                        },
     "Костя":  {
                   "content":  "",
                   "tags":  [
@@ -739,6 +451,212 @@ window.WIKI_ARTICLES = {
                   "category":  "Players",
                   "title":  "Костя"
               },
+    "Hillaynill":  {
+                       "content":  "",
+                       "tags":  [
+                                    "Player"
+                                ],
+                       "relPath":  "Players\\Hillaynill.md",
+                       "metadata":  {
+                                        "nick":  "",
+                                        "invited_by":  "[[Зорян]]",
+                                        "base":  "",
+                                        "role":  "",
+                                        "joined":  "2026",
+                                        "model":  "classic",
+                                        "head":  "",
+                                        "skin":  ""
+                                    },
+                       "fileName":  "Hillaynill.md",
+                       "category":  "Players",
+                       "title":  "Hillaynill"
+                   },
+    "Острів Епштейна":  {
+                            "content":  "",
+                            "tags":  [
+                                         "location"
+                                     ],
+                            "relPath":  "Location\\Острів Епштейна.md",
+                            "metadata":  {
+                                             "residents":  "",
+                                             "banner":  "",
+                                             "logo":  "",
+                                             "owner":  "[[Олексій (Льоша)]]",
+                                             "built":  "2026"
+                                         },
+                            "fileName":  "Острів Епштейна.md",
+                            "category":  "Location",
+                            "title":  "Острів Епштейна"
+                        },
+    "Уляна":  {
+                  "content":  "",
+                  "tags":  [
+                               "Player"
+                           ],
+                  "relPath":  "Players\\Уляна.md",
+                  "metadata":  {
+                                   "nick":  "",
+                                   "invited_by":  "[[Даня]]",
+                                   "base":  "",
+                                   "role":  "",
+                                   "joined":  "2022",
+                                   "model":  "slim",
+                                   "head":  "",
+                                   "skin":  ""
+                               },
+                  "fileName":  "Уляна.md",
+                  "category":  "Players",
+                  "title":  "Уляна"
+              },
+    "2025 рік":  {
+                     "content":  "\n### 03.03.2025\n\n[[Платон|Платону]] заборонили вхід до «Gaybourhood» (більш відомого як [[Größe Westtirolerisch Republik Hyperborea|Пінусоїдська Республіка ДНР]]).\n\n![[2025-03-03_09.15.19.png]]\n\n### 01.08.2025\n\n![[2025-08-01_13.04.28.png]]\n\n### 10.08.2025\n\nПерший захід [[Herr Brechender|Брегідера]] на сервер\n\n![[2025-08-10_20.09.30.png]]\n![[2025-08-10_20.09.31.png]]\n\n### 11.08.2025\n\n![[2025-08-11_14.38.06.png]]\n![[Pasted image 20251214165256.png]]\n\n### 15.08.2025\n\nПовернення легендарного [[Матвій|Покота Про]]\n\n![[2025-08-15_14.18.30.png]]\n\n### 18.08.2025\n\n![[2025-08-18_15.17.10.png]]\n\n### 17.09.2025\n\n![[2025-09-17_22.38.32.png]]\n\n### 19.09.2025\n\n![[2025-09-29_20.55.56.png]]\n\n### 04.10.2025\n\n![[2025-10-04_00.13.44.png]]\n![[2025-10-04_22.57.06.png]]\n![[2025-10-04_23.09.50.png]]\n\n### 05.10.2025\n\n![[2025-10-05_19.06.00.png]]\n\n### 18.10.2025\n\nСервер обновився на версія 1.21.9\n\n![[2025-10-18_17.37.24.png]]\n\n### 21.10.2025\n\n![[2025-10-25_21.28.02.png]]\n\n### 25.10.2025\n\n![[2025-10-25_22.54.39.png]]\n\n### 27.10.2025\n\nПочаток Будівництва могили [[Святослав 108|Святослава 108]]\n\n![[2025-10-27_21.54.43.png]]\n\n### 31.10.2025\n\n![[2025-10-31_21.54.16.png]]\n\n### 30.11.2025\n\nВ [[Größe Westtirolerisch Republik Hyperborea]] було похоронено Пана [[Олійник|Олійника]]\n\n![[2025-11-30_20.16.53.png]]\n![[2025-11-30_20.33.33.png]]\n![[2025-11-30_20.35.27.png]]\n![[2025-11-30_20.35.29.png]]\n![[2025-11-30_20.35.30.png]]\n![[2025-11-30_20.35.32.png]]\n![[2025-11-30_20.35.42.png]]\n![[2025-11-30_20.35.43.png]]\n![[2025-11-30_20.35.45.png]]\n![[2025-11-30_20.35.48.png]]\n![[2025-11-30_20.35.49.png]]\n![[2025-11-30_20.35.50.png]]\n![[2025-11-30_20.35.52.png]]\n![[2025-11-30_20.35.53.png]]\n![[2025-11-30_20.35.54.png]]\n![[2025-11-30_20.35.56.png]]\n![[2025-11-30_20.35.57.png]]\n![[2025-11-30_20.35.59.png]]\n![[2025-11-30_20.36.01.png]]\n![[2025-11-30_20.36.02.png]]\n![[2025-11-30_20.36.03.png]]\n\n### 03.12.2025\n\n![[2025-12-03_23.26.10.png]]\n\n### 04.12.2025\n\nПродовження будівництва [[Saint Nicolasburg]]-гу\n\n![[2025-12-04_23.56.34.png]]\n\n### 05.12.2025\n\n![[2025-12-05_11.10.33.png]]\n![[2025-12-05_15.03.35.png]]\n\n### 12.12.2025\n\n[[Платон]], [[Enj]] та [[Валерія]] вирушили за зачаруванням на булаву.\n\n![[2025-12-12_17.47.55.png]]\n\n### 13.12.2025\n\nПродовження побудови нового Трейдхоллу\n\n![[2025-12-13_17.15.32.png]]\n",
+                     "tags":  [
+                                  "lore",
+                                  "chronicle"
+                              ],
+                     "relPath":  "Lore\\2025 рік.md",
+                     "metadata":  {
+                                      "year":  "2025",
+                                      "accent":  "#c45143",
+                                      "type":  "Літопис"
+                                  },
+                     "fileName":  "2025 рік.md",
+                     "category":  "Lore",
+                     "title":  "2025 рік"
+                 },
+    "Зорян":  {
+                  "content":  "",
+                  "tags":  [
+                               "Player"
+                           ],
+                  "relPath":  "Players\\Зорян.md",
+                  "metadata":  {
+                                   "nick":  "",
+                                   "invited_by":  "",
+                                   "base":  "",
+                                   "role":  "",
+                                   "joined":  "2021",
+                                   "model":  "classic",
+                                   "head":  "",
+                                   "skin":  "images/skins/Zoryan.png"
+                               },
+                  "fileName":  "Зорян.md",
+                  "category":  "Players",
+                  "title":  "Зорян"
+              },
+    "Ілля":  {
+                 "content":  "",
+                 "tags":  [
+                              "Player"
+                          ],
+                 "relPath":  "Players\\Ілля.md",
+                 "metadata":  {
+                                  "nick":  "",
+                                  "invited_by":  "[[Дайоманд]]",
+                                  "base":  "",
+                                  "role":  "",
+                                  "joined":  "2022",
+                                  "model":  "classic",
+                                  "head":  "",
+                                  "skin":  ""
+                              },
+                 "fileName":  "Ілля.md",
+                 "category":  "Players",
+                 "title":  "Ілля"
+             },
+    "Аксололус":  {
+                      "content":  "",
+                      "tags":  [
+                                   "Player"
+                               ],
+                      "relPath":  "Players\\Аксололус.md",
+                      "metadata":  {
+                                       "nick":  "",
+                                       "invited_by":  "[[Матвій]]",
+                                       "base":  "",
+                                       "role":  "",
+                                       "joined":  "2023",
+                                       "model":  "classic",
+                                       "head":  "",
+                                       "skin":  "images/skins/Axolotls.png"
+                                   },
+                      "fileName":  "Аксололус.md",
+                      "category":  "Players",
+                      "title":  "Аксололус"
+                  },
+    "2024 рік":  {
+                     "content":  "\n### 28.04.2024\n\nЗбудували ферму нюхачів.\n\n![[2024-04-28_10.51.43.png]]\n![[2024-04-28_13.50.26.png]]\n\n### 26.05.2024\n\nПровели ностальгійний день Minecraft і PMZ — згадували старі часи на сервері.\n\n![[2024-05-26_18.13.07.png]]\n![[2024-05-26_18.15.07.png]]\n\n### 31.05.2024\n\nZ-угруповання «Школьніки» влаштувало великий теракт по всьому місту й багато чого поруйнувало.\n\n![[2024-05-31_19.27.13.png]]\n![[2024-05-31_19.28.54.png]]\n![[2024-05-31_19.29.12.png]]\n![[2024-05-31_19.29.29.png]]\n![[2024-05-31_19.29.53.png]]\n![[2024-05-31_19.30.09.png]]\n![[2024-05-31_19.31.56.png]]\n![[2024-05-31_19.36.50.png]]\n![[2024-05-31_19.37.17.png]]\n![[2024-05-31_19.38.10.png]]\n![[2024-05-31_19.38.20.png]]\n![[2024-05-31_19.51.37.png]]\n\n### 07.06.2024\n\nУ [[Magic Village|Магічному Селі]] вимкнули світло, через що частина об’єктів тимчасово перестала працювати. Того ж дня добудували будинок [[Олександр The Great Brokul|Брокуля]] і заснували [[Größe Westtirolerisch Republik Hyperborea|Пінусоїдську Республіку ДНР]].\n\n![[2024-06-07_14.18.18.png]]\n![[2024-06-07_14.18.26.png]]\n![[2024-06-07_14.18.29 1.png]]\n\n### 21.06.2024\n\n[[Олександр The Great Brokul|Брокуль]] поховав сам себе у старій могилі [[Міша|Міші]].\n\n![[2024-06-21_19.09.02.png]]\n\n### 22.06.2024\n\n![[2024-06-22_21.26.55.png]]\n\n### 23.06.2024\n\n[[Міша]] повернувся на сервер і взявся рити річку. До нього долучився [[Олександр The Great Brokul|Брокуль]], але докопувати довелося [[Платон|Платону]].\n\n![[2024-06-23_10.49.08.png]]\n\n### 03.07.2024\n\nМабуть, найактивніший день на сервері за останні два роки. Одночасно грали [[Платон]], [[Олександр The Great Brokul|Брокуль]], [[Міша]], [[Enj]] і [[Алексус|Jonathan_070]] (він же [[Алексус]]).\n\n### 04.07.2024\n\n[[Міша]] та [[Олександр The Great Brokul|Брокуль]] зробили пранк над [[Magic Village|Магічним Селом]].\n\n![[2024-07-04_07.40.10.png]]\n![[2024-07-04_07.38.14.png]]\n![[2024-07-04_16.14.10.png]]\n\n### 18.07.2024\n\n[[Платон]] закінчив першу частину річки.\n\n![[2024-08-03_12.22.58.png]]\n\n### 05.08.2024\n\nВідкопали старий меч під назвою «Меч гладіатора Дані».\n\n![[2024-08-05_12.05.22.png]]\n![[2024-08-05_13.38.57.png]]\n\n### 21.08.2024\n\nПеребудували й оновили льодову дорогу в Край.\n\n![[2024-08-21_18.54.19.png]]\n\n### 22.08.2024\n\nПочали будувати піксель-арт «Anti-Anime Action». Того ж дня мандрівник [[Іван (John) Österreich|Іван]] зробив пшеничне поле на території [[Größe Westtirolerisch Republik Hyperborea|Пінусоїдської Республіки]].\n\n![[2024-08-22_17.03.58.png]]\n\n### 21.09.2024\n\nЗ’явилося Пів Яйка [[Олійник|Олійника]].\n\n![[2024-09-21_22.33.34.png]]\n\n### 28.10.2024\n\n[[Олійник]] зайшов розрівняти територію біля Хрущовки й знайшов на самій будівлі свастику та серп із молотом.\n\n![[2024-10-28_12.27.41.png]]\n![[2024-10-28_13.35.44.png]]\n\n### 02.11.2024\n\nЩе один активний день на сервері: одночасно грали [[Олійник]], [[Олександр The Great Brokul|Брокуль]], [[Валерія|Sayuri]], [[Enj]], [[Платон]] і [[Зорян]]. Пізніше [[Олійник]] вийшов, а замість нього зайшов [[Матвій]].\n\n![[2024-11-02_20.54.45.png]]\n![[2024-11-02_22.23.34.png]]\n\n### 03.11.2024\n\nНаписали книгу «[[Останній Візит]]».\n",
+                     "tags":  [
+                                  "lore",
+                                  "chronicle"
+                              ],
+                     "relPath":  "Lore\\2024 рік.md",
+                     "metadata":  {
+                                      "year":  "2024",
+                                      "accent":  "#8f55c4",
+                                      "type":  "Літопис"
+                                  },
+                     "fileName":  "2024 рік.md",
+                     "category":  "Lore",
+                     "title":  "2024 рік"
+                 },
+    "Каріна":  {
+                   "content":  "",
+                   "tags":  [
+                                "Player"
+                            ],
+                   "relPath":  "Players\\Каріна.md",
+                   "metadata":  {
+                                    "nick":  "",
+                                    "invited_by":  "[[Міша]]",
+                                    "base":  "",
+                                    "role":  "",
+                                    "joined":  "2025",
+                                    "model":  "classic",
+                                    "head":  "",
+                                    "skin":  "images/skins/Karina.png"
+                                },
+                   "fileName":  "Каріна.md",
+                   "category":  "Players",
+                   "title":  "Каріна"
+               },
+    "Папаша (Валера)":  {
+                            "content":  "",
+                            "tags":  [
+                                         "Player"
+                                     ],
+                            "relPath":  "Players\\Папаша (Валера).md",
+                            "metadata":  {
+                                             "nick":  "",
+                                             "invited_by":  "[[Матвій]]",
+                                             "base":  "",
+                                             "role":  "",
+                                             "joined":  "2025",
+                                             "model":  "classic",
+                                             "head":  "",
+                                             "skin":  ""
+                                         },
+                            "fileName":  "Папаша (Валера).md",
+                            "category":  "Players",
+                            "title":  "Папаша (Валера)"
+                        },
+    "Martian Paw\u0027s Lighthouse":  {
+                                          "content":  "",
+                                          "tags":  [
+                                                       "location"
+                                                   ],
+                                          "relPath":  "Location\\Martian Paw\u0027s Lighthouse.md",
+                                          "metadata":  {
+                                                           "residents":  "[[Martian Paw]]",
+                                                           "banner":  "",
+                                                           "logo":  "",
+                                                           "owner":  "[[Martian Paw]]",
+                                                           "built":  ""
+                                                       },
+                                          "fileName":  "Martian Paw\u0027s Lighthouse.md",
+                                          "category":  "Location",
+                                          "title":  "Martian Paw\u0027s Lighthouse"
+                                      },
     "Абама":  {
                   "content":  "",
                   "tags":  [
@@ -759,6 +677,63 @@ window.WIKI_ARTICLES = {
                   "category":  "Players",
                   "title":  "Абама"
               },
+    "Село Яна":  {
+                     "content":  "Село Яна це невеликий штучний острів, з\u0027єднаний мостом із [[Земля Зоряна|Землями Зоряна]].\n\nНаразі селом володіє [[Матвій]].",
+                     "tags":  [
+                                  "location"
+                              ],
+                     "relPath":  "Location\\Село Яна.md",
+                     "metadata":  {
+                                      "residents":  "[[Ян]], [[Матвій]]",
+                                      "banner":  "",
+                                      "logo":  "",
+                                      "owner":  "[[Ян]], [[Матвій]]",
+                                      "built":  "2022"
+                                  },
+                     "fileName":  "Село Яна.md",
+                     "category":  "Location",
+                     "title":  "Село Яна"
+                 },
+    "Богдан (Богдаша)":  {
+                             "content":  "",
+                             "tags":  [
+                                          "Player"
+                                      ],
+                             "relPath":  "Players\\Богдан (Богдаша).md",
+                             "metadata":  {
+                                              "nick":  "",
+                                              "invited_by":  "[[Матвій]]",
+                                              "base":  "",
+                                              "role":  "",
+                                              "joined":  "2026",
+                                              "model":  "classic",
+                                              "head":  "",
+                                              "skin":  ""
+                                          },
+                             "fileName":  "Богдан (Богдаша).md",
+                             "category":  "Players",
+                             "title":  "Богдан (Богдаша)"
+                         },
+    "Матвій":  {
+                   "content":  "яйцяяяяяя",
+                   "tags":  [
+                                "Player"
+                            ],
+                   "relPath":  "Players\\Матвій.md",
+                   "metadata":  {
+                                    "nick":  "",
+                                    "invited_by":  "",
+                                    "base":  "",
+                                    "role":  "",
+                                    "joined":  "2021",
+                                    "model":  "classic",
+                                    "head":  "",
+                                    "skin":  "images/skins/Matvii.png"
+                                },
+                   "fileName":  "Матвій.md",
+                   "category":  "Players",
+                   "title":  "Матвій"
+               },
     "Микита":  {
                    "content":  "",
                    "tags":  [
@@ -796,6 +771,243 @@ window.WIKI_ARTICLES = {
                           "category":  "Location",
                           "title":  "Magic Village"
                       },
+    "Даня":  {
+                 "content":  "",
+                 "tags":  [
+                              "Player"
+                          ],
+                 "relPath":  "Players\\Даня.md",
+                 "metadata":  {
+                                  "nick":  "",
+                                  "invited_by":  "[[Платон]]",
+                                  "base":  "",
+                                  "role":  "",
+                                  "joined":  "2022",
+                                  "model":  "classic",
+                                  "head":  "",
+                                  "skin":  "images/skins/Danya.png"
+                              },
+                 "fileName":  "Даня.md",
+                 "category":  "Players",
+                 "title":  "Даня"
+             },
+    "Martian Paw\u0027s House":  {
+                                     "content":  "",
+                                     "tags":  [
+                                                  "location"
+                                              ],
+                                     "relPath":  "Location\\Martian Paw\u0027s House.md",
+                                     "metadata":  {
+                                                      "residents":  "[[Martian Paw]]",
+                                                      "banner":  "",
+                                                      "logo":  "",
+                                                      "owner":  "[[Martian Paw]]",
+                                                      "built":  "2022"
+                                                  },
+                                     "fileName":  "Martian Paw\u0027s House.md",
+                                     "category":  "Location",
+                                     "title":  "Martian Paw\u0027s House"
+                                 },
+    "Міша":  {
+                 "content":  "",
+                 "tags":  [
+                              "Player"
+                          ],
+                 "relPath":  "Players\\Міша.md",
+                 "metadata":  {
+                                  "nick":  "",
+                                  "invited_by":  "[[Платон]]",
+                                  "base":  "",
+                                  "role":  "",
+                                  "joined":  "2022",
+                                  "model":  "classic",
+                                  "head":  "",
+                                  "skin":  "images/skins/Misha.png"
+                              },
+                 "fileName":  "Міша.md",
+                 "category":  "Players",
+                 "title":  "Міша"
+             },
+    "Enj":  {
+                "content":  "",
+                "tags":  [
+                             "Player"
+                         ],
+                "relPath":  "Players\\Enj.md",
+                "metadata":  {
+                                 "nick":  "",
+                                 "invited_by":  "[[Зорян]]",
+                                 "base":  "",
+                                 "role":  "",
+                                 "joined":  "2022",
+                                 "model":  "classic",
+                                 "head":  "",
+                                 "skin":  "images/skins/Enj.png"
+                             },
+                "fileName":  "Enj.md",
+                "category":  "Players",
+                "title":  "Enj"
+            },
+    "Римшин":  {
+                   "content":  "",
+                   "tags":  [
+                                "Player"
+                            ],
+                   "relPath":  "Players\\Римшин.md",
+                   "metadata":  {
+                                    "nick":  "",
+                                    "invited_by":  "[[Олексій (Льоша)]]",
+                                    "base":  "",
+                                    "role":  "",
+                                    "joined":  "2026",
+                                    "model":  "classic",
+                                    "head":  "",
+                                    "skin":  ""
+                                },
+                   "fileName":  "Римшин.md",
+                   "category":  "Players",
+                   "title":  "Римшин"
+               },
+    "PMZ city":  {
+                     "content":  "",
+                     "tags":  [
+                                  "location"
+                              ],
+                     "relPath":  "Location\\PMZ city.md",
+                     "metadata":  {
+                                      "residents":  "[[Платон]], [[Матвій]], [[Зорян]], [[Ян]], [[Enj]], [[Даня]], [[Аріна]], [[Дайоманд]], [[Ілля]], [[Смоке]], [[Martian Paw]], [[Соня]]",
+                                      "owner":  "[[Платон]]",
+                                      "banner":  "",
+                                      "built":  "2021",
+                                      "logo":  "images/logos/PMZcity.png"
+                                  },
+                     "fileName":  "PMZ city.md",
+                     "category":  "Location",
+                     "title":  "PMZ city"
+                 },
+    "Saint Nicolasburg":  {
+                              "content":  "Локація, призначена для будівництва споруд у різдвяній та новорічній тематиці. Територія належить [[Платон|Платону]], тому перед зведенням великих споруд бажано отримати його дозвіл.",
+                              "tags":  [
+                                           "location"
+                                       ],
+                              "relPath":  "Location\\Saint Nicolasburg.md",
+                              "metadata":  {
+                                               "residents":  "[[Платон]], [[Зорян]]",
+                                               "banner":  "",
+                                               "logo":  "",
+                                               "owner":  "[[Платон]]",
+                                               "built":  "2022"
+                                           },
+                              "fileName":  "Saint Nicolasburg.md",
+                              "category":  "Location",
+                              "title":  "Saint Nicolasburg"
+                          },
+    "Honeyby":  {
+                    "content":  "",
+                    "tags":  [
+                                 "location"
+                             ],
+                    "relPath":  "Location\\Honeyby.md",
+                    "metadata":  {
+                                     "residents":  "[[Платон]]",
+                                     "owner":  "[[Платон]]",
+                                     "banner":  "images/banners/Honeyby.png",
+                                     "built":  "2023",
+                                     "logo":  ""
+                                 },
+                    "fileName":  "Honeyby.md",
+                    "category":  "Location",
+                    "title":  "Honeyby"
+                },
+    "2023 рік":  {
+                     "content":  "\n### 01.01.2023\n\n![[2023-01-01_17.59.27.png]]\n\n### 27.01.2023\n\nwe do NOT talk about\n\n![[2023-01-27_23.04.21.png]]\n\n### 11.02.2023\n\nПочали робити макет майбутньої бібліотеки на [[Спавн|спавні]].\n\n![[2023-02-12_09.58.25.png]]\n![[2023-02-17_18.37.58 1.png]]\n\n### 19.02.2023\n\nЗбудували макет нової бази [[Платон|Платона]].\n\n![[2023-02-19_00.05.06.png]]\n\n### 21.02.2023\n\n[[Платон]] добудував ферму жабосвітів.\n\n![[2023-02-21_12.58.54.png]]\n\n### 10.03.2023\n\n![[2023-03-10_19.13.59.png]]\n\n### 10.03.2023\n\n[[Платон]] пішов на сервер *Odesa Craft* просто подивитися й потоваришувати. Разом із ним пішов і [[Зорян]], але з менш мирними намірами.\n\n[[Закони Odesa Craft]]\n\n![[2023-03-10_20.43.20.png]]\n![[2023-03-10_20.43.31.png]]\n![[2023-03-10_20.43.31 1.png]]\n![[2023-03-10_20.43.38.png]]\n![[2023-03-10_20.43.44.png]]\n![[2023-03-10_20.44.14.png]]\n![[2023-03-10_20.44.21.png]]\n![[2023-03-10_22.06.32.png]]\n![[2023-03-10_22.06.47.png]]\n![[2023-03-10_22.07.14.png]]\n![[2023-03-10_22.08.18.png]]\n![[2023-03-10_22.09.10.png]]\n![[2023-03-10_22.09.14.png]]\n\n### 11.03.2023\n\n![[2023-03-11_15.36.57.png]]\n\n### 15.03.2023\n\n![[2023-03-15_16.58.05.png]]\n\n### 30.03.2023\n\n![[2023-03-30_12.21.42.png]]\n![[2023-03-30_12.28.13.png]]\n\n### 31.03.2023\n\n![[2023-03-31_23.07.05.png]]\n![[2023-03-31_23.07.06_2.png]]\n\n### 01.04.2023\n\nНа PMZ провели перший суд. Підсудним був [[Enj]].\n\n![[2023-04-01_00.11.39.png]]\n![[2023-04-01_00.11.40.png]]\n\n### 12.04.2023\n\n![[2023-04-12_09.34.06.png]]\n\n### 16.04.2023\n\n![[2023-04-16_23.38.37.png]]\n\n### 21.04.2023\n\n![[2023-04-28_21.46.01.png]]\n\n### 19.05.2023\n\n![[2023-05-19_23.23.57.png]]\n\n### 22.05.2023\n\n![[2023-05-22_16.12.21.png]]\n\n### 29.05.2023\n\nНа сервер уперше зайшов [[Аксололус]].\n\n![[2023-05-29_20.29.12.png]]\n![[2023-05-29_20.44.51.png]]\n\n### 08.06.2023\n\n![[2023-06-08_22.08.56.png]]\n![[2023-06-08_23.13.53.png]]\n\n### 10.06.2023\n\n![[2023-06-10_15.25.29.png]]\n![[2023-06-10_15.27.13.png]]\n\n### 12.06.2023\n\n![[2023-06-12_17.47.25.png]]\n![[2023-06-12_20.50.03.png]]\n![[2023-06-12_21.59.23.png]]\n\n### 23.06.2023\n\nЗіграли в настільну гру *Guess Who* у Minecraft.\n\n![[2023-06-23_21.40.03.png]]\n\n### 29.06.2023\n\nПочали робити невидимий піксель-арт.\n\n![[2023-06-29_20.39.15.png]]\n\n### 01.07.2023\n\n![[2023-07-01_01.12.04.png]]\n\n### 03.07.2023\n\n![[2023-07-03_00.11.56.png]]\n\n### 06.07.2023\n\n![[2023-07-06_12.24.07.png]]\n\n### 06.07.2023\n\nНа сервері влаштували похорон [[Міша|Міші]], а поруч поховали [[Даня|Даню]] та [[Матвій|Матвія]].\n\n![[2023-07-06_20.41.14.png]]\n![[2023-07-06_20.42.11.png]]\n![[2023-07-06_21.00.17.png]]\n\n### 08.07.2023\n\nЗнайшли [[Пінусоїдські острови|Пінусоїдський Острів]].\n\n![[2023-07-08_13.38.19.png]]\n![[2023-07-08_13.38.21.png]]\n\n### 19.07.2023\n\n[[Міша]] воскрес, щоб сам провести власне перепоховання.\n\n![[2023-07-19_15.23.17.png]]\n\n### 31.07.2023\n\n![[2023-07-31_16.33.32.png]]\n\n### 03.08.2023\n\n[[Платон]] і [[Enj]] з’єднали свої підземні бази тунелем.\n\n![[2023-08-03_16.33.49.png]]\n\n### 10.08.2023\n\n![[2023-08-10_18.09.11.png]]\n\n### 23.08.2023\n\n![[2023-08-23_18.53.51.png]]\n\n### 25.11.2023\n\nПочали велику перебудову [[Спавн|спавну]]. Над нею працювали [[Валерія|Sayuri]] та [[Платон]].\n\n![[2023-11-25_17.43.46.png]]\n![[2023-11-25_17.49.48.png]]\n\n### 27.12.2023\n\n![[2023-12-27_22.01.04.png]]\n",
+                     "tags":  [
+                                  "lore",
+                                  "chronicle"
+                              ],
+                     "relPath":  "Lore\\2023 рік.md",
+                     "metadata":  {
+                                      "year":  "2023",
+                                      "accent":  "#4b7ec4",
+                                      "type":  "Літопис"
+                                  },
+                     "fileName":  "2023 рік.md",
+                     "category":  "Lore",
+                     "title":  "2023 рік"
+                 },
+    "Алексус":  {
+                    "content":  "",
+                    "tags":  [
+                                 "Player"
+                             ],
+                    "relPath":  "Players\\Алексус.md",
+                    "metadata":  {
+                                     "nick":  "",
+                                     "invited_by":  "[[Олександр The Great Brokul]]",
+                                     "base":  "",
+                                     "role":  "",
+                                     "joined":  "2024",
+                                     "model":  "classic",
+                                     "head":  "",
+                                     "skin":  ""
+                                 },
+                    "fileName":  "Алексус.md",
+                    "category":  "Players",
+                    "title":  "Алексус"
+                },
+    "2022 рік":  {
+                     "content":  "\n### 08.01.2022\n\nПроклали льодяну дорогу до Краю через Незер, щоб швидше туди діставатися.\n\n![[2022-01-08_13.39.26.png]]\n\n### 04.02.2022\n\nПочали будувати великий замок за проєктом із книжки Minecraft: Exploded Builds — Medieval Fortress. *(Замок досі недороблений: сам він збудований і частина поверхів навіть обставлена, але його планують переносити, тому на цьому місці навряд чи добудують.)*\n\n![[2022-02-04_21.24.21.png]]\n\n### 04.03.2022\n\n[[PMZ city|Місто]] прикрасили до Нового року, а в центрі поставили ялинку.\n\n![[2022-03-04_20.07.01 1.png]]\n\n### 05.03.2022\n\n![[2022-03-05_12.39.14.png]]\n![[2022-03-05_13.33.02.png]]\n![[2022-03-05_13.33.04.png]]\n\n### 06.03.2022\n\nІз загону втекли корови й розбіглися по окрузі. Того ж дня добудували маяк.\n\n![[2022-03-06_21.44.47.png]]\n![[2022-03-06_21.44.58.png]]\n![[2022-03-06_22.30.07.png]]\n\n### 07.03.2022\n\nПрикрасили природне озеро біля міста й запустили туди аксолотлів.\n\n![[2022-03-07_09.41.16.png]]\n![[2022-03-07_10.05.40.png]]\n\n### 30.03.2022\n\nУ поселенні з’явилася табличка від [[Enj]]: *«Enj готовий робити будь-що за алмази»*.\n\n![[2022-03-30_22.50.50.png]]\n\n### 01.04.2022\n\n[[Enj]] і [[Платон]] почали спільний проєкт — вивести ідеального коня. *(На 23.07.2025 проєкт досі не завершений.)*\n\n![[2022-04-01_22.30.17.png]]\n\n### 17.04.2022\n\n[[Enj]] і [[Зорян]] виграли суперечку в [[Матвій|Матвія]], після чого почали псувати все біля його будинку й розставили таблички на кшталт *«Де мої алмази?»*.\n\n![[2022-04-17_18.17.50.png]]\n\n### 02.05.2022\n\nКурочки у будинку [[Enj]]\n\n![[Pasted image 20251214175824.png]]\n\n### 03.05.2022\n\nПочали робити газету *PMZ*, щоб записувати туди новини, події та оголошення сервера. *(На 23.07.2025 проєкт так і не добудували: пізніше [[Міша]] мав допомогти перенести його кудись в океан, але не склалося, тому початок газети досі стоїть на старому місці.)*\n\n![[2022-05-03_23.39.49.png]]\n\n### 05.05.2022\n\nПо всьому місту розставили голови [[Платон|Платона]]. *(Це сталося після того, як [[Платон]] купив ліцензію.)*\n\n![[2022-05-05_17.57.57.png]]\n![[2022-05-05_18.07.14.png]]\n![[2022-05-05_21.30.09.png]]\n\n### 10.05.2022\n\nЗа межами міста, неподалік [[Спавн|спавну]], збудували шахову дошку.\n\n![[2022-05-10_22.57.35.png]]\n\n### 18.05.2022\n\nЗробили план сцени для майбутніх виборів.\n\n![[2022-05-18_23.40.12.png]]\n\n### 21.05.2022\n\nПровели перші вибори президента на сервері.\n\n![[2022-05-21_12.32.00.png]]\n\n### 28.05.2022\n\nДобудували трейд-хол — довгий коридор із жителями для торгівлі.\n\n### 30.05.2022\n\n![[Pasted image 20251214130703.png]]\n\n### 05.06.2022\n\n![[Pasted image 20251214121957.png]]\n![[2022-06-05_15.04.32.png]]\n![[2022-06-05_21.57.22.png]]\n\n### 09.06.2022\n\n![[2022-06-09_23.11.12.png]]\n\n### 18.06.2022\n\nЗбудували будинок із кальциту та глибокого сланцю. *(Згодом саме цей будинок став основою для [[Magic Village]].)*\n\n![[2022-06-18_11.51.38.png]]\n\n### 19.06.2022\n\nПочали будувати [[Magic Village]] — нове поселення в магічному стилі.\n\n![[2022-06-19_00.44.20.png]]\n![[2022-06-19_00.45.22.png]]\n![[2022-06-20_15.30.38.png]]\n![[Pasted image 20251214182110.png]]\n\n### 21.06.2022\n\n[[Аріна]], [[Матвій]], [[Ян]], [[Зорян]] і [[Платон]] разом пішли в Давнє місто до Вардена.\n\n![[2022-06-21_20.04.24.png]]\n\n### 27.06.2022\n\nУ місті провели концерт.\n\n![[2022-06-27_23.40.16.png]]\n\n### 28.06.2022\n\nУ підвалі будинку [[Платон|Платона]] зробили покерний зал.\n\n![[2022-06-28_14.22.52.png]]\n\n### 29.06.2022\n\nУ місті провели ще один концерт.\n\n![[2022-06-29_22.05.01.png]]\n\n### 04.07.2022\n\nГравці зібралися пограти в покер.\n\n![[2022-07-04_22.33.47.png]]\n\n### 11.07.2022\n\n![[2022-07-11_16.01.55.png]]\n\n### 12.07.2022\n\n![[2022-07-12_21.05.40.png]]\n![[2022-07-13_13.16.38.png]]\n\n### 13.07.2022\n\n[[Міша]]\n\n![[2022-07-13_13.46.25.png]]\n\n### 15.07.2022\n\nЗбудували ферму гвардів.\n\n![[2022-07-15_11.04.19.png]]\n\n### 17.07.2022\n\nПочали копати Яму — мінігру, де треба вибратися з глибокої пастки. Хто зможе вилізти, отримує 1 алмаз.\n\n![[2022-07-17_21.30.47.png]]\n![[2022-07-18_11.13.31.png]]\n\n### 19.07.2022\n\nЗбудували базу [[Martian Paw]].\n\n![[2022-07-19_10.52.06.png]]\n\n### 26.07.2022\n\n![[2022-07-26_19.34.21.png]]\n![[2022-07-26_19.35.04.png]]\n![[2022-07-26_19.35.39.png]]\n![[2022-07-26_19.36.36.png]]\n![[2022-07-26_19.36.45.png]]\n![[2022-07-26_19.36.51.png]]\n![[2022-07-26_19.38.06.png]]\n![[2022-07-26_19.38.16.png]]\n![[2022-07-26_19.39.29.png]]\n\n### 27.07.2022\n\n![[2022-07-27_18.16.03.png]]\n\n### 28.07.2022\n\nЗбудували портал у село [[Enj]].\n\n![[2022-07-28_13.12.50.png]]\n\n### 29.07.2022\n\nСпроєктували казино *«Аксолотль»*.\n\n![[2022-07-29_18.38.27.png]]\n![[2022-07-29_18.39.23.png]]\n![[2022-07-29_18.47.22.png]]\n![[2022-07-29_18.53.04.png]]\n\n### 31.07.2022\n\nПроклали дорогу від бази [[Міша|Міші]] до [[PMZ city|PMZ City]].\n\n![[2022-07-31_19.59.32.png]]\n\n### 01.08.2022\n\nСпроєктували мінігру — казино *«Рибалка»*.\n\n![[2022-08-01_12.56.45.png]]\n\n### 04.08.2022\n\nУ [[Magic Village|Магічному Селі]] збудували статую Мідного Голема.\n\n![[2022-08-04_22.14.33.png]]\n![[2022-08-04_22.18.27.png]]\n\n### 07.08.2022\n\n![[2022-08-07_00.08.58.png]]\n![[2022-08-07_11.21.42.png]]\n\n### 08.08.2022\n\n![[2022-08-08_22.40.53.png]]\n\n### 09.08.2022\n\nНа [[Спавн|спавні]] поставили статую [[Платон|Платона]], а поруч зробили боксерський ринг.\n\n![[2022-08-09_22.53.53.png]]\n\n### 11.08.2022\n\nЗбудували ферму заліза.\n\n![[2022-08-11_23.26.05.png]]\n\n### 13.08.2022\n\nСпробували перенести ферму заліза на територію її власника, в [[Magic Village]].\n\n![[2022-08-13_18.50.19.png]]\n\n### 17.08.2022\n\nНеподалік від [[Magic Village]] почали будувати нове поселення — Mud Village.\n\n![[2022-08-17_13.37.28.png]]\n![[2022-08-17_16.25.24.png]]\n\n### 22.08.2022\n\n[[Платон]] і [[Enj]] почали будувати особняк для спільного перегляду *MineCon*. *(Його так і не добудували, ідею планують повністю переробити.)*\n\n![[2022-08-22_23.11.36.png]]\n![[2022-08-23_11.00.51.png]]\n\n### 29.08.2022\n\n![[2022-08-29_17.27.53.png]]\n\n### 03.09.2022\n\nПохід на Вардена 2.\n\n![[2022-09-03_21.00.33.png]]\n\n### 04.09.2022\n\n[[Даня]] переїхав із [[PMZ city|PMZ City]] ближче до інших поселень.\n\n![[2022-09-04_12.27.19.png]]\n![[2022-09-04_12.34.09.png]]\n![[2022-09-04_19.37.41.png]]\n\n### 12.09.2022\n\n![[2022-09-12_20.06.30.png]]\n![[2022-09-12_21.14.11.png]]\n\n### 25.09.2022\n\n![[2022-09-25_13.29.47.png]]\n![[2022-09-25_15.25.55.png]]\n\n### 19.10.2022\n\n[[Даня]] добудував свій будинок. *(Згодом [[Платон]] знесе все, що пов’язано з [[Даня|Данею]] на цих землях.)*\n\n![[2022-10-19_10.47.35.png]]\n\n### 26.11.2022\n\n![[2022-11-26_18.44.48.png]]\n\n### 10.12.2022\n\n![[2022-12-10_11.00.22.png]]\n![[2022-12-10_11.00.36.png]]\n![[2022-12-10_11.01.23.png]]\n![[2022-12-10_11.01.37.png]]\n![[2022-12-10_11.01.48.png]]\n![[2022-12-10_11.02.03.png]]\n![[2022-12-10_11.02.13.png]]\n![[2022-12-10_11.02.38.png]]\n![[2022-12-10_11.03.14.png]]\n![[2022-12-10_11.04.49.png]]\n![[2022-12-10_11.04.56.png]]\n\n### 23.12.2022\n\n![[2022-12-23_17.44.26.png]]\n\n### 26.12.2022\n\n[[Платон]] добудував новорічний будинок за океаном.\n\n![[2022-12-26_17.12.33.png]]\n![[2022-12-26_23.56.29.png]]\n![[2022-12-26_23.57.09.png]]\n![[2022-12-26_23.57.40.png]]\n\n### 27.12.2022\n\nКонкурс будівельника.\n\n![[2022-12-27_00.31.28 1.png]]\n![[2022-12-26_17.12.33.png]]\n![[2022-12-26_23.39.51.png]]\n![[2022-12-26_23.40.26.png]]\n![[2022-12-26_23.42.10.png]]\n![[2022-12-26_23.45.03.png]]\n![[2022-12-26_23.47.09.png]]\n![[2022-12-26_23.50.46.png]]\n![[2022-12-26_23.51.37.png]]\n![[2022-12-26_23.53.26.png]]\n![[2022-12-26_23.54.49.png]]\n![[2022-12-26_23.55.59.png]]\n![[2022-12-26_23.56.29 1.png]]\n![[2022-12-26_23.57.09 1.png]]\n![[2022-12-26_23.57.40 1.png]]\n![[2022-12-27_00.00.41.png]]\n![[2022-12-27_00.02.47.png]]\n![[2022-12-27_00.03.47.png]]\n![[2022-12-27_00.04.29.png]]\n![[2022-12-27_00.05.24.png]]\n![[2022-12-27_00.06.18.png]]\n![[2022-12-27_00.09.19.png]]\n![[2022-12-27_00.09.49.png]]\n![[2022-12-27_00.10.40.png]]\n![[2022-12-27_00.12.10.png]]\n![[2022-12-27_00.12.51.png]]\n![[2022-12-27_00.13.05.png]]\n![[2022-12-27_00.14.16.png]]\n![[2022-12-27_00.14.54.png]]\n![[2022-12-27_00.15.08.png]]\n![[2022-12-27_00.15.41.png]]\n![[2022-12-27_00.16.16.png]]\n![[2022-12-27_00.17.06.png]]\n![[2022-12-27_00.17.16.png]]\n![[2022-12-27_00.18.17.png]]\n![[2022-12-27_00.18.59.png]]\n![[2022-12-27_00.19.50.png]]\n![[2022-12-27_00.20.41.png]]\n![[2022-12-27_00.22.01.png]]\n![[2022-12-27_00.23.46.png]]\n![[2022-12-27_00.24.27.png]]\n![[2022-12-27_00.24.51.png]]\n![[2022-12-27_00.25.49.png]]\n![[2022-12-27_00.26.07 1.png]]\n![[2022-12-27_00.27.01.png]]\n![[2022-12-27_00.27.46.png]]\n![[2022-12-27_00.28.57.png]]\n![[2022-12-27_00.30.18.png]]\n![[2022-12-27_00.31.01.png]]\n![[2022-12-27_00.31.28.png]]\n![[2022-12-27_00.32.30.png]]\n![[2022-12-27_00.33.20.png]]\n![[2022-12-27_00.35.33.png]]\n![[2022-12-27_00.36.34.png]]\n![[2022-12-27_00.37.11.png]]\n![[2022-12-27_00.42.25.png]]\n![[2022-12-27_00.42.39.png]]\n![[2022-12-27_00.43.46.png]]\n![[2022-12-27_00.44.45.png]]\n![[2022-12-27_00.44.56.png]]\n![[2022-12-27_00.59.37.png]]\n![[2022-12-27_01.00.22.png]]\n![[2022-12-27_01.00.55.png]]\n",
+                     "tags":  [
+                                  "lore",
+                                  "chronicle"
+                              ],
+                     "relPath":  "Lore\\2022 рік.md",
+                     "metadata":  {
+                                      "year":  "2022",
+                                      "accent":  "#c28b2c",
+                                      "type":  "Літопис"
+                                  },
+                     "fileName":  "2022 рік.md",
+                     "category":  "Lore",
+                     "title":  "2022 рік"
+                 },
+    "Мітя Напакостить Inc.":  {
+                                  "content":  "",
+                                  "tags":  [
+                                               "location"
+                                           ],
+                                  "relPath":  "Location\\Мітя Напакостить Inc..md",
+                                  "metadata":  {
+                                                   "residents":  "[[Абама]]",
+                                                   "owner":  "[[Абама]]",
+                                                   "banner":  "",
+                                                   "built":  "2026",
+                                                   "logo":  ""
+                                               },
+                                  "fileName":  "Мітя Напакостить Inc..md",
+                                  "category":  "Location",
+                                  "title":  "Мітя Напакостить Inc."
+                              },
+    "Олександр The Great Brokul":  {
+                                       "content":  "\n\n\n\n\n# Коментар від Платона\n\nПузатий негодяй",
+                                       "tags":  [
+                                                    "Player"
+                                                ],
+                                       "relPath":  "Players\\Олександр The Great Brokul.md",
+                                       "metadata":  {
+                                                        "nick":  "",
+                                                        "invited_by":  "[[Міша]]",
+                                                        "base":  "",
+                                                        "role":  "",
+                                                        "joined":  "2022",
+                                                        "model":  "classic",
+                                                        "head":  "",
+                                                        "skin":  "images/skins/Brokul.png"
+                                                    },
+                                       "fileName":  "Олександр The Great Brokul.md",
+                                       "category":  "Players",
+                                       "title":  "Олександр The Great Brokul"
+                                   },
     "Багрок (Іван)":  {
                           "content":  "",
                           "tags":  [
@@ -816,265 +1028,120 @@ window.WIKI_ARTICLES = {
                           "category":  "Players",
                           "title":  "Багрок (Іван)"
                       },
-    "Вова (Максим)":  {
-                          "content":  "",
-                          "tags":  [
-                                       "Player"
-                                   ],
-                          "relPath":  "Players\\Вова (Максим).md",
-                          "metadata":  {
-                                           "nick":  "",
-                                           "invited_by":  "[[Матвій]]",
-                                           "base":  "",
-                                           "role":  "",
-                                           "joined":  "2025",
-                                           "model":  "classic",
-                                           "head":  "",
-                                           "skin":  ""
-                                       },
-                          "fileName":  "Вова (Максим).md",
-                          "category":  "Players",
-                          "title":  "Вова (Максим)"
-                      },
-    "Honeyby":  {
-                    "content":  "",
-                    "tags":  [
-                                 "location"
-                             ],
-                    "relPath":  "Location\\Honeyby.md",
-                    "metadata":  {
-                                     "residents":  "[[Платон]]",
-                                     "owner":  "[[Платон]]",
-                                     "banner":  "images/banners/Honeyby.png",
-                                     "built":  "2023",
-                                     "logo":  ""
-                                 },
-                    "fileName":  "Honeyby.md",
-                    "category":  "Location",
-                    "title":  "Honeyby"
-                },
-    "Астора":  {
-                   "content":  "",
-                   "tags":  [
-                                "location"
-                            ],
-                   "relPath":  "Location\\Астора.md",
-                   "metadata":  {
-                                    "residents":  "[[Атаман]]",
-                                    "banner":  "",
-                                    "logo":  "",
-                                    "owner":  "[[Атаман]]",
-                                    "built":  ""
-                                },
-                   "fileName":  "Астора.md",
-                   "category":  "Location",
-                   "title":  "Астора"
-               },
-    "Олександр The Great Brokul":  {
-                                       "content":  "",
-                                       "tags":  [
-                                                    "Player"
-                                                ],
-                                       "relPath":  "Players\\Олександр The Great Brokul.md",
-                                       "metadata":  {
-                                                        "nick":  "",
-                                                        "invited_by":  "[[Міша]]",
-                                                        "base":  "",
-                                                        "role":  "",
-                                                        "joined":  "2022",
-                                                        "model":  "classic",
-                                                        "head":  "",
-                                                        "skin":  "images/skins/Brokul.png"
-                                                    },
-                                       "fileName":  "Олександр The Great Brokul.md",
-                                       "category":  "Players",
-                                       "title":  "Олександр The Great Brokul"
-                                   },
-    "Ян":  {
-               "content":  "",
-               "tags":  [
-                            "Player"
-                        ],
-               "relPath":  "Players\\Ян.md",
-               "metadata":  {
-                                "nick":  "",
-                                "invited_by":  "",
-                                "base":  "",
-                                "role":  "",
-                                "joined":  "2021",
-                                "model":  "classic",
-                                "head":  "",
-                                "skin":  "images/skins/Yan.png"
-                            },
-               "fileName":  "Ян.md",
-               "category":  "Players",
-               "title":  "Ян"
-           },
-    "Папа Свин (Матвій)":  {
-                               "content":  "",
-                               "tags":  [
-                                            "Player"
-                                        ],
-                               "relPath":  "Players\\Папа Свин (Матвій).md",
-                               "metadata":  {
-                                                "nick":  "",
-                                                "invited_by":  "[[Абама]]",
-                                                "base":  "",
-                                                "role":  "",
-                                                "joined":  "2026",
-                                                "model":  "classic",
-                                                "head":  "",
-                                                "skin":  "images/skins/PapaSvyn.png"
-                                            },
-                               "fileName":  "Папа Свин (Матвій).md",
-                               "category":  "Players",
-                               "title":  "Папа Свин (Матвій)"
-                           },
-    "PMZ city":  {
-                     "content":  "",
-                     "tags":  [
-                                  "location"
-                              ],
-                     "relPath":  "Location\\PMZ city.md",
-                     "metadata":  {
-                                      "residents":  "[[Платон]], [[Матвій]], [[Зорян]], [[Ян]], [[Enj]], [[Даня]], [[Аріна]], [[Дайоманд]], [[Ілля]], [[Смоке]], [[Martian Paw]], [[Соня]]",
-                                      "owner":  "[[Платон]]",
-                                      "banner":  "",
-                                      "built":  "2021",
-                                      "logo":  "images/logos/PMZcity.png"
-                                  },
-                     "fileName":  "PMZ city.md",
-                     "category":  "Location",
-                     "title":  "PMZ city"
-                 },
-    "Святослав 108":  {
-                          "content":  "",
-                          "tags":  [
-                                       "Player"
-                                   ],
-                          "relPath":  "Players\\Святослав 108.md",
-                          "metadata":  {
-                                           "nick":  "",
-                                           "invited_by":  "[[Дайоманд]]",
-                                           "base":  "",
-                                           "role":  "",
-                                           "joined":  "2022",
-                                           "model":  "classic",
-                                           "head":  "",
-                                           "skin":  ""
-                                       },
-                          "fileName":  "Святослав 108.md",
-                          "category":  "Players",
-                          "title":  "Святослав 108"
-                      },
-    "Острів Олексія":  {
-                           "content":  "",
-                           "tags":  [
-                                        "location"
-                                    ],
-                           "relPath":  "Location\\Острів Олексія.md",
-                           "metadata":  {
-                                            "residents":  "[[Олексій (Льоша)]]",
-                                            "banner":  "",
-                                            "logo":  "",
-                                            "owner":  "[[Олексій (Льоша)]]",
-                                            "built":  "2026"
-                                        },
-                           "fileName":  "Острів Олексія.md",
-                           "category":  "Location",
-                           "title":  "Острів Олексія"
-                       },
-    "Валерія":  {
-                    "content":  "",
-                    "tags":  [
-                                 "Player"
-                             ],
-                    "relPath":  "Players\\Валерія.md",
-                    "metadata":  {
-                                     "nick":  "",
-                                     "invited_by":  "[[Платон]]",
-                                     "base":  "",
-                                     "role":  "",
-                                     "joined":  "2023",
-                                     "model":  "slim",
-                                     "head":  "",
-                                     "skin":  "images/skins/Valeria.png"
-                                 },
-                    "fileName":  "Валерія.md",
-                    "category":  "Players",
-                    "title":  "Валерія"
-                },
-    "Gottland":  {
-                     "content":  "",
-                     "tags":  [
-                                  "location"
-                              ],
-                     "relPath":  "Location\\Gottland.md",
-                     "metadata":  {
-                                      "residents":  "[[Herr Brechender]], [[Атаман]]",
-                                      "banner":  "images/banners/GottLand.png",
-                                      "logo":  "",
-                                      "owner":  "[[Herr Brechender]]",
-                                      "built":  "2025"
-                                  },
-                     "fileName":  "Gottland.md",
-                     "category":  "Location",
-                     "title":  "Gottland"
-                 },
-    "Saint Nicolasburg":  {
-                              "content":  "",
-                              "tags":  [
-                                           "location"
-                                       ],
-                              "relPath":  "Location\\Saint Nicolasburg.md",
-                              "metadata":  {
-                                               "residents":  "[[Платон]], [[Зорян]]",
-                                               "banner":  "",
-                                               "logo":  "",
-                                               "owner":  "[[Платон]]",
-                                               "built":  "2022"
-                                           },
-                              "fileName":  "Saint Nicolasburg.md",
-                              "category":  "Location",
-                              "title":  "Saint Nicolasburg"
-                          },
-    "Артем (ДіТомас)":  {
+    "Аня":  {
+                "content":  "",
+                "tags":  [
+                             "Player"
+                         ],
+                "relPath":  "Players\\Аня.md",
+                "metadata":  {
+                                 "nick":  "",
+                                 "invited_by":  "[[Enj]]",
+                                 "base":  "",
+                                 "role":  "",
+                                 "joined":  "2022",
+                                 "model":  "slim",
+                                 "head":  "",
+                                 "skin":  ""
+                             },
+                "fileName":  "Аня.md",
+                "category":  "Players",
+                "title":  "Аня"
+            },
+    "Herr Brechender":  {
                             "content":  "",
                             "tags":  [
                                          "Player"
                                      ],
-                            "relPath":  "Players\\Артем (ДіТомас).md",
+                            "relPath":  "Players\\Herr Brechender.md",
                             "metadata":  {
                                              "nick":  "",
-                                             "invited_by":  "[[Олексій (Льоша)]]",
+                                             "invited_by":  "[[Платон]]",
                                              "base":  "",
                                              "role":  "",
-                                             "joined":  "2026",
+                                             "joined":  "2025",
                                              "model":  "classic",
                                              "head":  "",
                                              "skin":  ""
                                          },
-                            "fileName":  "Артем (ДіТомас).md",
+                            "fileName":  "Herr Brechender.md",
                             "category":  "Players",
-                            "title":  "Артем (ДіТомас)"
+                            "title":  "Herr Brechender"
                         },
-    "Гелловінська Локація":  {
-                                 "content":  "",
-                                 "tags":  [
-                                              "location"
-                                          ],
-                                 "relPath":  "Location\\Гелловінська Локація.md",
-                                 "metadata":  {
-                                                  "residents":  "",
-                                                  "banner":  "",
-                                                  "logo":  "",
-                                                  "owner":  "[[Зорян]], [[Enj]]",
-                                                  "built":  ""
-                                              },
-                                 "fileName":  "Гелловінська Локація.md",
-                                 "category":  "Location",
-                                 "title":  "Гелловінська Локація"
-                             },
+    "Конюшня":  {
+                    "content":  "",
+                    "tags":  [
+                                 "location"
+                             ],
+                    "relPath":  "Location\\Конюшня.md",
+                    "metadata":  {
+                                     "residents":  "",
+                                     "banner":  "",
+                                     "logo":  "",
+                                     "owner":  "[[Платон]]",
+                                     "built":  "2026"
+                                 },
+                    "fileName":  "Конюшня.md",
+                    "category":  "Location",
+                    "title":  "Конюшня"
+                },
+    "Земля Зоряна":  {
+                         "content":  "",
+                         "tags":  [
+                                      "location"
+                                  ],
+                         "relPath":  "Location\\Земля Зоряна.md",
+                         "metadata":  {
+                                          "residents":  "[[Зорян]]",
+                                          "banner":  "images/banners/ZoryanFlag.png",
+                                          "logo":  "",
+                                          "owner":  "[[Зорян]]",
+                                          "built":  "2022"
+                                      },
+                         "fileName":  "Земля Зоряна.md",
+                         "category":  "Location",
+                         "title":  "Земля Зоряна"
+                     },
+    "Платон":  {
+                   "content":  "Один із отців-засновників [[PMZ City]] та сервера PMZ загалом, разом із [[Матвій|Матвієм]], [[Зорян|Зоряном]] та [[Ян|Яном]].\n \n\n\n",
+                   "tags":  [
+                                "Player"
+                            ],
+                   "relPath":  "Players\\Платон.md",
+                   "metadata":  {
+                                    "nick":  "",
+                                    "invited_by":  "",
+                                    "base":  "[[Magic Village]], [[MudChester]], [[Honeyby]]",
+                                    "role":  "Адмін",
+                                    "joined":  "2021",
+                                    "model":  "classic",
+                                    "head":  "",
+                                    "skin":  "images/skins/Platon.png"
+                                },
+                   "fileName":  "Платон.md",
+                   "category":  "Players",
+                   "title":  "Платон"
+               },
+    "Рома":  {
+                 "content":  "",
+                 "tags":  [
+                              "Player"
+                          ],
+                 "relPath":  "Players\\Рома.md",
+                 "metadata":  {
+                                  "nick":  "",
+                                  "invited_by":  "[[Костя]]",
+                                  "base":  "",
+                                  "role":  "",
+                                  "joined":  "2022",
+                                  "model":  "classic",
+                                  "head":  "",
+                                  "skin":  ""
+                              },
+                 "fileName":  "Рома.md",
+                 "category":  "Players",
+                 "title":  "Рома"
+             },
     "Соня":  {
                  "content":  "",
                  "tags":  [
@@ -1095,6 +1162,132 @@ window.WIKI_ARTICLES = {
                  "category":  "Players",
                  "title":  "Соня"
              },
+    "Список Гравців":  {
+                           "content":  "1. [[Платон]]  \n2. [[Матвій]]  \n3. [[Зорян]]  \n4. [[Ян]]  \n5. [[Enj]]  \n6. [[Аріна]]  \n7. [[Костя]]  \n8. [[Даня]]  \n9. [[ZXC Іван]]]  \n10. [[Аня]]  \n11. [[Рома]]  \n12. [[Уляна]]  \n13. [[Міша]]  \n14. [[Дайоманд]]  \n15. [[Смоке]]  \n16. [[Ілля]]  \n17. [[Святослав 108]]  \n18. [[Martian Paw]]  \n19. [[Олександр The Great Brokul]]  \n20. [[Соня]]  \n21. [[Аксололус]]  \n22. [[Валерія]]  \n23. [[Алексус]]  \n24. [[Олійник]]  \n25. [[Іван (John) Österreich]]  \n26. [[Папаша (Валера)]]  \n27. [[Вова (Максим)]]  \n28. [[Тимур]]  \n29. [[Herr Brechender]]  \n30. [[Пі Діма]]  \n31. [[Каріна]]  \n32. [[Олексій (Льоша)]]  \n33. [[Богдан (Богдаша)]]  \n34. [[Багрок (Іван)]]  \n35. [[Абама]]  \n36. [[Ярік]]  \n37. [[hillaynill]]  \n38. [[Папа Свин (Матвій)]]  \n39. [[Атаман]]  \n40. [[Артем (ДіТомас)]]  \n41. [[Римшин]]  \n42. [[Дімон]]  \n43. [[Забурмеха]]  \n44. [[Ліза]]  \n45. [[Микита]]",
+                           "tags":  [
+
+                                    ],
+                           "relPath":  "Players\\Список Гравців.md",
+                           "metadata":  {
+
+                                        },
+                           "fileName":  "Список Гравців.md",
+                           "category":  "Players",
+                           "title":  "Список Гравців"
+                       },
+    "2021 рік":  {
+                     "content":  "\n### 06.09.2021\n\nПершого дня на сервер зайшли четверо: [[Платон]], [[Матвій]], [[Зорян]] і [[Ян]]. Одразу поділили роботу: [[Матвій]] із [[Зорян|Зоряном]] пішли в шахту по ресурси, а [[Платон]] з [[Ян|Яном]] знайшли село й вирішили там оселитися.\n\n![[2021-09-06_10.37.53.png]]\n![[2021-09-06_10.56.13.png]]\n![[2021-09-06_13.20.24.png]]\n\n### 10.09.2021\n\nПісля першого дня [[Ян]] кудись зник і більше не з’являвся. Троє, що залишилися, продовжили грати далі й на четвертий день відкрили портал у Незер.\n\n![[2021-09-10_20.20.10.png]]\n![[2021-09-10_20.32.42.png]]\n\n### 18.09.2021\n\nЗа тиждень [[Платон]], [[Матвій]] і [[Зорян]] обжилися в селі та обнесли його кам’яною стіною. [[Платон]] і [[Матвій]] зайняли готові сільські хати й потроху їх доробляли, а [[Зорян]] сам збудував собі замок. Поруч зробили ферми для тварин і бджіл.\n\nТого ж дня [[Платон]] і [[Матвій]] пішли в Незер шукати фортецю, залишивши село на [[Зорян|Зоряна]].\n\n![[2021-09-18_17.06.03.png]]\n![[2021-09-18_19.06.42.png]]\n![[2021-09-18_20.54.50.png]]\n\n### 13.12.2021\n\nУ [[PMZ city|PMZ City]] збудували ферму досвіду на зомбі.\n\n![[2021-12-13_16.33.49.png]]\n![[2021-12-13_16.38.47.png]]\n\n### 17.12.2021\n\nПо дорозі до порталу Краю знайшли аванпост розбійників, а згодом і сам портал. [[Платон]], [[Матвій]] і [[Зорян]] зайшли в Край і вбили Дракона Краю, пройшли Minecraft.\n\n![[2021-12-17_20.15.00.png]]\n![[2021-12-17_20.30.47.png]]\n![[2021-12-17_21.06.15.png]]\n![[2021-12-17_22.01.32.png]]\n![[2021-12-17_23.05.45.png]]\n\n### 18.12.2021\n\nНа зворотному шляху через Незер [[Платон]], [[Матвій]] і [[Зорян]] потрапили в халепу й втратили чималу частину зібраних ресурсів.\n\n![[2021-12-18_09.20.19.png]]\n![[2021-12-18_09.31.43.png]]\n\n### 21.12.2021\n\nУ ферму свиней вдарила блискавка, через що майже всі свині стали свино-зомбі.\n\n![[2021-12-21_19.17.00.png]]\n\n### 28.12.2021\n\nПобудували авторибалку та ферму досвіду на ендерменах.\n\n![[2021-12-28_11.10.01.png]]\n![[2021-12-28_14.21.35 1.png]]\n\n### 29.12.2021\n\n![[2021-12-29_12.29.13.png]]\n![[2021-12-29_12.50.39.png]]\n\n### 31.12.2021\n\n![[2021-12-31_18.04.04.png]]\n",
+                     "tags":  [
+                                  "lore",
+                                  "chronicle"
+                              ],
+                     "relPath":  "Lore\\2021 рік.md",
+                     "metadata":  {
+                                      "year":  "2021",
+                                      "accent":  "#2e8b57",
+                                      "type":  "Літопис"
+                                  },
+                     "fileName":  "2021 рік.md",
+                     "category":  "Lore",
+                     "title":  "2021 рік"
+                 },
+    "Пінусоїдські острови":  {
+                                 "content":  "",
+                                 "tags":  [
+                                              "location"
+                                          ],
+                                 "relPath":  "Location\\Пінусоїдські острови.md",
+                                 "metadata":  {
+                                                  "residents":  "",
+                                                  "banner":  "",
+                                                  "logo":  "",
+                                                  "owner":  "",
+                                                  "built":  "2023"
+                                              },
+                                 "fileName":  "Пінусоїдські острови.md",
+                                 "category":  "Location",
+                                 "title":  "Пінусоїдські острови"
+                             },
+    "Іван (John) Österreich":  {
+                                   "content":  "",
+                                   "tags":  [
+                                                "Player"
+                                            ],
+                                   "relPath":  "Players\\Іван (John) Österreich.md",
+                                   "metadata":  {
+                                                    "nick":  "",
+                                                    "invited_by":  "[[Олександр The Great Brokul]]",
+                                                    "base":  "",
+                                                    "role":  "",
+                                                    "joined":  "2024",
+                                                    "model":  "classic",
+                                                    "head":  "",
+                                                    "skin":  ""
+                                                },
+                                   "fileName":  "Іван (John) Österreich.md",
+                                   "category":  "Players",
+                                   "title":  "Іван (John) Österreich"
+                               },
+    "ZXC Іван":  {
+                     "content":  "",
+                     "tags":  [
+                                  "Player"
+                              ],
+                     "relPath":  "Players\\ZXC Іван.md",
+                     "metadata":  {
+                                      "nick":  "",
+                                      "invited_by":  "[[Платон]]",
+                                      "base":  "",
+                                      "role":  "",
+                                      "joined":  "2022",
+                                      "model":  "classic",
+                                      "head":  "",
+                                      "skin":  ""
+                                  },
+                     "fileName":  "ZXC Іван.md",
+                     "category":  "Players",
+                     "title":  "ZXC Іван"
+                 },
+    "Валерія":  {
+                    "content":  "",
+                    "tags":  [
+                                 "Player"
+                             ],
+                    "relPath":  "Players\\Валерія.md",
+                    "metadata":  {
+                                     "nick":  "",
+                                     "invited_by":  "[[Платон]]",
+                                     "base":  "",
+                                     "role":  "",
+                                     "joined":  "2023",
+                                     "model":  "slim",
+                                     "head":  "",
+                                     "skin":  "images/skins/Valeria.png"
+                                 },
+                    "fileName":  "Валерія.md",
+                    "category":  "Players",
+                    "title":  "Валерія"
+                },
+    "Святослав 108":  {
+                          "content":  "",
+                          "tags":  [
+                                       "Player"
+                                   ],
+                          "relPath":  "Players\\Святослав 108.md",
+                          "metadata":  {
+                                           "nick":  "",
+                                           "invited_by":  "[[Дайоманд]]",
+                                           "base":  "",
+                                           "role":  "",
+                                           "joined":  "2022",
+                                           "model":  "classic",
+                                           "head":  "",
+                                           "skin":  ""
+                                       },
+                          "fileName":  "Святослав 108.md",
+                          "category":  "Players",
+                          "title":  "Святослав 108"
+                      },
     "Größe Westtirolerisch Republik Hyperborea":  {
                                                       "content":  "\n",
                                                       "tags":  [
@@ -1114,85 +1307,45 @@ window.WIKI_ARTICLES = {
                                                       "category":  "Location",
                                                       "title":  "Größe Westtirolerisch Republik Hyperborea"
                                                   },
-    "Платон":  {
-                   "content":  "Один з отців засновників PMZ разом з [[Матвій|Матвієм]], [[Зорян|Зоряном]] та [[Ян|Яном]]\n \n\n\n",
-                   "tags":  [
-                                "Player"
-                            ],
-                   "relPath":  "Players\\Платон.md",
-                   "metadata":  {
-                                    "nick":  "",
-                                    "invited_by":  "",
-                                    "base":  "[[Magic Village]], [[MudChester]], [[Honeyby]]",
-                                    "role":  "Адмін",
-                                    "joined":  "2021",
-                                    "model":  "classic",
-                                    "head":  "",
-                                    "skin":  "images/skins/Platon.png"
-                                },
-                   "fileName":  "Платон.md",
-                   "category":  "Players",
-                   "title":  "Платон"
-               },
-    "Каріна":  {
-                   "content":  "",
-                   "tags":  [
-                                "Player"
-                            ],
-                   "relPath":  "Players\\Каріна.md",
-                   "metadata":  {
-                                    "nick":  "",
-                                    "invited_by":  "[[Міша]]",
-                                    "base":  "",
-                                    "role":  "",
-                                    "joined":  "2025",
-                                    "model":  "classic",
-                                    "head":  "",
-                                    "skin":  "images/skins/Karina.png"
-                                },
-                   "fileName":  "Каріна.md",
-                   "category":  "Players",
-                   "title":  "Каріна"
-               },
-    "Олійник":  {
-                    "content":  "Олійник приєднався до сервера, щоб побудувати землю під хрущовкою в тоді ще так званій [[Größe Westtirolerisch Republik Hyperborea|ДНР]]. Свою роботу виконав лише наполовину.\n\n11 січня 2026 року брав участь у пошуках зачарування для булави (пізніше буде посилання на цю подію, коли розділ «[[Лор]]» буде завершено).\n![[2026-01-11_15.56.21.png|Пошуки зачарування|]]\n\nПохований у [[Größe Westtirolerisch Republik Hyperborea]]",
-                    "tags":  [
-                                 "Player"
-                             ],
-                    "relPath":  "Players\\Олійник.md",
-                    "metadata":  {
-                                     "nick":  "",
-                                     "invited_by":  "[[Платон]]",
-                                     "base":  "",
-                                     "role":  "",
-                                     "joined":  "2024",
-                                     "model":  "classic",
-                                     "head":  "",
-                                     "skin":  "images/skins/Oliynyk.png"
-                                 },
-                    "fileName":  "Олійник.md",
-                    "category":  "Players",
-                    "title":  "Олійник"
-                },
-    "Острів Епштейна":  {
-                            "content":  "",
-                            "tags":  [
-                                         "location"
-                                     ],
-                            "relPath":  "Location\\Острів Епштейна.md",
-                            "metadata":  {
-                                             "residents":  "",
-                                             "banner":  "",
-                                             "logo":  "",
-                                             "owner":  "[[Олексій (Льоша)]]",
-                                             "built":  "2026"
-                                         },
-                            "fileName":  "Острів Епштейна.md",
-                            "category":  "Location",
-                            "title":  "Острів Епштейна"
-                        },
+    "Ліза":  {
+                 "content":  "",
+                 "tags":  [
+                              "Player"
+                          ],
+                 "relPath":  "Players\\Ліза.md",
+                 "metadata":  {
+                                  "nick":  "",
+                                  "invited_by":  "[[Валерія]]",
+                                  "base":  "",
+                                  "role":  "",
+                                  "joined":  "2026",
+                                  "model":  "slim",
+                                  "head":  "",
+                                  "skin":  "images/skins/Liza.png"
+                              },
+                 "fileName":  "Ліза.md",
+                 "category":  "Players",
+                 "title":  "Ліза"
+             },
+    "Japan Village":  {
+                          "content":  "",
+                          "tags":  [
+                                       "location"
+                                   ],
+                          "relPath":  "Location\\Japan Village.md",
+                          "metadata":  {
+                                           "residents":  "[[Платон]], [[Матвій]], [[Міша]], [[Дайоманд]]",
+                                           "banner":  "",
+                                           "logo":  "",
+                                           "owner":  "[[Платон]]",
+                                           "built":  "2026"
+                                       },
+                          "fileName":  "Japan Village.md",
+                          "category":  "Location",
+                          "title":  "Japan Village"
+                      },
     "Martian Paw":  {
-                        "content":  "",
+                        "content":  "Сестра [[Міша|Мигайлика]]",
                         "tags":  [
                                      "Player"
                                  ],
@@ -1200,7 +1353,7 @@ window.WIKI_ARTICLES = {
                         "metadata":  {
                                          "nick":  "",
                                          "invited_by":  "[[Міша]]",
-                                         "base":  "",
+                                         "base":  "[[Martian Paw\u0027s House]], [[Martian Paw\u0027s Lighthouse]]",
                                          "role":  "",
                                          "joined":  "2022",
                                          "model":  "slim",
@@ -1211,35 +1364,40 @@ window.WIKI_ARTICLES = {
                         "category":  "Players",
                         "title":  "Martian Paw"
                     },
-    "MudChester":  {
-                       "content":  "",
-                       "tags":  [
-                                    "location"
-                                ],
-                       "relPath":  "Location\\MudChester.md",
-                       "metadata":  {
-                                        "residents":  "[[Платон]]",
-                                        "banner":  "images/banners/Mudchester.png",
-                                        "logo":  "",
-                                        "owner":  "[[Платон]]"
-                                    },
-                       "fileName":  "MudChester.md",
-                       "category":  "Location",
-                       "title":  "MudChester"
-                   },
-    "Список Гравців":  {
-                           "content":  "1. [[Платон]]  \n2. [[Матвій]]  \n3. [[Зорян]]  \n4. [[Ян]]  \n5. [[Enj]]  \n6. [[Аріна]]  \n7. [[Костя]]  \n8. [[Даня]]  \n9. [[ZXC Іван]]]  \n10. [[Аня]]  \n11. [[Рома]]  \n12. [[Уляна]]  \n13. [[Міша]]  \n14. [[Дайоманд]]  \n15. [[Смоке]]  \n16. [[Ілля]]  \n17. [[Святослав 108]]  \n18. [[Martian Paw]]  \n19. [[Олександр The Great Brokul]]  \n20. [[Соня]]  \n21. [[Аксололус]]  \n22. [[Валерія]]  \n23. [[Алексус]]  \n24. [[Олійник]]  \n25. [[Іван (John) Österreich]]  \n26. [[Папаша (Валера)]]  \n27. [[Вова (Максим)]]  \n28. [[Тимур]]  \n29. [[Herr Brechender]]  \n30. [[Пі Діма]]  \n31. [[Каріна]]  \n32. [[Олексій (Льоша)]]  \n33. [[Богдан (Богдаша)]]  \n34. [[Багрок (Іван)]]  \n35. [[Абама]]  \n36. [[Ярік]]  \n37. [[hillaynill]]  \n38. [[Папа Свин (Матвій)]]  \n39. [[Атаман]]  \n40. [[Артем (ДіТомас)]]  \n41. [[Римшин]]  \n42. [[Дімон]]  \n43. [[Забурмеха]]  \n44. [[Ліза]]  \n45. [[Микита]]",
-                           "tags":  [
-
-                                    ],
-                           "relPath":  "Players\\Список Гравців.md",
-                           "metadata":  {
-
-                                        },
-                           "fileName":  "Список Гравців.md",
-                           "category":  "Players",
-                           "title":  "Список Гравців"
-                       }
+    "Спавн":  {
+                  "content":  "",
+                  "tags":  [
+                               "location"
+                           ],
+                  "relPath":  "Location\\Спавн.md",
+                  "metadata":  {
+                                   "residents":  "",
+                                   "banner":  "",
+                                   "logo":  "",
+                                   "owner":  "[[Платон]]",
+                                   "built":  "2022"
+                               },
+                  "fileName":  "Спавн.md",
+                  "category":  "Location",
+                  "title":  "Спавн"
+              },
+    "Село міського типу Потужне™":  {
+                                        "content":  "",
+                                        "tags":  [
+                                                     "location"
+                                                 ],
+                                        "relPath":  "Location\\Село міського типу Потужне™.md",
+                                        "metadata":  {
+                                                         "residents":  "[[Пі Діма]]",
+                                                         "owner":  "[[Пі Діма]]",
+                                                         "banner":  "images/banners/SeloMiskTypu.png",
+                                                         "built":  "2025",
+                                                         "logo":  ""
+                                                     },
+                                        "fileName":  "Село міського типу Потужне™.md",
+                                        "category":  "Location",
+                                        "title":  "Село міського типу Потужне™"
+                                    }
 };
 window.WIKI_SKINS = {
     "PiDima":  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAPoAAAD6AG1e1JrAAADJ0lEQVR4Xu2aQa7aMBiEOQTqDnEBJFSJDaKn6KLdPRa9ADsO0y27HgR10Vv0Hqn+6I01DH/s2AH8UnmkkZ34T+JvMCgEFouE9vt9N8XhRC/W4XB4zLUVKNfhRHOVAuV6rtxBCpTrcKK5SoE8f//25trG5sodpLCeFbwF0FbAjN4Cupxf7fBeq6UcYF7aj3It7iCd0JC9D7hHOEyklnRCnhX+kSHU4g7SCXn+83nXG+A/Vr97a12Jw0RqSSfkWV95WOtKXIs7SCfkWcFbAP/TClDtdruOvVgsuvV63b1/vx6zZFFX6qiWy2Vfxy07FJZKAwA8hZASQEqd0iD8UwKgV74PIRQOK9QXOiqGR/vUAHIn6NTnOqVB+KIANptND3q5XG7AV6vV3T42jnMAem+32+58PnfH47Hv6/hYK6A6VR9Ah8QBGDQ8BG/19rYYE4DBWwhTAniA4wKUtQxtfexXWwDW2rhzwd4GfTqdeo8J4Hq99rY7Tmttn/W1rsBxMYy1Bo4gYgFgFTgXDMvf4MesAoADHttaV+i4DIKBAM19NvaNCQDwsQCG4LGt9QWOC1C8EjgQhse4tah3LtjDGjxWQOxtAEgNgMcmOi6AotW+FwDXORcsCgB93UZ/guNiWAbmvppr9YKAx2cA2qEQAD1krS9wUjcH2N0eW8dTRgDq1OeAZ60rdFI3Bxg0vu3lBmCAZv0AxDbG9TjAMni1AHRyY/3z66c7//31JVjHzHqOJzkpPSDLBmL3DQqXglfreXFuvbXNdaBsampqampqampqampqampqepb0Aao92LAHr/R4LSU8yLh7uDGLBxwaAOAphKgY3gshFH5UaQD8YPX9d4SUBuFnGQDgyVExvBdCKPwo0lfcbD+ve9v6Y4tta0AKnHL1HBgIUGb+rwH2cw1+kdIAClxXDM+ADAxYHrN9tu0A5bquAMlmYN7W1uwA5bquhuC91sZ5n207QLmuKw3AwBhYg+AxswOU67pieACjBTAHoGMOUK7raigAwKLP8DzuAOW6um4mZHd+bJnsM1xdNxMy6NL/FxS6unRCr3Z1TQLWW9tcT6X/B2PeFo8hdLbTAAAAAElFTkSuQmCC",
@@ -1313,95 +1471,803 @@ window.WIKI_SKINS = {
     "Axolotls.png":  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAACCZJREFUeJztm11sVMcVx3932b3ea2ysJaY1eTDlofUD9ZpQ/AkNThoTowqh2PDSSEhVkyhFiiIVGiXQJqQptCJQ1EohUVRaqUqjSg2JEA+kBhG2If4kiYPbB1JVkCqqoXK0WmK8dz/q24dlru+9ez/27gdrVf6/zM45M2dmzpxzZu7MrIQHnj4zpwHIoZCJns5kTPli+b/eXit59aGSCBZSSA6FkEP5RcUgSuVXE54KcOq8kVYqv5oIVLsD1caSAirdwD+v/Uv/fX06zvXpuC2vWvCMwBvW92hu/G+/dN42TqQzWdcgKPheq8D2Y89pX0z/B4DhoyclgJ59P9AA7ln9Fc7s/UVJq0hZIpFdNDfSvPhuCLSu4fhTezl88S16QANYtbWd/b07OXzxrWK7rCPY+fywBnB/T3teB3fdex2Aa5/f5PgLB0z835z8Ldc+vwnzY1wOdOYJHp2YBKCrfb1rB0T7Yz/rMc3k9mPPaYHWNZze+qR0mifZMfSayRI75UYJYMfQa9r81Gd5luAk14ogwK7+bt45Nw5A7+YOLhx4EIBHT/4OgLracF5FOazo9PGffheABw9d4OKlnJxd/d38+d2RXFmPfcCu/m6Cy8Y0gA9e6LTt8P43Ti5k3rjCaYcBbXoxJ+eRvg69fTdIP343ow2PfcQjfR0AvHNunMC5nwBwdM+3+OGRv+qFtx37AICzezfptFefuZ99Jz4EYL7v5yY5PZ0bAOc1P53J8nJ/SNr04pgm6u3rkSSAP277hvbQfd8E4J416/nis0m+evhtCeDm/gFN0ADOf/w3Hj37qQRwdFjTRPtOyrRVgMD82WfJZOb1/AOHzrsO4L0DD+n5UChAYNsv9bwfBQhaIZ12g19ZUvfBEW1waxenfpQz+2AwSDKZ5uEjF0lnsp4DEPy/PNOLoshkszna4K8ucGpolM1dG13rXxq9zODWLn3mAVrXbdCm/v6RL0VY6xwd1rRTQ6OMHOx2lSN1dz2gQW7ggD54gN+/+TYA3//eAIC+hn9tdcSWL5SwfHk9icTCei9kL19eD8Dt218CkM1mGRl9r6ofQ1L/wwPa7dtfsuPIkE4U/lvIOi74xjgC8KenevXfoVBuvyUUIawkk5nn8ocxk+8CJmvwg2JkSE+fmdNGJyYJBBbKb+7aWNTn7qXRy3p+fl4zLYFun8Odzw9ron0vk/VC98ERTbTvtQSCzU6wvb1dU1WVcDiMqqqsXLnSxI/FYq5CW1patJqaGsLh/KUzkUjgxFNVlVQqxdWrV13lR6NRTdRXVZXtxz8BYHYuSV2twqHv+LOevOg0MzODLMvMzs4iy7IfWQDU1NQQiURseaqqOvIURSEej9vyjAiHwyiKoudn55LIoRB1tYpLLWfkfQw1NjYiy7Ke+oWYndjAK7yvRnhfjRAbeMXEKyesruUXZbeARCKBqqp59Hg8TiqV0t0AIJVKAeTl3WCUraoq6UyGulpFdwG/CFp9XqQrVqxAVVXm5uZMdGv5dDqt+3UikfDdATBbRkdHhyYGl0qlaGhocK038lKviSbqC4yPj7t/C1hn3G9q9HkxO5FIBJrXoa3+eq6V5nVEIhHdx0V5kRc+bfRtEROMNCuSyaSpnjVfCIKNjY2mGfebitkTjRt/Tz47CEDbtJkvBi5MPh6Pm4JbMpnULaDSKNkCnGYPYP0fruQIfZ22fOuM3bhxQy/T1NREMpk0Kc4Iayyw8goNuCVbgF2nxIAmd0cXlGDDN+bF4JuamhwHZkS5rKMsFmBn0oBp8GIVMPKteViwgpqaGtcgWK4ltSwWIIKaXRCa3B2lbTpXxitoGV1AlK94ECxXDIB8E4c7VtDXacu3K9/U1KQrQlVV18GI+lZXuaurADibtDEGeLlAOBzW/b+hoUEv77Y9dooDhWypdQXMzMwAMDs7q6diYOFw2ES3SxVFcXQBYwwoxAUEFEVBURSSySQTGx9z7v2//+HMu/fOHuTKE85lcDgW9xNgjGZqtwq0TXeayhr5di5glb1/8PG8k6nZueSdfMhEF+XEp3ZdrcKhEx4KCCxblvuxLEjwjiDj5yZANpMl+9+srQCjmVpN3Dj4QlzAOnjBT2cyyKGQvt8Xe3/rIc2CIjJFfx0uYQlLWELJiEajeTfKdrTFgIq8U7E793M6C/TCli1bHBUnDmhFGWveSHNCRR5IGD9hPxkd1ay0/3uIGZD2vK5Je17XjLTFhoo+kZncHa2k+LKgIgpwOg9YjKh4EJzcHaXtxOINghV/rWi0gkrBa5BucLwXKDSdmprKa9zpPOBuDc5PneDExETZ7+eFuVvPA4qBWEVsUcB5gHbiibv//kD4oNgDGGmLDRVdBdq6uiQrbbGh7ObR2tqqGeNEbW2tie/ln3b3/8aLT7/3/14o+yqQTqdNJ8fNzc2+6lvv/yF3tGV8klNOlF0BsiybTo7LKrvEtwB2KHsMSKfTzMzM6KlfqKqq3wmKM0lx/lcJCyjZn6w+7zeVSnRpr/t/L5TsAlaf95uuWrXK19WW3XWZ21bYilgsJhn5JSvA6vN+02qjZBdoaWnR0uk0sixTTFpfX28r1+lyxnhrBYvABUq1gFu3bvlqT1yWpFIp/XFVKVgUMcAPyv3UruoWAMXf74vyfoKgEbFYTKq6BdTX1xd9vy/qlXIeIJW6jpea2sWAQn27kLfFngoopTLA2rVr88zNGqndcL1tpzNT3PG7oZA3Ai6oiAL8YOern7re7xvpdu8DXu4PVXcZLPV9gd2frI33++I1eO6NQI7v9D6gGPwPKHxBW0UyYFgAAAAASUVORK5CYII="
 };
 window.WIKI_IMAGES = {
-    "images/logos/pmzcity.png":  "images/logos/PMZcity.png",
-    "images/icons/icon-lore.svg":  "images/icons/icon-lore.svg",
-    "images/skins/diamond.png":  "images/skins/Diamond.png",
-    "icon-iceberg.png":  "images/icons/icon-iceberg.png",
-    "images/skins/steve.png":  "images/skins/Steve.png",
-    "Honeyby.png":  "images/banners/Honeyby.png",
-    "images/icons/default-head.svg":  "images/icons/default-head.svg",
-    "icon-memes.svg":  "images/icons/icon-memes.svg",
-    "images/icons/icon-players.svg":  "images/icons/icon-players.svg",
-    "Oliynyk.png":  "images/skins/Oliynyk.png",
-    "images/logos/magicvillage.png":  "images/logos/MagicVillage.png",
-    "images/banners/mudchester.png":  "images/banners/Mudchester.png",
-    "images/skins/liza.png":  "images/skins/Liza.png",
-    "Misha.png":  "images/skins/Misha.png",
-    "Mykyta.png":  "images/skins/Mykyta.png",
-    "Ataman.png":  "images/skins/Ataman.png",
-    "images/skins/kostya.png":  "images/skins/Kostya.png",
-    "icon-lore.svg":  "images/icons/icon-lore.svg",
-    "images/skins/yan.png":  "images/skins/Yan.png",
-    "images/skins/platon.png":  "images/skins/Platon.png",
-    "Alex.png":  "images/skins/Alex.png",
-    "images/banners/prdnr.png":  "images/banners/PRDNR.png",
-    "images/skins/zoryan.png":  "images/skins/Zoryan.png",
-    "Arina.png":  "images/skins/Arina.png",
-    "icon-portal-minecraft.png":  "images/icons/icon-portal-minecraft.png",
-    "images/icons/icon-portal-discord.svg":  "images/icons/icon-portal-discord.svg",
-    "Abama.png":  "images/skins/Abama.png",
-    "images/skins/arina.png":  "images/skins/Arina.png",
-    "images/skins/brokul.png":  "images/skins/Brokul.png",
-    "images/icons/icon-iceberg.png":  "images/icons/icon-iceberg.png",
-    "Liza.png":  "images/skins/Liza.png",
-    "images/icons/icon-memes.svg":  "images/icons/icon-memes.svg",
-    "images/icons/icon-portal-minecraft.png":  "images/icons/icon-portal-minecraft.png",
-    "Mudchester.png":  "images/banners/Mudchester.png",
-    "images/icons/icon-map.svg":  "images/icons/icon-map.svg",
+    "2025-10-05_19.06.00.png":  "images/screenshots/2025-10-05_19.06.00.png",
+    "images/screenshots/2022-12-26_23.47.09.png":  "images/screenshots/2022-12-26_23.47.09.png",
+    "2023-07-06_20.42.11.png":  "images/screenshots/2023-07-06_20.42.11.png",
+    "Pasted image 20251214130703.png":  "images/screenshots/Pasted image 20251214130703.png",
+    "images/screenshots/2022-03-05_12.39.14.png":  "images/screenshots/2022-03-05_12.39.14.png",
+    "2024-08-05_12.05.22.png":  "images/screenshots/2024-08-05_12.05.22.png",
+    "images/screenshots/2022-12-27_00.31.01.png":  "images/screenshots/2022-12-27_00.31.01.png",
+    "images/screenshots/2022-12-27_01.00.55.png":  "images/screenshots/2022-12-27_01.00.55.png",
+    "images/screenshots/2022-05-05_18.07.14.png":  "images/screenshots/2022-05-05_18.07.14.png",
+    "images/screenshots/2023-03-10_20.43.31.png":  "images/screenshots/2023-03-10_20.43.31.png",
+    "images/screenshots/2022-12-27_00.02.47.png":  "images/screenshots/2022-12-27_00.02.47.png",
+    "2022-07-04_22.33.47.png":  "images/screenshots/2022-07-04_22.33.47.png",
+    "images/screenshots/2025-10-18_17.37.24.png":  "images/screenshots/2025-10-18_17.37.24.png",
     "Matvii.png":  "images/skins/Matvii.png",
-    "Brokul.png":  "images/skins/Brokul.png",
-    "images/skins/axolotls.png":  "images/skins/Axolotls.png",
-    "images/skins/alex.png":  "images/skins/Alex.png",
-    "images/skins/valeria.png":  "images/skins/Valeria.png",
-    "2026-01-11_15.56.21.png":  "images/screenshots/2026-01-11_15.56.21.png",
-    "Valeria.png":  "images/skins/Valeria.png",
-    "images/skins/pidima.png":  "images/skins/PiDima.png",
-    "MagicVillage.png":  "images/banners/MagicVillage.png",
+    "images/screenshots/2022-05-21_12.32.00.png":  "images/screenshots/2022-05-21_12.32.00.png",
     "Yan.png":  "images/skins/Yan.png",
-    "images/banners/magicvillage.png":  "images/banners/MagicVillage.png",
-    "icon-locations.png":  "images/icons/icon-locations.png",
-    "icon-portal-discord.svg":  "images/icons/icon-portal-discord.svg",
-    "images/logo.png":  "images/logo.png",
-    "images/screenshots/2026-01-11_15.56.21.png":  "images/screenshots/2026-01-11_15.56.21.png",
-    "PRDNR.png":  "images/banners/PRDNR.png",
-    "Diamond.png":  "images/skins/Diamond.png",
-    "images/skins/oliynyk.png":  "images/skins/Oliynyk.png",
-    "images/skins/enj.png":  "images/skins/Enj.png",
-    "map-frame.png":  "images/icons/map-frame.png",
-    "images/skins/danya.png":  "images/skins/Danya.png",
-    "logo.png":  "images/logo.png",
-    "PiDima.png":  "images/skins/PiDima.png",
-    "Danya.png":  "images/skins/Danya.png",
-    "images/skins/mykyta.png":  "images/skins/Mykyta.png",
-    "Kostya.png":  "images/skins/Kostya.png",
-    "icon-map.svg":  "images/icons/icon-map.svg",
-    "ZoryanFlag.png":  "images/banners/ZoryanFlag.png",
-    "GottLand.png":  "images/banners/GottLand.png",
-    "Steve.png":  "images/skins/Steve.png",
-    "images/icons/icon-characters.svg":  "images/icons/icon-characters.svg",
-    "images/banners/gottland.png":  "images/banners/GottLand.png",
-    "Zoryan.png":  "images/skins/Zoryan.png",
+    "2022-12-27_00.22.01.png":  "images/screenshots/2022-12-27_00.22.01.png",
+    "2022-12-27_00.36.34.png":  "images/screenshots/2022-12-27_00.36.34.png",
+    "2025-03-03_09.15.19.png":  "images/screenshots/2025-03-03_09.15.19.png",
+    "images/screenshots/2023-12-27_22.01.04.png":  "images/screenshots/2023-12-27_22.01.04.png",
+    "images/screenshots/2022-05-10_22.57.35.png":  "images/screenshots/2022-05-10_22.57.35.png",
+    "images/screenshots/2022-08-11_23.26.05.png":  "images/screenshots/2022-08-11_23.26.05.png",
+    "images/screenshots/2024-06-07_14.18.26.png":  "images/screenshots/2024-06-07_14.18.26.png",
+    "images/screenshots/2023-07-03_00.11.56.png":  "images/screenshots/2023-07-03_00.11.56.png",
+    "images/screenshots/2024-07-04_07.38.14.png":  "images/screenshots/2024-07-04_07.38.14.png",
+    "2022-12-27_00.15.41.png":  "images/screenshots/2022-12-27_00.15.41.png",
+    "images/screenshots/2022-08-08_22.40.53.png":  "images/screenshots/2022-08-08_22.40.53.png",
     "images/skins/ataman.png":  "images/skins/Ataman.png",
-    "images/icons/map-frame.png":  "images/icons/map-frame.png",
-    "icon-players.svg":  "images/icons/icon-players.svg",
-    "icon-characters.svg":  "images/icons/icon-characters.svg",
-    "images/icons/icon-locations.png":  "images/icons/icon-locations.png",
-    "PapaSvyn.png":  "images/skins/PapaSvyn.png",
-    "images/skins/abama.png":  "images/skins/Abama.png",
-    "Enj.png":  "images/skins/Enj.png",
-    "Karina.png":  "images/skins/Karina.png",
-    "images/skins/misha.png":  "images/skins/Misha.png",
-    "images/skins/karina.png":  "images/skins/Karina.png",
-    "SeloMiskTypu.png":  "images/banners/SeloMiskTypu.png",
-    "default-head.svg":  "images/icons/default-head.svg",
-    "images/banners/honeyby.png":  "images/banners/Honeyby.png",
-    "HiddenInTheDark.png":  "images/logos/HiddenInTheDark.png",
-    "images/skins/papasvyn.png":  "images/skins/PapaSvyn.png",
-    "images/banners/selomisktypu.png":  "images/banners/SeloMiskTypu.png",
-    "images/skins/matvii.png":  "images/skins/Matvii.png",
-    "PMZcity.png":  "images/logos/PMZcity.png",
-    "images/logos/hiddeninthedark.png":  "images/logos/HiddenInTheDark.png",
+    "images/screenshots/2023-04-28_21.46.01.png":  "images/screenshots/2023-04-28_21.46.01.png",
+    "GottLand.png":  "images/banners/GottLand.png",
+    "images/screenshots/2023-03-10_20.43.44.png":  "images/screenshots/2023-03-10_20.43.44.png",
+    "2022-12-27_00.05.24.png":  "images/screenshots/2022-12-27_00.05.24.png",
+    "2023-04-01_00.11.39.png":  "images/screenshots/2023-04-01_00.11.39.png",
+    "2024-06-07_14.18.18.png":  "images/screenshots/2024-06-07_14.18.18.png",
+    "images/screenshots/2022-12-27_00.42.39.png":  "images/screenshots/2022-12-27_00.42.39.png",
+    "images/screenshots/2022-03-06_22.30.07.png":  "images/screenshots/2022-03-06_22.30.07.png",
+    "images/screenshots/2025-11-30_20.35.52.png":  "images/screenshots/2025-11-30_20.35.52.png",
+    "images/screenshots/2022-12-10_11.03.14.png":  "images/screenshots/2022-12-10_11.03.14.png",
+    "2023-04-28_21.46.01.png":  "images/screenshots/2023-04-28_21.46.01.png",
+    "images/screenshots/2023-08-23_18.53.51.png":  "images/screenshots/2023-08-23_18.53.51.png",
+    "images/skins/diamond.png":  "images/skins/Diamond.png",
     "Platon.png":  "images/skins/Platon.png",
+    "images/screenshots/2024-04-28_10.51.43.png":  "images/screenshots/2024-04-28_10.51.43.png",
+    "2025-08-15_14.18.30.png":  "images/screenshots/2025-08-15_14.18.30.png",
+    "2022-12-26_23.45.03.png":  "images/screenshots/2022-12-26_23.45.03.png",
+    "images/screenshots/2022-12-26_23.42.10.png":  "images/screenshots/2022-12-26_23.42.10.png",
+    "images/screenshots/2022-12-27_00.27.46.png":  "images/screenshots/2022-12-27_00.27.46.png",
+    "2023-05-19_23.23.57.png":  "images/screenshots/2023-05-19_23.23.57.png",
+    "2022-06-21_20.04.24.png":  "images/screenshots/2022-06-21_20.04.24.png",
+    "images/screenshots/2023-03-10_20.44.21.png":  "images/screenshots/2023-03-10_20.44.21.png",
+    "2022-09-04_19.37.41.png":  "images/screenshots/2022-09-04_19.37.41.png",
+    "2022-12-27_00.06.18.png":  "images/screenshots/2022-12-27_00.06.18.png",
+    "images/screenshots/2024-08-05_12.05.22.png":  "images/screenshots/2024-08-05_12.05.22.png",
+    "images/screenshots/2025-11-30_20.35.59.png":  "images/screenshots/2025-11-30_20.35.59.png",
+    "2025-11-30_20.35.45.png":  "images/screenshots/2025-11-30_20.35.45.png",
+    "images/screenshots/2023-07-06_12.24.07.png":  "images/screenshots/2023-07-06_12.24.07.png",
+    "images/screenshots/2026-01-10_00.00.02.png":  "images/screenshots/2026-01-10_00.00.02.png",
+    "2023-03-10_20.43.44.png":  "images/screenshots/2023-03-10_20.43.44.png",
+    "images/screenshots/2021-12-29_12.50.39.png":  "images/screenshots/2021-12-29_12.50.39.png",
+    "images/screenshots/2026-01-11_14.46.00.png":  "images/screenshots/2026-01-11_14.46.00.png",
+    "2025-11-30_20.35.27.png":  "images/screenshots/2025-11-30_20.35.27.png",
+    "images/screenshots/2022-08-07_00.08.58.png":  "images/screenshots/2022-08-07_00.08.58.png",
+    "2025-09-29_20.55.56.png":  "images/screenshots/2025-09-29_20.55.56.png",
+    "2025-12-12_17.47.55.png":  "images/screenshots/2025-12-12_17.47.55.png",
+    "icon-characters.svg":  "images/icons/icon-characters.svg",
+    "2022-12-27_00.17.06.png":  "images/screenshots/2022-12-27_00.17.06.png",
+    "2022-12-27_00.20.41.png":  "images/screenshots/2022-12-27_00.20.41.png",
+    "images/screenshots/2023-04-16_23.38.37.png":  "images/screenshots/2023-04-16_23.38.37.png",
+    "2022-03-06_21.44.58.png":  "images/screenshots/2022-03-06_21.44.58.png",
+    "2023-06-12_21.59.23.png":  "images/screenshots/2023-06-12_21.59.23.png",
+    "2022-12-26_23.42.10.png":  "images/screenshots/2022-12-26_23.42.10.png",
+    "2024-06-23_10.49.08.png":  "images/screenshots/2024-06-23_10.49.08.png",
+    "images/screenshots/2022-04-01_22.30.17.png":  "images/screenshots/2022-04-01_22.30.17.png",
+    "Enj.png":  "images/skins/Enj.png",
+    "2023-01-27_23.04.21.png":  "images/screenshots/2023-01-27_23.04.21.png",
+    "images/screenshots/2022-03-30_22.50.50.png":  "images/screenshots/2022-03-30_22.50.50.png",
+    "images/skins/arina.png":  "images/skins/Arina.png",
+    "2023-07-08_13.38.19.png":  "images/screenshots/2023-07-08_13.38.19.png",
+    "2023-02-12_09.58.25.png":  "images/screenshots/2023-02-12_09.58.25.png",
+    "images/screenshots/2022-12-23_17.44.26.png":  "images/screenshots/2022-12-23_17.44.26.png",
+    "images/screenshots/2023-02-19_00.05.06.png":  "images/screenshots/2023-02-19_00.05.06.png",
+    "2022-06-28_14.22.52.png":  "images/screenshots/2022-06-28_14.22.52.png",
+    "images/screenshots/2021-12-17_23.05.45.png":  "images/screenshots/2021-12-17_23.05.45.png",
+    "2022-09-12_21.14.11.png":  "images/screenshots/2022-09-12_21.14.11.png",
+    "2025-08-11_14.38.06.png":  "images/screenshots/2025-08-11_14.38.06.png",
+    "images/screenshots/2023-03-15_16.58.05.png":  "images/screenshots/2023-03-15_16.58.05.png",
+    "images/screenshots/2024-05-26_18.15.07.png":  "images/screenshots/2024-05-26_18.15.07.png",
+    "images/screenshots/2022-07-26_19.35.04.png":  "images/screenshots/2022-07-26_19.35.04.png",
+    "images/banners/gottland.png":  "images/banners/GottLand.png",
+    "2021-12-18_09.20.19.png":  "images/screenshots/2021-12-18_09.20.19.png",
+    "2025-11-30_20.35.56.png":  "images/screenshots/2025-11-30_20.35.56.png",
+    "2024-05-31_19.29.29.png":  "images/screenshots/2024-05-31_19.29.29.png",
+    "images/screenshots/2024-05-31_19.36.50.png":  "images/screenshots/2024-05-31_19.36.50.png",
+    "images/screenshots/2021-12-17_21.06.15.png":  "images/screenshots/2021-12-17_21.06.15.png",
+    "images/screenshots/2024-10-28_12.27.41.png":  "images/screenshots/2024-10-28_12.27.41.png",
+    "2022-12-26_23.57.09.png":  "images/screenshots/2022-12-26_23.57.09.png",
+    "2023-04-01_00.11.40.png":  "images/screenshots/2023-04-01_00.11.40.png",
+    "images/screenshots/2025-10-04_00.13.44.png":  "images/screenshots/2025-10-04_00.13.44.png",
+    "2025-08-18_15.17.10.png":  "images/screenshots/2025-08-18_15.17.10.png",
+    "Pasted image 20251214165256.png":  "images/screenshots/Pasted image 20251214165256.png",
+    "images/screenshots/2023-04-01_00.11.39.png":  "images/screenshots/2023-04-01_00.11.39.png",
+    "2024-05-26_18.15.07.png":  "images/screenshots/2024-05-26_18.15.07.png",
+    "2021-12-28_11.10.01.png":  "images/screenshots/2021-12-28_11.10.01.png",
+    "images/screenshots/2022-03-04_20.07.01 1.png":  "images/screenshots/2022-03-04_20.07.01 1.png",
+    "2023-03-10_20.44.14.png":  "images/screenshots/2023-03-10_20.44.14.png",
+    "images/screenshots/2022-12-27_00.44.56.png":  "images/screenshots/2022-12-27_00.44.56.png",
+    "2021-09-06_10.56.13.png":  "images/screenshots/2021-09-06_10.56.13.png",
+    "images/screenshots/2022-04-17_18.17.50.png":  "images/screenshots/2022-04-17_18.17.50.png",
+    "images/screenshots/2024-07-04_07.40.10.png":  "images/screenshots/2024-07-04_07.40.10.png",
+    "2023-08-03_16.33.49.png":  "images/screenshots/2023-08-03_16.33.49.png",
+    "2022-12-27_00.59.37.png":  "images/screenshots/2022-12-27_00.59.37.png",
+    "images/screenshots/2025-12-12_17.47.55.png":  "images/screenshots/2025-12-12_17.47.55.png",
+    "images/screenshots/2023-07-06_20.41.14.png":  "images/screenshots/2023-07-06_20.41.14.png",
+    "logo.png":  "images/logo.png",
+    "images/screenshots/2025-12-20_12.08.11.png":  "images/screenshots/2025-12-20_12.08.11.png",
+    "images/screenshots/2022-01-08_13.39.26.png":  "images/screenshots/2022-01-08_13.39.26.png",
+    "images/screenshots/2022-07-29_18.38.27.png":  "images/screenshots/2022-07-29_18.38.27.png",
+    "images/screenshots/2022-12-27_00.33.20.png":  "images/screenshots/2022-12-27_00.33.20.png",
+    "images/screenshots/2022-12-27_00.22.01.png":  "images/screenshots/2022-12-27_00.22.01.png",
+    "images/screenshots/2022-12-26_23.56.29 1.png":  "images/screenshots/2022-12-26_23.56.29 1.png",
+    "images/screenshots/2023-02-12_09.58.25.png":  "images/screenshots/2023-02-12_09.58.25.png",
+    "images/screenshots/2025-08-10_20.09.30.png":  "images/screenshots/2025-08-10_20.09.30.png",
+    "2023-02-19_00.05.06.png":  "images/screenshots/2023-02-19_00.05.06.png",
+    "images/screenshots/2022-12-27_00.59.37.png":  "images/screenshots/2022-12-27_00.59.37.png",
+    "images/screenshots/2022-07-29_18.39.23.png":  "images/screenshots/2022-07-29_18.39.23.png",
+    "images/skins/pidima.png":  "images/skins/PiDima.png",
+    "2023-05-22_16.12.21.png":  "images/screenshots/2023-05-22_16.12.21.png",
+    "2022-12-26_23.53.26.png":  "images/screenshots/2022-12-26_23.53.26.png",
+    "images/screenshots/2022-12-10_11.02.38.png":  "images/screenshots/2022-12-10_11.02.38.png",
+    "images/banners/honeyby.png":  "images/banners/Honeyby.png",
+    "images/screenshots/2022-07-29_18.47.22.png":  "images/screenshots/2022-07-29_18.47.22.png",
+    "images/skins/zoryan.png":  "images/skins/Zoryan.png",
+    "2022-07-15_11.04.19.png":  "images/screenshots/2022-07-15_11.04.19.png",
+    "2024-05-31_19.38.10.png":  "images/screenshots/2024-05-31_19.38.10.png",
+    "images/screenshots/2022-12-27_00.35.33.png":  "images/screenshots/2022-12-27_00.35.33.png",
+    "2025-11-30_20.35.48.png":  "images/screenshots/2025-11-30_20.35.48.png",
+    "images/screenshots/2023-08-03_16.33.49.png":  "images/screenshots/2023-08-03_16.33.49.png",
+    "images/screenshots/2022-06-05_15.04.32.png":  "images/screenshots/2022-06-05_15.04.32.png",
+    "images/screenshots/2022-03-04_20.07.01.png":  "images/screenshots/2022-03-04_20.07.01.png",
+    "Honeyby.png":  "images/banners/Honeyby.png",
+    "images/screenshots/pasted image 20251214121957.png":  "images/screenshots/Pasted image 20251214121957.png",
+    "images/screenshots/2022-12-27_00.30.18.png":  "images/screenshots/2022-12-27_00.30.18.png",
+    "images/screenshots/2022-05-18_23.40.12.png":  "images/screenshots/2022-05-18_23.40.12.png",
+    "images/screenshots/2021-12-28_14.21.35.png":  "images/screenshots/2021-12-28_14.21.35.png",
+    "2024-08-21_18.54.19.png":  "images/screenshots/2024-08-21_18.54.19.png",
+    "images/screenshots/2025-10-25_22.54.39.png":  "images/screenshots/2025-10-25_22.54.39.png",
+    "2022-12-26_23.56.29 1.png":  "images/screenshots/2022-12-26_23.56.29 1.png",
+    "2025-11-30_20.35.42.png":  "images/screenshots/2025-11-30_20.35.42.png",
+    "images/screenshots/2026-01-09_18.25.35.png":  "images/screenshots/2026-01-09_18.25.35.png",
+    "images/screenshots/2023-01-27_23.04.21.png":  "images/screenshots/2023-01-27_23.04.21.png",
+    "images/screenshots/2025-09-29_20.55.56.png":  "images/screenshots/2025-09-29_20.55.56.png",
+    "2022-12-10_11.03.14.png":  "images/screenshots/2022-12-10_11.03.14.png",
+    "images/screenshots/2023-07-31_16.33.32.png":  "images/screenshots/2023-07-31_16.33.32.png",
+    "2022-12-27_00.14.16.png":  "images/screenshots/2022-12-27_00.14.16.png",
+    "images/screenshots/2022-08-17_16.25.24.png":  "images/screenshots/2022-08-17_16.25.24.png",
+    "images/skins/enj.png":  "images/skins/Enj.png",
+    "images/banners/magicvillage.png":  "images/banners/MagicVillage.png",
+    "2022-12-27_00.09.49.png":  "images/screenshots/2022-12-27_00.09.49.png",
+    "2022-12-27_00.28.57.png":  "images/screenshots/2022-12-27_00.28.57.png",
+    "2025-11-30_20.35.52.png":  "images/screenshots/2025-11-30_20.35.52.png",
+    "2022-07-26_19.35.04.png":  "images/screenshots/2022-07-26_19.35.04.png",
+    "2024-07-04_07.38.14.png":  "images/screenshots/2024-07-04_07.38.14.png",
+    "images/screenshots/2023-05-29_20.44.51.png":  "images/screenshots/2023-05-29_20.44.51.png",
+    "images/screenshots/2022-03-05_13.33.02.png":  "images/screenshots/2022-03-05_13.33.02.png",
+    "images/screenshots/2023-07-08_13.38.21.png":  "images/screenshots/2023-07-08_13.38.21.png",
+    "2024-10-28_13.35.44.png":  "images/screenshots/2024-10-28_13.35.44.png",
+    "images/screenshots/2021-09-06_10.56.13.png":  "images/screenshots/2021-09-06_10.56.13.png",
+    "2022-04-01_22.30.17.png":  "images/screenshots/2022-04-01_22.30.17.png",
+    "Abama.png":  "images/skins/Abama.png",
+    "images/screenshots/2021-12-17_22.01.32.png":  "images/screenshots/2021-12-17_22.01.32.png",
+    "images/screenshots/2024-07-04_16.14.10.png":  "images/screenshots/2024-07-04_16.14.10.png",
+    "images/icons/icon-iceberg.png":  "images/icons/icon-iceberg.png",
+    "2021-09-06_13.20.24.png":  "images/screenshots/2021-09-06_13.20.24.png",
+    "images/screenshots/2022-03-06_21.44.58.png":  "images/screenshots/2022-03-06_21.44.58.png",
+    "images/screenshots/2022-12-27_00.42.25.png":  "images/screenshots/2022-12-27_00.42.25.png",
+    "2025-12-21_14.45.07.png":  "images/screenshots/2025-12-21_14.45.07.png",
+    "images/icons/icon-memes.svg":  "images/icons/icon-memes.svg",
+    "2022-06-29_22.05.01.png":  "images/screenshots/2022-06-29_22.05.01.png",
+    "images/screenshots/2022-07-17_21.30.47.png":  "images/screenshots/2022-07-17_21.30.47.png",
+    "images/screenshots/2024-05-31_19.37.17.png":  "images/screenshots/2024-05-31_19.37.17.png",
+    "2023-03-10_20.43.31.png":  "images/screenshots/2023-03-10_20.43.31.png",
+    "2024-05-31_19.36.50.png":  "images/screenshots/2024-05-31_19.36.50.png",
+    "images/screenshots/2023-02-17_18.37.58 1.png":  "images/screenshots/2023-02-17_18.37.58 1.png",
+    "images/screenshots/2025-08-18_15.17.10.png":  "images/screenshots/2025-08-18_15.17.10.png",
+    "images/screenshots/2022-07-26_19.36.51.png":  "images/screenshots/2022-07-26_19.36.51.png",
+    "images/screenshots/2022-06-18_11.51.38.png":  "images/screenshots/2022-06-18_11.51.38.png",
+    "2022-07-29_18.39.23.png":  "images/screenshots/2022-07-29_18.39.23.png",
+    "images/icons/default-head.svg":  "images/icons/default-head.svg",
+    "2022-03-04_20.07.01.png":  "images/screenshots/2022-03-04_20.07.01.png",
+    "2021-09-06_10.37.53.png":  "images/screenshots/2021-09-06_10.37.53.png",
+    "images/screenshots/2022-12-26_23.50.46.png":  "images/screenshots/2022-12-26_23.50.46.png",
+    "2025-11-30_20.33.33.png":  "images/screenshots/2025-11-30_20.33.33.png",
+    "images/logos/pmzcity.png":  "images/logos/PMZcity.png",
+    "images/screenshots/2022-12-27_00.12.51.png":  "images/screenshots/2022-12-27_00.12.51.png",
+    "images/screenshots/2024-06-21_19.09.02.png":  "images/screenshots/2024-06-21_19.09.02.png",
+    "2023-07-06_12.24.07.png":  "images/screenshots/2023-07-06_12.24.07.png",
+    "images/screenshots/2025-12-18_23.04.21.png":  "images/screenshots/2025-12-18_23.04.21.png",
+    "2022-12-27_00.27.46.png":  "images/screenshots/2022-12-27_00.27.46.png",
+    "2022-12-27_00.16.16.png":  "images/screenshots/2022-12-27_00.16.16.png",
+    "images/skins/alex.png":  "images/skins/Alex.png",
+    "images/screenshots/2023-03-11_15.36.57.png":  "images/screenshots/2023-03-11_15.36.57.png",
+    "images/screenshots/2022-08-04_22.18.27.png":  "images/screenshots/2022-08-04_22.18.27.png",
+    "Brokul.png":  "images/skins/Brokul.png",
+    "2022-07-28_13.12.50.png":  "images/screenshots/2022-07-28_13.12.50.png",
+    "icon-locations.png":  "images/icons/icon-locations.png",
+    "2022-07-13_13.46.25.png":  "images/screenshots/2022-07-13_13.46.25.png",
+    "2024-05-26_18.13.07.png":  "images/screenshots/2024-05-26_18.13.07.png",
+    "2022-07-29_18.47.22.png":  "images/screenshots/2022-07-29_18.47.22.png",
+    "2022-12-26_23.40.26.png":  "images/screenshots/2022-12-26_23.40.26.png",
+    "images/screenshots/2023-03-10_19.13.59.png":  "images/screenshots/2023-03-10_19.13.59.png",
+    "images/screenshots/2022-06-21_20.04.24.png":  "images/screenshots/2022-06-21_20.04.24.png",
+    "images/screenshots/2022-07-15_11.04.19.png":  "images/screenshots/2022-07-15_11.04.19.png",
+    "images/banners/zoryanflag.png":  "images/banners/ZoryanFlag.png",
+    "2022-12-27_00.44.56.png":  "images/screenshots/2022-12-27_00.44.56.png",
+    "images/screenshots/2026-01-13_00.06.08.png":  "images/screenshots/2026-01-13_00.06.08.png",
+    "2025-12-18_23.04.21.png":  "images/screenshots/2025-12-18_23.04.21.png",
+    "images/screenshots/2025-11-30_20.35.50.png":  "images/screenshots/2025-11-30_20.35.50.png",
+    "images/screenshots/2022-06-20_15.30.38.png":  "images/screenshots/2022-06-20_15.30.38.png",
+    "map-frame.png":  "images/icons/map-frame.png",
+    "images/screenshots/2022-08-01_12.56.45.png":  "images/screenshots/2022-08-01_12.56.45.png",
+    "2023-08-23_18.53.51.png":  "images/screenshots/2023-08-23_18.53.51.png",
+    "images/screenshots/2022-08-22_23.11.36.png":  "images/screenshots/2022-08-22_23.11.36.png",
+    "2023-02-17_18.37.58 1.png":  "images/screenshots/2023-02-17_18.37.58 1.png",
+    "images/screenshots/2022-09-12_21.14.11.png":  "images/screenshots/2022-09-12_21.14.11.png",
+    "images/screenshots/2025-12-16_21.59.08.png":  "images/screenshots/2025-12-16_21.59.08.png",
+    "images/screenshots/2022-12-27_00.24.27.png":  "images/screenshots/2022-12-27_00.24.27.png",
+    "2022-12-27_00.37.11.png":  "images/screenshots/2022-12-27_00.37.11.png",
+    "images/screenshots/2022-07-11_16.01.55.png":  "images/screenshots/2022-07-11_16.01.55.png",
+    "2021-12-17_21.06.15.png":  "images/screenshots/2021-12-17_21.06.15.png",
+    "Pasted image 20251214182110.png":  "images/screenshots/Pasted image 20251214182110.png",
+    "2022-12-27_00.30.18.png":  "images/screenshots/2022-12-27_00.30.18.png",
+    "2022-08-22_23.11.36.png":  "images/screenshots/2022-08-22_23.11.36.png",
+    "images/screenshots/2023-02-21_12.58.54.png":  "images/screenshots/2023-02-21_12.58.54.png",
+    "2021-12-18_09.31.43.png":  "images/screenshots/2021-12-18_09.31.43.png",
+    "images/screenshots/2022-08-09_22.53.53.png":  "images/screenshots/2022-08-09_22.53.53.png",
+    "2022-12-26_23.47.09.png":  "images/screenshots/2022-12-26_23.47.09.png",
+    "images/screenshots/2022-07-27_18.16.03.png":  "images/screenshots/2022-07-27_18.16.03.png",
+    "images/screenshots/2022-07-31_19.59.32.png":  "images/screenshots/2022-07-31_19.59.32.png",
+    "2022-06-05_15.04.32.png":  "images/screenshots/2022-06-05_15.04.32.png",
+    "2022-12-27_00.42.25.png":  "images/screenshots/2022-12-27_00.42.25.png",
+    "images/screenshots/2023-11-25_17.49.48.png":  "images/screenshots/2023-11-25_17.49.48.png",
+    "images/screenshots/2024-05-31_19.31.56.png":  "images/screenshots/2024-05-31_19.31.56.png",
+    "2021-12-28_14.21.35.png":  "images/screenshots/2021-12-28_14.21.35.png",
+    "2022-08-08_22.40.53.png":  "images/screenshots/2022-08-08_22.40.53.png",
+    "2022-12-27_00.18.59.png":  "images/screenshots/2022-12-27_00.18.59.png",
+    "images/screenshots/2025-10-04_23.09.50.png":  "images/screenshots/2025-10-04_23.09.50.png",
+    "2023-02-21_12.58.54.png":  "images/screenshots/2023-02-21_12.58.54.png",
+    "images/screenshots/2022-12-26_23.57.09 1.png":  "images/screenshots/2022-12-26_23.57.09 1.png",
+    "2022-12-10_11.02.38.png":  "images/screenshots/2022-12-10_11.02.38.png",
+    "2023-04-16_23.38.37.png":  "images/screenshots/2023-04-16_23.38.37.png",
+    "2025-12-18_21.11.04.png":  "images/screenshots/2025-12-18_21.11.04.png",
+    "images/screenshots/2022-12-26_23.51.37.png":  "images/screenshots/2022-12-26_23.51.37.png",
+    "2023-07-06_20.41.14.png":  "images/screenshots/2023-07-06_20.41.14.png",
+    "images/screenshots/2021-12-29_12.29.13.png":  "images/screenshots/2021-12-29_12.29.13.png",
+    "images/screenshots/2021-12-18_09.20.19.png":  "images/screenshots/2021-12-18_09.20.19.png",
+    "2022-06-18_11.51.38.png":  "images/screenshots/2022-06-18_11.51.38.png",
+    "images/screenshots/2023-06-10_15.27.13.png":  "images/screenshots/2023-06-10_15.27.13.png",
+    "images/screenshots/2025-11-30_20.36.02.png":  "images/screenshots/2025-11-30_20.36.02.png",
+    "images/screenshots/2022-08-23_11.00.51.png":  "images/screenshots/2022-08-23_11.00.51.png",
+    "HiddenInTheDark.png":  "images/logos/HiddenInTheDark.png",
+    "icon-portal-minecraft.png":  "images/icons/icon-portal-minecraft.png",
+    "images/banners/selomisktypu.png":  "images/banners/SeloMiskTypu.png",
+    "images/screenshots/2022-12-26_23.56.29.png":  "images/screenshots/2022-12-26_23.56.29.png",
+    "images/screenshots/pasted image 20251214130703.png":  "images/screenshots/Pasted image 20251214130703.png",
+    "Ataman.png":  "images/skins/Ataman.png",
+    "images/screenshots/2024-11-02_22.23.34.png":  "images/screenshots/2024-11-02_22.23.34.png",
+    "2022-12-10_11.02.13.png":  "images/screenshots/2022-12-10_11.02.13.png",
+    "images/screenshots/2022-12-27_00.15.41.png":  "images/screenshots/2022-12-27_00.15.41.png",
+    "2022-12-27_00.14.54.png":  "images/screenshots/2022-12-27_00.14.54.png",
+    "images/screenshots/2023-03-30_12.21.42.png":  "images/screenshots/2023-03-30_12.21.42.png",
+    "2022-12-27_00.32.30.png":  "images/screenshots/2022-12-27_00.32.30.png",
+    "images/screenshots/2024-05-31_19.51.37.png":  "images/screenshots/2024-05-31_19.51.37.png",
+    "images/screenshots/2023-04-01_00.11.40.png":  "images/screenshots/2023-04-01_00.11.40.png",
+    "images/screenshots/2022-12-27_00.26.07 1.png":  "images/screenshots/2022-12-27_00.26.07 1.png",
+    "2024-08-22_17.03.58.png":  "images/screenshots/2024-08-22_17.03.58.png",
+    "images/screenshots/2022-12-27_00.17.06.png":  "images/screenshots/2022-12-27_00.17.06.png",
+    "2023-04-12_09.34.06.png":  "images/screenshots/2023-04-12_09.34.06.png",
+    "images/screenshots/2022-05-05_17.57.57.png":  "images/screenshots/2022-05-05_17.57.57.png",
+    "images/screenshots/2022-07-26_19.36.36.png":  "images/screenshots/2022-07-26_19.36.36.png",
+    "2024-06-22_21.26.55.png":  "images/screenshots/2024-06-22_21.26.55.png",
+    "2023-03-31_23.07.05.png":  "images/screenshots/2023-03-31_23.07.05.png",
+    "images/screenshots/2022-08-07_11.21.42.png":  "images/screenshots/2022-08-07_11.21.42.png",
+    "2022-12-27_00.26.07 1.png":  "images/screenshots/2022-12-27_00.26.07 1.png",
+    "images/screenshots/2022-03-05_13.33.04.png":  "images/screenshots/2022-03-05_13.33.04.png",
+    "images/logos/hiddeninthedark.png":  "images/logos/HiddenInTheDark.png",
+    "images/screenshots/2025-12-05_15.03.35.png":  "images/screenshots/2025-12-05_15.03.35.png",
+    "images/skins/brokul.png":  "images/skins/Brokul.png",
+    "images/screenshots/2021-09-18_17.06.03.png":  "images/screenshots/2021-09-18_17.06.03.png",
+    "images/screenshots/2022-12-27_00.32.30.png":  "images/screenshots/2022-12-27_00.32.30.png",
+    "images/screenshots/2025-11-30_20.35.30.png":  "images/screenshots/2025-11-30_20.35.30.png",
+    "images/screenshots/2022-09-04_19.37.41.png":  "images/screenshots/2022-09-04_19.37.41.png",
+    "2022-12-27_00.10.40.png":  "images/screenshots/2022-12-27_00.10.40.png",
+    "2022-07-26_19.34.21.png":  "images/screenshots/2022-07-26_19.34.21.png",
+    "images/screenshots/2021-12-13_16.38.47.png":  "images/screenshots/2021-12-13_16.38.47.png",
+    "images/skins/oliynyk.png":  "images/skins/Oliynyk.png",
+    "Mudchester.png":  "images/banners/Mudchester.png",
+    "images/screenshots/2022-12-27_00.04.29.png":  "images/screenshots/2022-12-27_00.04.29.png",
+    "2021-09-18_20.54.50.png":  "images/screenshots/2021-09-18_20.54.50.png",
+    "images/screenshots/2021-12-31_18.04.04.png":  "images/screenshots/2021-12-31_18.04.04.png",
+    "2022-03-07_09.41.16.png":  "images/screenshots/2022-03-07_09.41.16.png",
+    "images/screenshots/2022-08-29_17.27.53.png":  "images/screenshots/2022-08-29_17.27.53.png",
+    "images/screenshots/2022-12-10_11.00.22.png":  "images/screenshots/2022-12-10_11.00.22.png",
+    "2025-12-03_23.26.10.png":  "images/screenshots/2025-12-03_23.26.10.png",
+    "2026-01-11_14.46.06.png":  "images/screenshots/2026-01-11_14.46.06.png",
+    "images/screenshots/2022-12-27_00.44.45.png":  "images/screenshots/2022-12-27_00.44.45.png",
+    "2022-03-06_21.44.47.png":  "images/screenshots/2022-03-06_21.44.47.png",
+    "images/screenshots/2025-11-30_20.16.53.png":  "images/screenshots/2025-11-30_20.16.53.png",
+    "images/screenshots/pasted image 20251214175824.png":  "images/screenshots/Pasted image 20251214175824.png",
+    "2023-03-30_12.21.42.png":  "images/screenshots/2023-03-30_12.21.42.png",
+    "images/screenshots/2022-09-25_13.29.47.png":  "images/screenshots/2022-09-25_13.29.47.png",
+    "2024-05-31_19.29.12.png":  "images/screenshots/2024-05-31_19.29.12.png",
+    "images/screenshots/2024-04-28_13.50.26.png":  "images/screenshots/2024-04-28_13.50.26.png",
+    "2025-12-05_15.03.35.png":  "images/screenshots/2025-12-05_15.03.35.png",
+    "2022-04-17_18.17.50.png":  "images/screenshots/2022-04-17_18.17.50.png",
+    "SeloMiskTypu.png":  "images/banners/SeloMiskTypu.png",
+    "images/screenshots/2022-09-04_12.34.09.png":  "images/screenshots/2022-09-04_12.34.09.png",
+    "2021-12-29_12.29.13.png":  "images/screenshots/2021-12-29_12.29.13.png",
+    "images/screenshots/2022-03-07_10.05.40.png":  "images/screenshots/2022-03-07_10.05.40.png",
+    "images/screenshots/2024-06-07_14.18.18.png":  "images/screenshots/2024-06-07_14.18.18.png",
+    "2025-10-18_17.37.24.png":  "images/screenshots/2025-10-18_17.37.24.png",
+    "images/screenshots/2026-01-11_15.56.21.png":  "images/screenshots/2026-01-11_15.56.21.png",
+    "2024-05-31_19.30.09.png":  "images/screenshots/2024-05-31_19.30.09.png",
+    "images/icons/map-frame.png":  "images/icons/map-frame.png",
+    "2021-09-18_19.06.42.png":  "images/screenshots/2021-09-18_19.06.42.png",
+    "images/screenshots/2022-12-27_00.15.08.png":  "images/screenshots/2022-12-27_00.15.08.png",
+    "images/screenshots/2025-12-24_23.46.11.png":  "images/screenshots/2025-12-24_23.46.11.png",
+    "2022-07-17_21.30.47.png":  "images/screenshots/2022-07-17_21.30.47.png",
+    "2024-05-31_19.37.01.png":  "images/screenshots/2024-05-31_19.37.01.png",
+    "images/screenshots/2022-12-27_00.12.10.png":  "images/screenshots/2022-12-27_00.12.10.png",
+    "images/screenshots/2022-06-29_22.05.01.png":  "images/screenshots/2022-06-29_22.05.01.png",
+    "images/screenshots/2024-05-26_18.13.07.png":  "images/screenshots/2024-05-26_18.13.07.png",
+    "2025-11-30_20.35.54.png":  "images/screenshots/2025-11-30_20.35.54.png",
+    "images/screenshots/2023-06-10_15.25.29.png":  "images/screenshots/2023-06-10_15.25.29.png",
+    "images/screenshots/2023-04-12_09.34.06.png":  "images/screenshots/2023-04-12_09.34.06.png",
+    "images/screenshots/2024-09-21_22.35.45.png":  "images/screenshots/2024-09-21_22.35.45.png",
+    "mc-book.png":  "images/icons/mc-book.png",
+    "2025-12-22_23.49.29.png":  "images/screenshots/2025-12-22_23.49.29.png",
+    "Danya.png":  "images/skins/Danya.png",
+    "images/screenshots/2022-07-13_13.46.25.png":  "images/screenshots/2022-07-13_13.46.25.png",
+    "2024-09-21_22.35.45.png":  "images/screenshots/2024-09-21_22.35.45.png",
+    "images/screenshots/2022-12-27_00.14.54.png":  "images/screenshots/2022-12-27_00.14.54.png",
+    "images/screenshots/2023-03-10_22.08.18.png":  "images/screenshots/2023-03-10_22.08.18.png",
+    "2024-05-31_19.31.56.png":  "images/screenshots/2024-05-31_19.31.56.png",
+    "2025-08-10_20.09.31.png":  "images/screenshots/2025-08-10_20.09.31.png",
+    "2022-12-27_00.33.20.png":  "images/screenshots/2022-12-27_00.33.20.png",
+    "images/screenshots/2024-09-21_22.33.34.png":  "images/screenshots/2024-09-21_22.33.34.png",
+    "images/screenshots/2024-06-23_10.49.08.png":  "images/screenshots/2024-06-23_10.49.08.png",
+    "2021-09-06_13.20.24 1.png":  "images/screenshots/2021-09-06_13.20.24 1.png",
+    "images/screenshots/2024-05-31_19.29.29.png":  "images/screenshots/2024-05-31_19.29.29.png",
+    "2025-12-16_21.59.08.png":  "images/screenshots/2025-12-16_21.59.08.png",
+    "images/screenshots/2022-05-05_21.30.09.png":  "images/screenshots/2022-05-05_21.30.09.png",
+    "2025-11-30_20.36.02.png":  "images/screenshots/2025-11-30_20.36.02.png",
+    "2024-06-21_19.09.02.png":  "images/screenshots/2024-06-21_19.09.02.png",
+    "images/screenshots/2022-12-26_23.57.40 1.png":  "images/screenshots/2022-12-26_23.57.40 1.png",
+    "images/screenshots/2022-03-07_09.41.16.png":  "images/screenshots/2022-03-07_09.41.16.png",
+    "images/screenshots/2025-10-31_21.54.16.png":  "images/screenshots/2025-10-31_21.54.16.png",
+    "2022-12-27_00.09.19.png":  "images/screenshots/2022-12-27_00.09.19.png",
+    "images/logos/magicvillage.png":  "images/logos/MagicVillage.png",
+    "images/screenshots/2025-08-11_14.38.06.png":  "images/screenshots/2025-08-11_14.38.06.png",
+    "images/screenshots/2025-11-30_20.35.43.png":  "images/screenshots/2025-11-30_20.35.43.png",
+    "2023-03-10_22.08.18.png":  "images/screenshots/2023-03-10_22.08.18.png",
+    "2024-10-28_12.27.41.png":  "images/screenshots/2024-10-28_12.27.41.png",
+    "2022-12-27_00.35.33.png":  "images/screenshots/2022-12-27_00.35.33.png",
+    "images/screenshots/2023-06-12_17.47.25.png":  "images/screenshots/2023-06-12_17.47.25.png",
+    "images/screenshots/2023-03-10_20.43.38.png":  "images/screenshots/2023-03-10_20.43.38.png",
+    "2022-05-05_21.30.09.png":  "images/screenshots/2022-05-05_21.30.09.png",
+    "2025-12-15_20.50.26.png":  "images/screenshots/2025-12-15_20.50.26.png",
+    "2022-12-10_11.00.22.png":  "images/screenshots/2022-12-10_11.00.22.png",
+    "icon-players.svg":  "images/icons/icon-players.svg",
+    "images/skins/danya.png":  "images/skins/Danya.png",
+    "2022-10-19_10.47.35.png":  "images/screenshots/2022-10-19_10.47.35.png",
+    "images/screenshots/2022-06-19_00.44.20.png":  "images/screenshots/2022-06-19_00.44.20.png",
+    "2022-12-27_00.26.07.png":  "images/screenshots/2022-12-27_00.26.07.png",
+    "images/screenshots/2022-12-27_01.00.22.png":  "images/screenshots/2022-12-27_01.00.22.png",
+    "2021-09-10_20.32.42.png":  "images/screenshots/2021-09-10_20.32.42.png",
+    "2022-12-27_00.43.46.png":  "images/screenshots/2022-12-27_00.43.46.png",
+    "images/screenshots/2024-08-03_12.22.58.png":  "images/screenshots/2024-08-03_12.22.58.png",
+    "images/screenshots/2022-09-12_20.06.30.png":  "images/screenshots/2022-09-12_20.06.30.png",
+    "2022-12-27_00.31.28 1.png":  "images/screenshots/2022-12-27_00.31.28 1.png",
+    "images/screenshots/2022-12-27_00.06.18.png":  "images/screenshots/2022-12-27_00.06.18.png",
+    "2025-09-17_22.38.32.png":  "images/screenshots/2025-09-17_22.38.32.png",
+    "2023-03-10_22.06.47.png":  "images/screenshots/2023-03-10_22.06.47.png",
+    "2025-12-24_23.46.11.png":  "images/screenshots/2025-12-24_23.46.11.png",
+    "2023-07-31_16.33.32.png":  "images/screenshots/2023-07-31_16.33.32.png",
+    "images/banners/prdnr.png":  "images/banners/PRDNR.png",
+    "2024-04-28_10.51.43.png":  "images/screenshots/2024-04-28_10.51.43.png",
+    "2023-11-25_17.49.48.png":  "images/screenshots/2023-11-25_17.49.48.png",
+    "images/icons/icon-lore.svg":  "images/icons/icon-lore.svg",
+    "images/screenshots/2023-03-10_20.44.14.png":  "images/screenshots/2023-03-10_20.44.14.png",
+    "2022-12-27_00.03.47.png":  "images/screenshots/2022-12-27_00.03.47.png",
+    "2023-08-10_18.09.11.png":  "images/screenshots/2023-08-10_18.09.11.png",
+    "images/screenshots/2024-06-22_21.26.55.png":  "images/screenshots/2024-06-22_21.26.55.png",
+    "2022-06-19_00.45.22.png":  "images/screenshots/2022-06-19_00.45.22.png",
+    "images/screenshots/2025-12-03_23.26.10.png":  "images/screenshots/2025-12-03_23.26.10.png",
+    "images/screenshots/2022-12-26_23.55.59.png":  "images/screenshots/2022-12-26_23.55.59.png",
+    "images/screenshots/2022-12-27_00.05.24.png":  "images/screenshots/2022-12-27_00.05.24.png",
+    "2022-12-27_00.17.16.png":  "images/screenshots/2022-12-27_00.17.16.png",
+    "2023-03-10_20.43.20.png":  "images/screenshots/2023-03-10_20.43.20.png",
+    "images/screenshots/2022-12-26_23.45.03.png":  "images/screenshots/2022-12-26_23.45.03.png",
+    "2022-12-26_23.50.46.png":  "images/screenshots/2022-12-26_23.50.46.png",
+    "2025-11-30_20.35.29.png":  "images/screenshots/2025-11-30_20.35.29.png",
+    "images/screenshots/2024-05-31_19.27.13.png":  "images/screenshots/2024-05-31_19.27.13.png",
+    "Pasted image 20251214121957.png":  "images/screenshots/Pasted image 20251214121957.png",
+    "2022-03-05_12.39.14.png":  "images/screenshots/2022-03-05_12.39.14.png",
+    "images/screenshots/2023-06-08_23.13.53.png":  "images/screenshots/2023-06-08_23.13.53.png",
+    "images/screenshots/2023-06-08_22.08.56.png":  "images/screenshots/2023-06-08_22.08.56.png",
+    "2021-12-13_16.38.47.png":  "images/screenshots/2021-12-13_16.38.47.png",
+    "images/screenshots/2025-12-21_14.45.07.png":  "images/screenshots/2025-12-21_14.45.07.png",
+    "images/screenshots/2022-12-27_00.26.07.png":  "images/screenshots/2022-12-27_00.26.07.png",
+    "images/screenshots/2025-11-30_20.35.53.png":  "images/screenshots/2025-11-30_20.35.53.png",
+    "images/screenshots/2021-09-18_20.54.50.png":  "images/screenshots/2021-09-18_20.54.50.png",
+    "2022-12-27_00.31.28.png":  "images/screenshots/2022-12-27_00.31.28.png",
+    "images/screenshots/2023-06-23_21.40.03.png":  "images/screenshots/2023-06-23_21.40.03.png",
+    "2024-08-05_13.38.57.png":  "images/screenshots/2024-08-05_13.38.57.png",
+    "images/screenshots/2026-01-11_15.56.15.png":  "images/screenshots/2026-01-11_15.56.15.png",
+    "2021-12-29_12.50.39.png":  "images/screenshots/2021-12-29_12.50.39.png",
+    "images/icons/icon-map.svg":  "images/icons/icon-map.svg",
+    "2024-05-31_19.51.37.png":  "images/screenshots/2024-05-31_19.51.37.png",
+    "2022-09-25_13.29.47.png":  "images/screenshots/2022-09-25_13.29.47.png",
+    "Steve.png":  "images/skins/Steve.png",
+    "2022-12-27_00.02.47.png":  "images/screenshots/2022-12-27_00.02.47.png",
+    "2025-12-15_22.52.11.png":  "images/screenshots/2025-12-15_22.52.11.png",
+    "images/screenshots/2021-09-10_20.32.42.png":  "images/screenshots/2021-09-10_20.32.42.png",
+    "Mykyta.png":  "images/skins/Mykyta.png",
+    "images/screenshots/2022-07-28_13.12.50.png":  "images/screenshots/2022-07-28_13.12.50.png",
+    "2025-10-04_22.57.06.png":  "images/screenshots/2025-10-04_22.57.06.png",
+    "2023-07-08_13.38.21.png":  "images/screenshots/2023-07-08_13.38.21.png",
+    "images/screenshots/2022-12-10_11.04.49.png":  "images/screenshots/2022-12-10_11.04.49.png",
+    "2022-05-10_22.57.35.png":  "images/screenshots/2022-05-10_22.57.35.png",
+    "2026-01-13_00.06.08.png":  "images/screenshots/2026-01-13_00.06.08.png",
+    "images/screenshots/2022-12-27_00.28.57.png":  "images/screenshots/2022-12-27_00.28.57.png",
+    "images/screenshots/2023-02-17_18.37.58.png":  "images/screenshots/2023-02-17_18.37.58.png",
+    "2023-06-10_15.27.13.png":  "images/screenshots/2023-06-10_15.27.13.png",
+    "2026-01-11_15.56.21.png":  "images/screenshots/2026-01-11_15.56.21.png",
+    "2022-05-03_23.39.49.png":  "images/screenshots/2022-05-03_23.39.49.png",
+    "2022-12-26_23.57.40.png":  "images/screenshots/2022-12-26_23.57.40.png",
+    "2024-05-31_19.28.54.png":  "images/screenshots/2024-05-31_19.28.54.png",
+    "MagicVillage.png":  "images/banners/MagicVillage.png",
+    "2022-06-27_23.40.16.png":  "images/screenshots/2022-06-27_23.40.16.png",
+    "2021-12-28_14.21.35 1.png":  "images/screenshots/2021-12-28_14.21.35 1.png",
+    "2022-12-27_00.19.50.png":  "images/screenshots/2022-12-27_00.19.50.png",
+    "2023-03-10_22.06.32.png":  "images/screenshots/2023-03-10_22.06.32.png",
+    "images/screenshots/2023-03-10_20.43.20.png":  "images/screenshots/2023-03-10_20.43.20.png",
+    "2024-06-07_14.18.29.png":  "images/screenshots/2024-06-07_14.18.29.png",
+    "2021-12-17_20.15.00.png":  "images/screenshots/2021-12-17_20.15.00.png",
+    "images/screenshots/2022-12-27_00.24.51.png":  "images/screenshots/2022-12-27_00.24.51.png",
+    "2022-06-05_21.57.22.png":  "images/screenshots/2022-06-05_21.57.22.png",
+    "2022-12-26_23.39.51.png":  "images/screenshots/2022-12-26_23.39.51.png",
+    "images/screenshots/2023-11-25_17.43.46.png":  "images/screenshots/2023-11-25_17.43.46.png",
+    "images/screenshots/2024-08-21_18.54.19.png":  "images/screenshots/2024-08-21_18.54.19.png",
+    "2026-01-11_15.56.15.png":  "images/screenshots/2026-01-11_15.56.15.png",
+    "images/screenshots/2023-06-29_20.39.15.png":  "images/screenshots/2023-06-29_20.39.15.png",
+    "2022-12-27_00.31.01.png":  "images/screenshots/2022-12-27_00.31.01.png",
+    "2025-10-25_22.54.39.png":  "images/screenshots/2025-10-25_22.54.39.png",
+    "images/screenshots/2022-12-27_00.09.49.png":  "images/screenshots/2022-12-27_00.09.49.png",
+    "images/screenshots/2022-07-12_21.05.40.png":  "images/screenshots/2022-07-12_21.05.40.png",
+    "Liza.png":  "images/skins/Liza.png",
+    "images/skins/matvii.png":  "images/skins/Matvii.png",
+    "2022-12-27_00.18.17.png":  "images/screenshots/2022-12-27_00.18.17.png",
+    "images/screenshots/2022-07-26_19.35.39.png":  "images/screenshots/2022-07-26_19.35.39.png",
+    "images/screenshots/2022-05-03_23.39.49.png":  "images/screenshots/2022-05-03_23.39.49.png",
+    "images/screenshots/2022-06-28_14.22.52.png":  "images/screenshots/2022-06-28_14.22.52.png",
+    "images/screenshots/2025-12-13_17.15.32.png":  "images/screenshots/2025-12-13_17.15.32.png",
+    "images/screenshots/2025-11-30_20.35.48.png":  "images/screenshots/2025-11-30_20.35.48.png",
+    "images/skins/mykyta.png":  "images/skins/Mykyta.png",
+    "images/screenshots/2025-11-30_20.33.33.png":  "images/screenshots/2025-11-30_20.33.33.png",
+    "images/screenshots/2022-12-27_00.03.47.png":  "images/screenshots/2022-12-27_00.03.47.png",
+    "2023-12-27_22.01.04.png":  "images/screenshots/2023-12-27_22.01.04.png",
+    "icon-memes.svg":  "images/icons/icon-memes.svg",
+    "2021-09-10_20.20.10.png":  "images/screenshots/2021-09-10_20.20.10.png",
+    "images/screenshots/2025-08-15_14.18.30.png":  "images/screenshots/2025-08-15_14.18.30.png",
+    "images/icons/mc-book.png":  "images/icons/mc-book.png",
+    "2022-12-10_11.00.36.png":  "images/screenshots/2022-12-10_11.00.36.png",
+    "images/skins/yan.png":  "images/skins/Yan.png",
+    "2022-12-26_17.12.33.png":  "images/screenshots/2022-12-26_17.12.33.png",
+    "2022-12-27_00.15.08.png":  "images/screenshots/2022-12-27_00.15.08.png",
+    "2023-03-10_20.43.38.png":  "images/screenshots/2023-03-10_20.43.38.png",
+    "2022-12-27_00.00.41.png":  "images/screenshots/2022-12-27_00.00.41.png",
+    "2023-06-10_15.25.29.png":  "images/screenshots/2023-06-10_15.25.29.png",
+    "images/screenshots/2023-07-19_15.23.17.png":  "images/screenshots/2023-07-19_15.23.17.png",
+    "PMZcity.png":  "images/logos/PMZcity.png",
+    "2022-09-25_15.25.55.png":  "images/screenshots/2022-09-25_15.25.55.png",
+    "2022-12-27_00.27.01.png":  "images/screenshots/2022-12-27_00.27.01.png",
+    "2022-05-18_23.40.12.png":  "images/screenshots/2022-05-18_23.40.12.png",
+    "2022-08-29_17.27.53.png":  "images/screenshots/2022-08-29_17.27.53.png",
+    "images/screenshots/2022-02-04_21.24.21.png":  "images/screenshots/2022-02-04_21.24.21.png",
+    "2025-12-28_18.06.08.png":  "images/screenshots/2025-12-28_18.06.08.png",
+    "PRDNR.png":  "images/banners/PRDNR.png",
+    "2022-08-11_23.26.05.png":  "images/screenshots/2022-08-11_23.26.05.png",
+    "2022-05-05_18.07.14.png":  "images/screenshots/2022-05-05_18.07.14.png",
+    "icon-map.svg":  "images/icons/icon-map.svg",
+    "2023-05-29_20.29.12.png":  "images/screenshots/2023-05-29_20.29.12.png",
+    "2022-12-26_23.55.59.png":  "images/screenshots/2022-12-26_23.55.59.png",
+    "images/screenshots/2022-12-27_00.27.01.png":  "images/screenshots/2022-12-27_00.27.01.png",
+    "images/screenshots/2022-07-26_19.38.16.png":  "images/screenshots/2022-07-26_19.38.16.png",
+    "2022-12-27_00.12.10.png":  "images/screenshots/2022-12-27_00.12.10.png",
+    "images/screenshots/2025-11-30_20.35.57.png":  "images/screenshots/2025-11-30_20.35.57.png",
+    "images/screenshots/2022-12-27_00.13.05.png":  "images/screenshots/2022-12-27_00.13.05.png",
+    "2023-03-10_22.07.14.png":  "images/screenshots/2023-03-10_22.07.14.png",
+    "2022-07-26_19.36.51.png":  "images/screenshots/2022-07-26_19.36.51.png",
+    "images/screenshots/2022-12-10_11.01.37.png":  "images/screenshots/2022-12-10_11.01.37.png",
+    "2022-07-11_16.01.55.png":  "images/screenshots/2022-07-11_16.01.55.png",
+    "Karina.png":  "images/skins/Karina.png",
+    "Misha.png":  "images/skins/Misha.png",
+    "2022-12-27_01.00.55.png":  "images/screenshots/2022-12-27_01.00.55.png",
+    "images/screenshots/2021-09-06_13.20.24 1.png":  "images/screenshots/2021-09-06_13.20.24 1.png",
+    "2022-12-10_11.04.56.png":  "images/screenshots/2022-12-10_11.04.56.png",
+    "2025-12-15_23.21.42.png":  "images/screenshots/2025-12-15_23.21.42.png",
+    "images/screenshots/2022-12-27_00.43.46.png":  "images/screenshots/2022-12-27_00.43.46.png",
+    "images/screenshots/2023-03-31_23.07.05.png":  "images/screenshots/2023-03-31_23.07.05.png",
+    "images/screenshots/2024-05-31_19.37.01.png":  "images/screenshots/2024-05-31_19.37.01.png",
+    "2022-08-09_22.53.53.png":  "images/screenshots/2022-08-09_22.53.53.png",
+    "images/screenshots/2022-07-26_19.38.06.png":  "images/screenshots/2022-07-26_19.38.06.png",
+    "2023-06-23_21.40.03.png":  "images/screenshots/2023-06-23_21.40.03.png",
+    "images/screenshots/2025-10-25_21.28.02.png":  "images/screenshots/2025-10-25_21.28.02.png",
+    "2022-07-26_19.36.45.png":  "images/screenshots/2022-07-26_19.36.45.png",
+    "2025-12-20_12.08.11.png":  "images/screenshots/2025-12-20_12.08.11.png",
+    "images/screenshots/2023-03-10_22.09.10.png":  "images/screenshots/2023-03-10_22.09.10.png",
+    "images/screenshots/2025-09-17_22.38.32.png":  "images/screenshots/2025-09-17_22.38.32.png",
+    "2024-11-02_20.54.45.png":  "images/screenshots/2024-11-02_20.54.45.png",
+    "2023-03-31_23.07.06_2.png":  "images/screenshots/2023-03-31_23.07.06_2.png",
+    "images/screenshots/2022-06-19_00.45.22.png":  "images/screenshots/2022-06-19_00.45.22.png",
+    "2023-02-17_18.37.58.png":  "images/screenshots/2023-02-17_18.37.58.png",
+    "2023-03-10_22.09.14.png":  "images/screenshots/2023-03-10_22.09.14.png",
+    "2022-09-03_21.00.33.png":  "images/screenshots/2022-09-03_21.00.33.png",
+    "2025-10-27_21.54.43.png":  "images/screenshots/2025-10-27_21.54.43.png",
+    "2022-12-27_00.42.39.png":  "images/screenshots/2022-12-27_00.42.39.png",
+    "images/screenshots/2023-03-10_22.09.14.png":  "images/screenshots/2023-03-10_22.09.14.png",
+    "2021-12-21_19.17.00.png":  "images/screenshots/2021-12-21_19.17.00.png",
+    "2024-07-04_07.40.10.png":  "images/screenshots/2024-07-04_07.40.10.png",
+    "images/screenshots/2022-12-10_11.02.03.png":  "images/screenshots/2022-12-10_11.02.03.png",
+    "2025-10-25_21.28.02.png":  "images/screenshots/2025-10-25_21.28.02.png",
+    "2021-12-31_18.04.04.png":  "images/screenshots/2021-12-31_18.04.04.png",
+    "2022-12-10_11.01.23.png":  "images/screenshots/2022-12-10_11.01.23.png",
+    "images/screenshots/2025-11-30_20.35.45.png":  "images/screenshots/2025-11-30_20.35.45.png",
+    "images/screenshots/2024-06-07_14.18.29.png":  "images/screenshots/2024-06-07_14.18.29.png",
+    "2022-08-17_16.25.24.png":  "images/screenshots/2022-08-17_16.25.24.png",
+    "images/screenshots/2022-08-13_18.50.19.png":  "images/screenshots/2022-08-13_18.50.19.png",
+    "images/screenshots/2024-05-31_19.38.10.png":  "images/screenshots/2024-05-31_19.38.10.png",
+    "2024-06-07_14.18.29 1.png":  "images/screenshots/2024-06-07_14.18.29 1.png",
+    "images/screenshots/2021-12-13_16.33.49.png":  "images/screenshots/2021-12-13_16.33.49.png",
+    "images/screenshots/2022-07-19_10.52.06.png":  "images/screenshots/2022-07-19_10.52.06.png",
+    "images/screenshots/2022-03-06_21.44.47.png":  "images/screenshots/2022-03-06_21.44.47.png",
+    "2025-10-04_00.13.44.png":  "images/screenshots/2025-10-04_00.13.44.png",
+    "images/screenshots/2022-12-27_00.16.16.png":  "images/screenshots/2022-12-27_00.16.16.png",
+    "2022-12-27_00.24.27.png":  "images/screenshots/2022-12-27_00.24.27.png",
+    "2022-07-18_11.13.31.png":  "images/screenshots/2022-07-18_11.13.31.png",
+    "images/screenshots/2022-12-27_00.20.41.png":  "images/screenshots/2022-12-27_00.20.41.png",
+    "images/logo.png":  "images/logo.png",
+    "icon-lore.svg":  "images/icons/icon-lore.svg",
+    "images/screenshots/2022-12-10_11.02.13.png":  "images/screenshots/2022-12-10_11.02.13.png",
+    "images/screenshots/2025-08-01_13.04.28.png":  "images/screenshots/2025-08-01_13.04.28.png",
+    "2023-03-11_15.36.57.png":  "images/screenshots/2023-03-11_15.36.57.png",
+    "images/skins/platon.png":  "images/skins/Platon.png",
+    "images/screenshots/2024-05-31_19.29.53.png":  "images/screenshots/2024-05-31_19.29.53.png",
+    "2025-10-04_23.09.50.png":  "images/screenshots/2025-10-04_23.09.50.png",
+    "images/screenshots/2025-11-30_20.35.29.png":  "images/screenshots/2025-11-30_20.35.29.png",
+    "Oliynyk.png":  "images/skins/Oliynyk.png",
+    "images/screenshots/2025-10-27_21.54.43.png":  "images/screenshots/2025-10-27_21.54.43.png",
+    "images/screenshots/2021-12-18_09.31.43.png":  "images/screenshots/2021-12-18_09.31.43.png",
+    "images/screenshots/2025-10-05_19.06.00.png":  "images/screenshots/2025-10-05_19.06.00.png",
+    "Kostya.png":  "images/skins/Kostya.png",
+    "2021-09-18_17.06.03.png":  "images/screenshots/2021-09-18_17.06.03.png",
+    "2022-08-04_22.18.27.png":  "images/screenshots/2022-08-04_22.18.27.png",
+    "2024-05-31_19.27.13.png":  "images/screenshots/2024-05-31_19.27.13.png",
+    "2022-12-27_00.13.05.png":  "images/screenshots/2022-12-27_00.13.05.png",
+    "images/screenshots/2025-11-30_20.35.42.png":  "images/screenshots/2025-11-30_20.35.42.png",
+    "2025-10-31_21.54.16.png":  "images/screenshots/2025-10-31_21.54.16.png",
+    "2023-07-19_15.23.17.png":  "images/screenshots/2023-07-19_15.23.17.png",
+    "images/screenshots/2022-12-10_11.04.56.png":  "images/screenshots/2022-12-10_11.04.56.png",
+    "images/screenshots/2023-07-01_01.12.04.png":  "images/screenshots/2023-07-01_01.12.04.png",
+    "2025-11-30_20.36.03.png":  "images/screenshots/2025-11-30_20.36.03.png",
+    "images/screenshots/2025-11-30_20.35.32.png":  "images/screenshots/2025-11-30_20.35.32.png",
+    "2022-05-05_17.57.57.png":  "images/screenshots/2022-05-05_17.57.57.png",
+    "images/screenshots/2022-12-27_00.09.19.png":  "images/screenshots/2022-12-27_00.09.19.png",
+    "2022-12-26_23.51.37.png":  "images/screenshots/2022-12-26_23.51.37.png",
+    "images/icons/icon-players.svg":  "images/icons/icon-players.svg",
+    "2023-01-01_17.59.27.png":  "images/screenshots/2023-01-01_17.59.27.png",
+    "2025-08-10_20.09.30.png":  "images/screenshots/2025-08-10_20.09.30.png",
+    "2026-01-09_18.25.35.png":  "images/screenshots/2026-01-09_18.25.35.png",
+    "Alex.png":  "images/skins/Alex.png",
+    "2022-12-27_00.12.51.png":  "images/screenshots/2022-12-27_00.12.51.png",
+    "images/screenshots/2021-09-06_10.37.53.png":  "images/screenshots/2021-09-06_10.37.53.png",
+    "2024-05-31_19.37.17.png":  "images/screenshots/2024-05-31_19.37.17.png",
+    "Pasted image 20251214175824.png":  "images/screenshots/Pasted image 20251214175824.png",
+    "images/screenshots/2025-12-05_11.10.33.png":  "images/screenshots/2025-12-05_11.10.33.png",
+    "images/skins/axolotls.png":  "images/skins/Axolotls.png",
+    "2023-03-10_20.43.31 1.png":  "images/screenshots/2023-03-10_20.43.31 1.png",
+    "images/screenshots/2025-08-10_20.09.31.png":  "images/screenshots/2025-08-10_20.09.31.png",
+    "2022-12-10_11.01.37.png":  "images/screenshots/2022-12-10_11.01.37.png",
+    "images/screenshots/pasted image 20251214165256.png":  "images/screenshots/Pasted image 20251214165256.png",
+    "images/screenshots/2022-07-26_19.34.21.png":  "images/screenshots/2022-07-26_19.34.21.png",
+    "images/screenshots/2023-03-10_22.06.47.png":  "images/screenshots/2023-03-10_22.06.47.png",
+    "Arina.png":  "images/skins/Arina.png",
+    "2022-03-05_13.33.04.png":  "images/screenshots/2022-03-05_13.33.04.png",
+    "2022-12-26_23.57.40 1.png":  "images/screenshots/2022-12-26_23.57.40 1.png",
+    "2022-07-26_19.38.16.png":  "images/screenshots/2022-07-26_19.38.16.png",
+    "2022-12-23_17.44.26.png":  "images/screenshots/2022-12-23_17.44.26.png",
+    "2022-02-04_21.24.21.png":  "images/screenshots/2022-02-04_21.24.21.png",
+    "2023-06-29_20.39.15.png":  "images/screenshots/2023-06-29_20.39.15.png",
+    "images/screenshots/2024-05-31_19.28.54.png":  "images/screenshots/2024-05-31_19.28.54.png",
+    "2021-12-13_16.33.49.png":  "images/screenshots/2021-12-13_16.33.49.png",
+    "images/screenshots/2022-12-26_23.39.51.png":  "images/screenshots/2022-12-26_23.39.51.png",
+    "images/screenshots/2021-09-10_20.20.10.png":  "images/screenshots/2021-09-10_20.20.10.png",
+    "images/screenshots/2024-08-05_13.38.57.png":  "images/screenshots/2024-08-05_13.38.57.png",
+    "images/screenshots/2022-10-19_10.47.35.png":  "images/screenshots/2022-10-19_10.47.35.png",
+    "images/screenshots/2024-05-31_19.30.09.png":  "images/screenshots/2024-05-31_19.30.09.png",
+    "images/screenshots/2022-12-27_00.10.40.png":  "images/screenshots/2022-12-27_00.10.40.png",
+    "images/screenshots/2022-06-05_21.57.22.png":  "images/screenshots/2022-06-05_21.57.22.png",
+    "images/screenshots/2023-07-06_20.42.11.png":  "images/screenshots/2023-07-06_20.42.11.png",
+    "2023-05-29_20.44.51.png":  "images/screenshots/2023-05-29_20.44.51.png",
+    "images/screenshots/2022-12-27_00.31.28 1.png":  "images/screenshots/2022-12-27_00.31.28 1.png",
+    "images/screenshots/2025-11-30_20.35.54.png":  "images/screenshots/2025-11-30_20.35.54.png",
+    "images/screenshots/2025-12-15_23.21.42.png":  "images/screenshots/2025-12-15_23.21.42.png",
+    "2022-12-27_00.44.45.png":  "images/screenshots/2022-12-27_00.44.45.png",
+    "images/screenshots/2022-12-27_00.00.41.png":  "images/screenshots/2022-12-27_00.00.41.png",
+    "2025-11-30_20.36.01.png":  "images/screenshots/2025-11-30_20.36.01.png",
+    "2023-06-08_22.08.56.png":  "images/screenshots/2023-06-08_22.08.56.png",
+    "2025-12-13_17.15.32.png":  "images/screenshots/2025-12-13_17.15.32.png",
+    "2026-01-11_14.46.00.png":  "images/screenshots/2026-01-11_14.46.00.png",
+    "2022-01-08_13.39.26.png":  "images/screenshots/2022-01-08_13.39.26.png",
+    "images/screenshots/2023-08-10_18.09.11.png":  "images/screenshots/2023-08-10_18.09.11.png",
+    "images/screenshots/2021-12-28_14.21.35 1.png":  "images/screenshots/2021-12-28_14.21.35 1.png",
+    "2023-03-15_16.58.05.png":  "images/screenshots/2023-03-15_16.58.05.png",
+    "images/screenshots/2022-08-04_22.14.33.png":  "images/screenshots/2022-08-04_22.14.33.png",
+    "images/screenshots/2024-05-31_19.38.20.png":  "images/screenshots/2024-05-31_19.38.20.png",
+    "2023-06-12_17.47.25.png":  "images/screenshots/2023-06-12_17.47.25.png",
+    "images/screenshots/2023-03-10_20.43.31 1.png":  "images/screenshots/2023-03-10_20.43.31 1.png",
+    "2022-07-27_18.16.03.png":  "images/screenshots/2022-07-27_18.16.03.png",
+    "2022-07-12_21.05.40.png":  "images/screenshots/2022-07-12_21.05.40.png",
+    "images/icons/icon-characters.svg":  "images/icons/icon-characters.svg",
+    "images/screenshots/2022-12-27_00.17.16.png":  "images/screenshots/2022-12-27_00.17.16.png",
+    "images/screenshots/2025-11-30_20.35.27.png":  "images/screenshots/2025-11-30_20.35.27.png",
+    "2026-01-10_00.00.02.png":  "images/screenshots/2026-01-10_00.00.02.png",
+    "2025-11-30_20.16.53.png":  "images/screenshots/2025-11-30_20.16.53.png",
+    "2025-12-05_11.10.33.png":  "images/screenshots/2025-12-05_11.10.33.png",
+    "images/screenshots/2022-12-27_00.18.17.png":  "images/screenshots/2022-12-27_00.18.17.png",
+    "2023-07-06_21.00.17.png":  "images/screenshots/2023-07-06_21.00.17.png",
+    "images/screenshots/2022-07-18_11.13.31.png":  "images/screenshots/2022-07-18_11.13.31.png",
+    "images/banners/mudchester.png":  "images/banners/Mudchester.png",
+    "2023-07-01_01.12.04.png":  "images/screenshots/2023-07-01_01.12.04.png",
+    "2022-08-01_12.56.45.png":  "images/screenshots/2022-08-01_12.56.45.png",
+    "images/screenshots/2023-05-22_16.12.21.png":  "images/screenshots/2023-05-22_16.12.21.png",
+    "images/screenshots/2024-08-22_17.03.58.png":  "images/screenshots/2024-08-22_17.03.58.png",
+    "images/screenshots/2022-12-27_00.25.49.png":  "images/screenshots/2022-12-27_00.25.49.png",
+    "images/screenshots/2022-12-10_11.01.23.png":  "images/screenshots/2022-12-10_11.01.23.png",
+    "2022-12-27_00.25.49.png":  "images/screenshots/2022-12-27_00.25.49.png",
+    "2024-09-21_22.33.34.png":  "images/screenshots/2024-09-21_22.33.34.png",
+    "2022-07-26_19.36.36.png":  "images/screenshots/2022-07-26_19.36.36.png",
+    "2022-06-19_00.44.20.png":  "images/screenshots/2022-06-19_00.44.20.png",
+    "images/screenshots/2025-11-30_20.36.01.png":  "images/screenshots/2025-11-30_20.36.01.png",
+    "2024-07-04_16.14.10.png":  "images/screenshots/2024-07-04_16.14.10.png",
+    "images/screenshots/2024-06-07_14.18.29 1.png":  "images/screenshots/2024-06-07_14.18.29 1.png",
+    "ZoryanFlag.png":  "images/banners/ZoryanFlag.png",
+    "images/screenshots/2022-09-25_15.25.55.png":  "images/screenshots/2022-09-25_15.25.55.png",
+    "images/screenshots/2022-12-27_00.31.28.png":  "images/screenshots/2022-12-27_00.31.28.png",
+    "images/screenshots/2023-07-08_13.38.19.png":  "images/screenshots/2023-07-08_13.38.19.png",
+    "images/screenshots/2023-05-29_20.29.12.png":  "images/screenshots/2023-05-29_20.29.12.png",
+    "images/skins/liza.png":  "images/skins/Liza.png",
+    "2022-03-07_10.05.40.png":  "images/screenshots/2022-03-07_10.05.40.png",
+    "images/screenshots/2022-12-26_23.57.40.png":  "images/screenshots/2022-12-26_23.57.40.png",
+    "images/screenshots/2023-05-19_23.23.57.png":  "images/screenshots/2023-05-19_23.23.57.png",
+    "images/screenshots/2022-07-04_22.33.47.png":  "images/screenshots/2022-07-04_22.33.47.png",
+    "2024-11-02_22.23.34.png":  "images/screenshots/2024-11-02_22.23.34.png",
+    "2022-12-26_23.56.29.png":  "images/screenshots/2022-12-26_23.56.29.png",
+    "2025-11-30_20.35.57.png":  "images/screenshots/2025-11-30_20.35.57.png",
+    "images/screenshots/2022-12-27_00.37.11.png":  "images/screenshots/2022-12-27_00.37.11.png",
+    "2025-12-18_19.27.43.png":  "images/screenshots/2025-12-18_19.27.43.png",
+    "images/screenshots/2025-12-18_21.11.04.png":  "images/screenshots/2025-12-18_21.11.04.png",
+    "images/screenshots/2021-12-21_19.17.00.png":  "images/screenshots/2021-12-21_19.17.00.png",
+    "2023-03-30_12.28.13.png":  "images/screenshots/2023-03-30_12.28.13.png",
+    "images/screenshots/2026-01-11_14.46.06.png":  "images/screenshots/2026-01-11_14.46.06.png",
+    "images/screenshots/2023-03-31_23.07.06_2.png":  "images/screenshots/2023-03-31_23.07.06_2.png",
+    "images/screenshots/2022-12-26_23.57.09.png":  "images/screenshots/2022-12-26_23.57.09.png",
+    "2022-12-26_23.54.49.png":  "images/screenshots/2022-12-26_23.54.49.png",
+    "2022-07-26_19.39.29.png":  "images/screenshots/2022-07-26_19.39.29.png",
+    "images/screenshots/2024-11-02_20.54.45.png":  "images/screenshots/2024-11-02_20.54.45.png",
+    "PapaSvyn.png":  "images/skins/PapaSvyn.png",
+    "2022-12-10_11.02.03.png":  "images/screenshots/2022-12-10_11.02.03.png",
+    "images/screenshots/2025-11-30_20.35.49.png":  "images/screenshots/2025-11-30_20.35.49.png",
+    "2025-12-04_23.56.34.png":  "images/screenshots/2025-12-04_23.56.34.png",
+    "2022-12-10_11.04.49.png":  "images/screenshots/2022-12-10_11.04.49.png",
+    "images/screenshots/2021-12-17_20.30.47.png":  "images/screenshots/2021-12-17_20.30.47.png",
+    "images/screenshots/2022-12-26_23.54.49.png":  "images/screenshots/2022-12-26_23.54.49.png",
+    "images/screenshots/2024-05-31_19.29.12.png":  "images/screenshots/2024-05-31_19.29.12.png",
+    "2024-05-31_19.29.53.png":  "images/screenshots/2024-05-31_19.29.53.png",
+    "2022-08-04_22.14.33.png":  "images/screenshots/2022-08-04_22.14.33.png",
+    "images/icons/icon-locations.png":  "images/icons/icon-locations.png",
+    "images/skins/valeria.png":  "images/skins/Valeria.png",
+    "images/screenshots/2022-08-17_13.37.28.png":  "images/screenshots/2022-08-17_13.37.28.png",
+    "images/screenshots/2022-11-26_18.44.48.png":  "images/screenshots/2022-11-26_18.44.48.png",
+    "images/screenshots/2022-09-03_21.00.33.png":  "images/screenshots/2022-09-03_21.00.33.png",
+    "2022-11-26_18.44.48.png":  "images/screenshots/2022-11-26_18.44.48.png",
+    "images/screenshots/2022-12-10_11.01.48.png":  "images/screenshots/2022-12-10_11.01.48.png",
+    "2022-03-04_20.07.01 1.png":  "images/screenshots/2022-03-04_20.07.01 1.png",
+    "2023-06-12_20.50.03.png":  "images/screenshots/2023-06-12_20.50.03.png",
+    "images/screenshots/2022-12-27_00.36.34.png":  "images/screenshots/2022-12-27_00.36.34.png",
+    "icon-iceberg.png":  "images/icons/icon-iceberg.png",
+    "2022-09-04_12.27.19.png":  "images/screenshots/2022-09-04_12.27.19.png",
+    "2022-07-26_19.35.39.png":  "images/screenshots/2022-07-26_19.35.39.png",
+    "Zoryan.png":  "images/skins/Zoryan.png",
+    "images/screenshots/2025-12-22_23.49.29.png":  "images/screenshots/2025-12-22_23.49.29.png",
+    "2022-12-27_00.24.51.png":  "images/screenshots/2022-12-27_00.24.51.png",
+    "images/screenshots/2023-01-01_17.59.27.png":  "images/screenshots/2023-01-01_17.59.27.png",
+    "images/screenshots/2022-06-09_23.11.12.png":  "images/screenshots/2022-06-09_23.11.12.png",
+    "2021-12-17_22.01.32.png":  "images/screenshots/2021-12-17_22.01.32.png",
+    "2022-08-07_00.08.58.png":  "images/screenshots/2022-08-07_00.08.58.png",
+    "images/skins/steve.png":  "images/skins/Steve.png",
+    "2023-03-10_20.44.21.png":  "images/screenshots/2023-03-10_20.44.21.png",
+    "2025-11-30_20.35.30.png":  "images/screenshots/2025-11-30_20.35.30.png",
+    "2022-08-23_11.00.51.png":  "images/screenshots/2022-08-23_11.00.51.png",
+    "images/screenshots/2025-12-15_20.50.26.png":  "images/screenshots/2025-12-15_20.50.26.png",
+    "images/screenshots/2023-06-12_21.59.23.png":  "images/screenshots/2023-06-12_21.59.23.png",
+    "images/screenshots/2023-07-06_21.00.17.png":  "images/screenshots/2023-07-06_21.00.17.png",
+    "images/screenshots/2025-12-28_18.06.08.png":  "images/screenshots/2025-12-28_18.06.08.png",
+    "images/screenshots/2021-12-17_20.15.00.png":  "images/screenshots/2021-12-17_20.15.00.png",
+    "images/skins/misha.png":  "images/skins/Misha.png",
+    "2022-07-29_18.53.04.png":  "images/screenshots/2022-07-29_18.53.04.png",
+    "images/screenshots/2022-07-26_19.39.29.png":  "images/screenshots/2022-07-26_19.39.29.png",
+    "Diamond.png":  "images/skins/Diamond.png",
+    "2025-11-30_20.35.49.png":  "images/screenshots/2025-11-30_20.35.49.png",
+    "images/screenshots/2022-12-27_00.14.16.png":  "images/screenshots/2022-12-27_00.14.16.png",
+    "images/screenshots/2022-07-29_18.53.04.png":  "images/screenshots/2022-07-29_18.53.04.png",
+    "2022-12-27_00.04.29.png":  "images/screenshots/2022-12-27_00.04.29.png",
+    "PiDima.png":  "images/skins/PiDima.png",
+    "default-head.svg":  "images/icons/default-head.svg",
+    "2022-03-30_22.50.50.png":  "images/screenshots/2022-03-30_22.50.50.png",
+    "2025-11-30_20.35.53.png":  "images/screenshots/2025-11-30_20.35.53.png",
+    "images/screenshots/2022-07-26_19.36.45.png":  "images/screenshots/2022-07-26_19.36.45.png",
+    "images/screenshots/2022-06-27_23.40.16.png":  "images/screenshots/2022-06-27_23.40.16.png",
+    "2024-08-03_12.22.58.png":  "images/screenshots/2024-08-03_12.22.58.png",
+    "images/screenshots/2022-12-26_23.40.26.png":  "images/screenshots/2022-12-26_23.40.26.png",
+    "2025-11-30_20.35.43.png":  "images/screenshots/2025-11-30_20.35.43.png",
+    "images/screenshots/2023-03-10_22.06.32.png":  "images/screenshots/2023-03-10_22.06.32.png",
+    "images/screenshots/2025-12-04_23.56.34.png":  "images/screenshots/2025-12-04_23.56.34.png",
+    "2024-05-31_19.38.20.png":  "images/screenshots/2024-05-31_19.38.20.png",
+    "images/screenshots/2022-12-26_23.53.26.png":  "images/screenshots/2022-12-26_23.53.26.png",
+    "icon-portal-discord.svg":  "images/icons/icon-portal-discord.svg",
+    "images/skins/karina.png":  "images/skins/Karina.png",
+    "2024-06-07_14.18.26.png":  "images/screenshots/2024-06-07_14.18.26.png",
+    "2022-06-20_15.30.38.png":  "images/screenshots/2022-06-20_15.30.38.png",
+    "images/screenshots/2023-03-30_12.28.13.png":  "images/screenshots/2023-03-30_12.28.13.png",
+    "2025-11-30_20.35.50.png":  "images/screenshots/2025-11-30_20.35.50.png",
+    "images/screenshots/2025-12-18_19.27.43.png":  "images/screenshots/2025-12-18_19.27.43.png",
+    "2023-06-08_23.13.53.png":  "images/screenshots/2023-06-08_23.13.53.png",
+    "images/screenshots/2022-12-27_00.18.59.png":  "images/screenshots/2022-12-27_00.18.59.png",
     "Axolotls.png":  "images/skins/Axolotls.png",
-    "images/banners/zoryanflag.png":  "images/banners/ZoryanFlag.png"
+    "images/screenshots/2024-10-28_13.35.44.png":  "images/screenshots/2024-10-28_13.35.44.png",
+    "images/screenshots/2021-09-18_19.06.42.png":  "images/screenshots/2021-09-18_19.06.42.png",
+    "2022-07-29_18.38.27.png":  "images/screenshots/2022-07-29_18.38.27.png",
+    "images/icons/icon-portal-minecraft.png":  "images/icons/icon-portal-minecraft.png",
+    "images/screenshots/2022-12-10_11.00.36.png":  "images/screenshots/2022-12-10_11.00.36.png",
+    "2021-12-17_20.30.47.png":  "images/screenshots/2021-12-17_20.30.47.png",
+    "images/screenshots/2023-03-10_22.07.14.png":  "images/screenshots/2023-03-10_22.07.14.png",
+    "2022-06-09_23.11.12.png":  "images/screenshots/2022-06-09_23.11.12.png",
+    "images/screenshots/2023-06-12_20.50.03.png":  "images/screenshots/2023-06-12_20.50.03.png",
+    "images/skins/abama.png":  "images/skins/Abama.png",
+    "2024-04-28_13.50.26.png":  "images/screenshots/2024-04-28_13.50.26.png",
+    "2025-08-01_13.04.28.png":  "images/screenshots/2025-08-01_13.04.28.png",
+    "images/screenshots/2025-03-03_09.15.19.png":  "images/screenshots/2025-03-03_09.15.19.png",
+    "2022-08-13_18.50.19.png":  "images/screenshots/2022-08-13_18.50.19.png",
+    "2022-12-26_23.57.09 1.png":  "images/screenshots/2022-12-26_23.57.09 1.png",
+    "2022-07-19_10.52.06.png":  "images/screenshots/2022-07-19_10.52.06.png",
+    "images/screenshots/2022-07-13_13.16.38.png":  "images/screenshots/2022-07-13_13.16.38.png",
+    "images/screenshots/2025-10-04_22.57.06.png":  "images/screenshots/2025-10-04_22.57.06.png",
+    "2022-07-13_13.16.38.png":  "images/screenshots/2022-07-13_13.16.38.png",
+    "images/screenshots/2025-11-30_20.35.56.png":  "images/screenshots/2025-11-30_20.35.56.png",
+    "2022-12-27_00.23.46.png":  "images/screenshots/2022-12-27_00.23.46.png",
+    "images/icons/icon-portal-discord.svg":  "images/icons/icon-portal-discord.svg",
+    "images/screenshots/pasted image 20251214182110.png":  "images/screenshots/Pasted image 20251214182110.png",
+    "2023-11-25_17.43.46.png":  "images/screenshots/2023-11-25_17.43.46.png",
+    "images/screenshots/2025-12-15_22.52.11.png":  "images/screenshots/2025-12-15_22.52.11.png",
+    "2023-07-03_00.11.56.png":  "images/screenshots/2023-07-03_00.11.56.png",
+    "images/screenshots/2022-12-27_00.19.50.png":  "images/screenshots/2022-12-27_00.19.50.png",
+    "images/screenshots/2021-12-28_11.10.01.png":  "images/screenshots/2021-12-28_11.10.01.png",
+    "images/skins/papasvyn.png":  "images/skins/PapaSvyn.png",
+    "2021-12-17_23.05.45.png":  "images/screenshots/2021-12-17_23.05.45.png",
+    "Valeria.png":  "images/skins/Valeria.png",
+    "2022-12-27_01.00.22.png":  "images/screenshots/2022-12-27_01.00.22.png",
+    "2022-05-21_12.32.00.png":  "images/screenshots/2022-05-21_12.32.00.png",
+    "images/skins/kostya.png":  "images/skins/Kostya.png",
+    "2022-09-04_12.34.09.png":  "images/screenshots/2022-09-04_12.34.09.png",
+    "2022-03-06_22.30.07.png":  "images/screenshots/2022-03-06_22.30.07.png",
+    "2025-11-30_20.35.59.png":  "images/screenshots/2025-11-30_20.35.59.png",
+    "images/screenshots/2022-09-04_12.27.19.png":  "images/screenshots/2022-09-04_12.27.19.png",
+    "2023-03-10_19.13.59.png":  "images/screenshots/2023-03-10_19.13.59.png",
+    "2023-03-10_22.09.10.png":  "images/screenshots/2023-03-10_22.09.10.png",
+    "images/screenshots/2025-11-30_20.36.03.png":  "images/screenshots/2025-11-30_20.36.03.png",
+    "images/screenshots/2022-12-26_17.12.33.png":  "images/screenshots/2022-12-26_17.12.33.png",
+    "2022-07-31_19.59.32.png":  "images/screenshots/2022-07-31_19.59.32.png",
+    "2022-08-17_13.37.28.png":  "images/screenshots/2022-08-17_13.37.28.png",
+    "2022-09-12_20.06.30.png":  "images/screenshots/2022-09-12_20.06.30.png",
+    "2022-08-07_11.21.42.png":  "images/screenshots/2022-08-07_11.21.42.png",
+    "2025-11-30_20.35.32.png":  "images/screenshots/2025-11-30_20.35.32.png",
+    "images/screenshots/2022-12-27_00.23.46.png":  "images/screenshots/2022-12-27_00.23.46.png",
+    "2022-12-10_11.01.48.png":  "images/screenshots/2022-12-10_11.01.48.png",
+    "images/screenshots/2021-09-06_13.20.24.png":  "images/screenshots/2021-09-06_13.20.24.png",
+    "2022-03-05_13.33.02.png":  "images/screenshots/2022-03-05_13.33.02.png",
+    "2022-07-26_19.38.06.png":  "images/screenshots/2022-07-26_19.38.06.png"
 };

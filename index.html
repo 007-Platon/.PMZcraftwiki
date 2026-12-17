@@ -7,7 +7,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>PMZ Craft Wiki</title>
-<link rel="stylesheet" href="style.css?v=20261217124513">
+<link rel="stylesheet" href="style.css?v=20261217195705">
 <meta name="generator" content="MediaWiki 1.45.3">
 <meta name="robots" content="max-image-preview:standard">
 <meta name="format-detection" content="telephone=no">
@@ -20,15 +20,10 @@
 <meta property="og:image" content="images/logo.png">
 <meta property="og:image:width" content="160">
 <meta property="og:image:height" content="160">
-<meta name="viewport" content="width=1120">
-<link rel="me" href="https://wikis.world/@MinecraftWikiEN">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="apple-touch-icon" href="images/logo.png">
 <link rel="icon" href="images/logo.png">
-<link rel="search" type="application/opensearchdescription+xml" href="/rest.php/v1/search" title="Minecraft Wiki (EN)">
-<link rel="EditURI" type="application/rsd+xml" href="https://minecraft.wiki/api.php?action=rsd">
-<link rel="canonical" href="https://minecraft.wiki/">
-<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/3.0/">
-<script type="application/ld+json">{"@context":"http:\/\/schema.org","@type":"WebSite","name":"Minecraft Wiki","url":"https:\/\/minecraft.wiki"}</script>
+<script src="pages_data.js?v=20261217195705"></script>
 <style>
   #content {
     min-height: calc(100vh - 140px) !important;
@@ -36,122 +31,6 @@
   }
   #catlinks, .printfooter {
     display: none !important;
-  }
-
-  /* Discord Modal Dialog */
-  dialog.pmz-modal {
-    padding: 0;
-    border: 2px solid #202125;
-    background-color: #2b2d31;
-    color: #e6e6e6;
-    box-shadow: inset -2px -2px rgba(0, 0, 0, 0.35), inset 2px 2px rgba(255, 255, 255, 0.08), 0 16px 40px rgba(0, 0, 0, 0.65);
-    max-width: 440px;
-    width: calc(100% - 32px);
-    box-sizing: border-box;
-    font-family: inherit;
-    opacity: 0;
-    transform: translateY(8px) scale(0.97);
-    transition: opacity 0.18s ease, transform 0.18s ease, display 0.18s allow-discrete, overlay 0.18s allow-discrete;
-  }
-  dialog.pmz-modal[open] {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  @starting-style {
-    dialog.pmz-modal[open] {
-      opacity: 0;
-      transform: translateY(8px) scale(0.97);
-    }
-  }
-  dialog.pmz-modal::backdrop {
-    background-color: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(2px);
-    opacity: 0;
-    transition: opacity 0.18s ease, display 0.18s allow-discrete, overlay 0.18s allow-discrete;
-  }
-  dialog.pmz-modal[open]::backdrop {
-    opacity: 1;
-  }
-  @starting-style {
-    dialog.pmz-modal[open]::backdrop {
-      opacity: 0;
-    }
-  }
-  .pmz-modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px;
-    background-color: #232529;
-    border-bottom: 2px solid #202125;
-  }
-  .pmz-modal-title {
-    margin: 0;
-    font-size: 17px;
-    font-weight: bold;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    border: none;
-    padding: 0;
-  }
-  .pmz-modal-close {
-    background: transparent;
-    border: 1px solid transparent;
-    color: #a8adb5;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    padding: 2px 7px;
-    transition: color 0.15s, background-color 0.15s;
-  }
-  .pmz-modal-close:hover {
-    color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.08);
-  }
-  .pmz-modal-body {
-    padding: 20px 18px 18px;
-    text-align: center;
-    font-size: 14.5px;
-    line-height: 1.55;
-    color: #e2e4e8;
-  }
-  .pmz-modal-body p {
-    margin: 0 0 18px;
-  }
-  .pmz-modal-ok {
-    display: inline-block;
-    min-width: 140px;
-    padding: 8px 20px 12px;
-    background-color: #137342;
-    color: #ffffff;
-    border: 2px solid #242424;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
-    box-shadow: 0 -4px 0 0 rgba(0, 0, 0, 0.3) inset, 2px 2px 0 0 rgba(255, 255, 255, 0.2) inset, -2px -6px 0 0 rgba(0, 0, 0, 0.18) inset;
-    transition: background-color 0.1s;
-  }
-  .pmz-modal-ok:hover {
-    background-color: #178a4f;
-  }
-  .pmz-modal-ok:active {
-    padding: 11px 20px 9px;
-    box-shadow: 2px 2px 0 0 rgba(255, 255, 255, 0.18) inset, -2px -2px 0 0 rgba(0, 0, 0, 0.2) inset;
-  }
-
-  /* Collapsible sidebar portal ("Розділи") */
-  #p-useful-pages h3 {
-    cursor: pointer;
-    user-select: none;
-  }
-  #p-useful-pages h3:before {
-    transition: transform 0.15s ease;
-  }
-  #p-useful-pages.collapsed .vector-menu-content {
-    display: none;
   }
 
   /* Portal tabs: Minecraft & Discord */
@@ -181,7 +60,9 @@
     display: none;
   }
 </style>
-<link rel="stylesheet" href="minecraft_fonts.css?v=20261217124513" id="pmz-minecraft-fonts">
+<link rel="stylesheet" href="wiki_common.css">
+<link rel="stylesheet" href="minecraft_fonts.css?v=20261217195705" id="pmz-minecraft-fonts">
+<script>try{if(localStorage.getItem('pmz_font_mode')==='default'){var l=document.getElementById('pmz-minecraft-fonts');if(l)l.disabled=true;}}catch(e){}</script>
 </head>
 <body class="skin-vector-legacy mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Minecraft_Wiki page-Main_Page rootpage-Minecraft_Wiki skin-vector action-view wgl-darkmode wgl-theme-dark"><div id="mw-page-base" class="noprint"></div>
 <div id="mw-head-base" class="noprint"></div>
@@ -208,6 +89,7 @@
 <div id="mp-section-site" class="mp-section">
 <h2 id="" class="mp-title nomobile mw-html-heading" style="text-align: center;"><a href="index.html" title="PMZ Craft Wiki"><img alt="PMZ Craft Wiki" src="images/logo.png" style="max-height: 80px; width: auto; object-fit: contain;" /></a></h2>
 <p style="text-align: center; margin: 8px 0;">Ласкаво просимо до <b>PMZ Craft Wiki</b> — енциклопедії проєкту PMZ!</p>
+<div id="pmz-wiki-stats" class="pmz-wiki-stats" aria-label="Статистика вікі"></div>
 <div class="mp-social-wrapper" style="justify-content: center; display: flex; width: 100%;"><div class="mp-button mp-button-progressive" style="max-width: 180px;"><a href="#discord" id="open-discord-modal" role="button"><span>Наш Discord</span></a></div></div>
 </div>
 <div class="mp-left">
@@ -286,16 +168,44 @@ Transclusion expansion time report (%,ms,calls,template)
 
 <div id="mw-navigation">
   <h2>Навігаційне меню</h2>
+  <div class="pmz-mobile-nav-bar">
+    <a class="pmz-mobile-brand" href="index.html">
+      <img src="images/logo.png" alt="PMZ Craft" />
+      <span>PMZ Craft Wiki</span>
+    </a>
+    <div class="pmz-mobile-nav-actions">
+      <label class="pmz-mc-switch-label is-compact" for="pmz-font-switch-mobile" title="Увімкнути або вимкнути шрифт Minecraft">
+        <span class="pmz-mc-switch-text">MC</span>
+        <input type="checkbox" id="pmz-font-switch-mobile" class="pmz-mc-switch-input" role="switch" aria-checked="true" data-pmz-font-switch checked>
+        <span class="pmz-mc-switch-track" aria-hidden="true">
+          <span class="pmz-mc-switch-icon-on"></span>
+          <span class="pmz-mc-switch-icon-off"><svg width="8" height="8" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#1b1c1d" d="M1 0h5v1H1zM1 6h5v1H1zM0 1h1v5H0zM6 1h1v5H6z"/></svg></span>
+          <span class="pmz-mc-switch-thumb"></span>
+        </span>
+      </label>
+      <button type="button" class="pmz-mobile-menu-btn" id="pmz-mobile-menu-btn" aria-expanded="false" aria-controls="mw-panel">☰ Меню</button>
+    </div>
+  </div>
+  <div class="pmz-mobile-drawer-backdrop" id="pmz-mobile-backdrop"></div>
   <div id="mw-head">
     
 <nav id="p-personal" class="mw-portlet mw-portlet-personal vector-user-menu-legacy vector-menu" aria-labelledby="p-personal-label">
   <h3 id="p-personal-label" class="vector-menu-heading">
-    <span class="vector-menu-heading-label">Особисті інструменти</span>
+    <span class="vector-menu-heading-label">Налаштування</span>
   </h3>
   <div class="vector-menu-content">
     <ul class="vector-menu-content-list">
-      <li id="pt-createaccount" class="mw-list-item"><a href="empty.html?page=Створити+обліковий+запис"><span>Створити обліковий запис</span></a></li>
-      <li id="pt-login" class="mw-list-item"><a href="empty.html?page=Увійти"><span>Увійти</span></a></li>
+      <li id="pt-font-toggle" class="mw-list-item">
+        <label class="pmz-mc-switch-label is-compact" for="pmz-font-switch-desktop" title="Увімкнути або вимкнути шрифт Minecraft">
+          <span class="pmz-mc-switch-text">Minecraft шрифт</span>
+          <input type="checkbox" id="pmz-font-switch-desktop" class="pmz-mc-switch-input" role="switch" aria-checked="true" data-pmz-font-switch checked>
+          <span class="pmz-mc-switch-track" aria-hidden="true">
+            <span class="pmz-mc-switch-icon-on"></span>
+            <span class="pmz-mc-switch-icon-off"><svg width="8" height="8" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#1b1c1d" d="M1 0h5v1H1zM1 6h5v1H1zM0 1h1v5H0zM6 1h1v5H6z"/></svg></span>
+            <span class="pmz-mc-switch-thumb"></span>
+          </span>
+        </label>
+      </li>
     </ul>
   </div>
 </nav>
@@ -332,7 +242,7 @@ Transclusion expansion time report (%,ms,calls,template)
       <form action="empty.html" method="get" id="searchform" class="cdx-search-input cdx-search-input--has-end-button">
         <div id="simpleSearch" class="cdx-search-input__input-wrapper" data-search-loc="header-navigation">
           <div class="cdx-text-input cdx-text-input--has-start-icon">
-            <input class="cdx-text-input__input mw-searchInput" autocomplete="off" type="search" name="page" placeholder="Пошук у PMZ Craft Wiki" aria-label="Пошук у PMZ Craft Wiki" autocapitalize="sentences" spellcheck="false" title="Пошук [f]" accesskey="f" id="searchInput">
+            <input class="cdx-text-input__input mw-searchInput" autocomplete="off" type="search" name="search" placeholder="Пошук у PMZ Craft Wiki" aria-label="Пошук у PMZ Craft Wiki" autocapitalize="sentences" spellcheck="false" title="Пошук [f]" accesskey="f" id="searchInput">
             <span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
           </div>
         </div>
@@ -357,7 +267,6 @@ Transclusion expansion time report (%,ms,calls,template)
       <div class="vector-menu-content">
         <ul class="vector-menu-content-list">
           <li id="n-mainpage" class="mw-list-item"><a href="index.html"><span>Головна сторінка</span></a></li>
-          <li id="n-recentchanges" class="mw-list-item"><a href="empty.html?page=Нові+редагування"><span>Нові редагування</span></a></li>
           <li id="n-randompage" class="mw-list-item"><a href="empty.html?page=Випадкова+сторінка"><span>Випадкова сторінка</span></a></li>
           <li id="n-Wiki-Discord" class="mw-list-item"><a href="empty.html?page=Discord"><span>Wiki Discord</span></a></li>
         </ul>
@@ -442,107 +351,6 @@ Transclusion expansion time report (%,ms,calls,template)
   window.addEventListener('hashchange', syncPortalFromUrl);
 })();
 
-// Collapsible versions toggle
-const collBtn = document.querySelector('#collapsible-versions .mp-button-collapsetoggle');
-if (collBtn) {
-  collBtn.addEventListener('click', () => {
-    document.getElementById('collapsible-versions').classList.toggle('collapsed');
-  });
-}
-
-// Did you know rotate
-const dykBtn = document.getElementById('mp-dyk-button');
-const dykFact = document.getElementById('mp-dyk-fact');
-if (dykBtn && dykFact) {
-  const facts = [
-    "... that although the texture of the bedrock block changed in the Texture Update, the bedrock portion of the end crystal stayed the same?",
-    "... that many stone-type slabs take slightly longer to mine than their full-block counterparts?",
-    "... that an axolotl removes a player's Mining Fatigue if the player helps it defeat a mob?",
-    "... that Creepers are afraid of Ocelots and Cats and will run away from them?",
-    "... that wearing a carved pumpkin on your head prevents Endermen from attacking when looked at?"
-  ];
-  dykBtn.addEventListener('click', () => {
-    const randomFacts = [...facts].sort(() => 0.5 - Math.random()).slice(0, 3);
-    dykFact.innerHTML = '<ul>' + randomFacts.map(f => '<li>' + f + '</li>').join('') + '</ul>';
-  });
-}
-</script>
-<dialog id="discord-modal" class="pmz-modal" closedby="any" aria-labelledby="discord-modal-title">
-  <div class="pmz-modal-header">
-    <h3 id="discord-modal-title" class="pmz-modal-title">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="#5865F2" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-      Наш Discord
-    </h3>
-    <button type="button" class="pmz-modal-close" aria-label="Закрити" data-close-discord-modal>&times;</button>
-  </div>
-  <div class="pmz-modal-body">
-    <p>Щоб приєднатися в Discord, потрібно написати <b>Платону</b> в особисті повідомлення в Discord.</p>
-    <button type="button" class="pmz-modal-ok" data-close-discord-modal>Зрозуміло</button>
-  </div>
-</dialog>
-
-<script>
-// Collapsible sidebar "Розділи" toggle
-(function() {
-  var portal = document.getElementById('p-useful-pages');
-  var heading = document.getElementById('p-useful-pages-label');
-  if (!portal || !heading) return;
-  try {
-    if (localStorage.getItem('pmz_sidebar_sections_collapsed') === '1') {
-      portal.classList.add('collapsed');
-      heading.setAttribute('aria-expanded', 'false');
-    }
-  } catch (e) {}
-  function togglePortal() {
-    var isCollapsed = portal.classList.toggle('collapsed');
-    heading.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
-    try {
-      localStorage.setItem('pmz_sidebar_sections_collapsed', isCollapsed ? '1' : '0');
-    } catch (e) {}
-  }
-  heading.addEventListener('click', togglePortal);
-  heading.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      togglePortal();
-    }
-  });
-})();
-
-// Discord modal logic
-(function() {
-  var modal = document.getElementById('discord-modal');
-  if (!modal) return;
-  function openDiscordModal(e) {
-    e.preventDefault();
-    if (typeof modal.showModal === 'function') {
-      modal.showModal();
-    } else {
-      modal.setAttribute('open', '');
-    }
-  }
-  function closeDiscordModal() {
-    if (typeof modal.close === 'function') {
-      modal.close();
-    } else {
-      modal.removeAttribute('open');
-    }
-  }
-  var triggers = document.querySelectorAll('#open-discord-modal, #n-Wiki-Discord a');
-  triggers.forEach(function(el) {
-    el.addEventListener('click', openDiscordModal);
-  });
-  modal.querySelectorAll('[data-close-discord-modal]').forEach(function(btn) {
-    btn.addEventListener('click', closeDiscordModal);
-  });
-  // Light-dismiss fallback on backdrop click
-  modal.addEventListener('click', function(e) {
-    if (e.target === modal) {
-      closeDiscordModal();
-    }
-  });
-})();
-
 // Redirect any unhandled link to empty.html
 document.addEventListener('click', function(e) {
   var a = e.target.closest('a');
@@ -551,7 +359,7 @@ document.addEventListener('click', function(e) {
   if (!href || href === '#' || href.startsWith('#') || href.startsWith('index.html') || href.startsWith('./index.html')) {
     return;
   }
-  if (href.startsWith('empty.html') || href.startsWith('http://') || href.startsWith('https://')) {
+  if (href.startsWith('empty.html') || href.startsWith('map/') || href.startsWith('http://') || href.startsWith('https://')) {
     return;
   }
   e.preventDefault();
@@ -559,5 +367,6 @@ document.addEventListener('click', function(e) {
   window.location.href = 'empty.html?page=' + encodeURIComponent(title);
 });
 </script>
+<script src="wiki_common.js"></script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+views:
+  - type: table
+    name: Подання
+    filters:
+      and:
+        - file.tags.contains("lore")
