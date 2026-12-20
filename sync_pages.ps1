@@ -341,6 +341,9 @@ $versionedAssets = @(
     'map/base_map_data.js',
     'map/tiles_manifest.js',
     'location_map_widget.js',
+    'iceberg.css',
+    'base_iceberg_data.js',
+    'iceberg.js',
     'images/icons/map-frame.png'
 )
 foreach ($htmlName in @('empty.html', 'index.html')) {

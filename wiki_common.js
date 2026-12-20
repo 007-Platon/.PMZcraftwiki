@@ -195,7 +195,8 @@
     // Special pages
     var specials = [
       { title: 'Мапа', badge: 'Розділ', url: 'map/index.html', extra: 'інтерактивна карта сервера map' },
-      { title: 'Еволюція гравців', badge: 'Розділ', url: 'empty.html?page=' + encodeURIComponent('Еволюція гравців'), extra: 'граф дерево гравці хто кого запросив' }
+      { title: 'Еволюція гравців', badge: 'Розділ', url: 'empty.html?page=' + encodeURIComponent('Еволюція гравців'), extra: 'граф дерево гравці хто кого запросив' },
+      { title: 'Айсберг', badge: 'Розділ', url: 'empty.html?page=' + encodeURIComponent('Айсберг'), extra: 'iceberg айзберг рівні меми лор' }
     ];
     specials.forEach(function (sp) {
       var tl = sp.title.toLowerCase();
