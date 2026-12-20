@@ -661,6 +661,7 @@
 
     var state = loadSavedState();
     var ui = {
+      mode: 'view', // 'view' | 'edit'
       activeTab: 'editor', // 'editor' | 'file' | 'merge'
       showGrid: false,
       showRuler: true,
@@ -711,16 +712,20 @@
 
     // Build initial static shell
     rootEl.innerHTML =
-      '<div class="pmz-iceberg-app">' +
+      '<div class="pmz-iceberg-app is-view-mode" id="pmz-ib-app-root">' +
       '  <div class="pmz-ib-topbar">' +
       '    <div class="pmz-ib-topbar-group">' +
+      '      <div class="pmz-ib-mode-switch" role="group" aria-label="Режим роботи">' +
+      '        <button type="button" class="pmz-ib-mode-btn is-active" data-ib-mode="view" aria-pressed="true">Перегляд</button>' +
+      '        <button type="button" class="pmz-ib-mode-btn" data-ib-mode="edit" aria-pressed="false">Редагування</button>' +
+      '      </div>' +
       '      <span class="pmz-ib-badge" id="pmz-ib-stats-badge">Записів: <strong>0</strong></span>' +
       '      <span class="pmz-ib-badge is-preview" id="pmz-ib-preview-badge" style="display:none;">Попередній перегляд усереднення</span>' +
       '    </div>' +
       '    <div class="pmz-ib-topbar-group">' +
-      '      <button type="button" class="pmz-ib-btn sm" id="pmz-ib-toggle-grid">Сітка 8×8×16</button>' +
+      '      <button type="button" class="pmz-ib-btn sm pmz-ib-edit-only" id="pmz-ib-toggle-grid">Сітка 8×8×16</button>' +
       '      <button type="button" class="pmz-ib-btn sm is-active" id="pmz-ib-toggle-ruler">Номери шарів</button>' +
-      '      <button type="button" class="pmz-ib-btn sm primary" id="pmz-ib-quick-save-base" title="Перезаписати або завантажити файл основи base_iceberg_data.js (Shift+клік — вибрати файл вручну)">Зберегти основу</button>' +
+      '      <button type="button" class="pmz-ib-btn sm primary pmz-ib-edit-only" id="pmz-ib-quick-save-base" title="Перезаписати або завантажити файл основи base_iceberg_data.js (Shift+клік — вибрати файл вручну)">Зберегти основу</button>' +
       '      <button type="button" class="pmz-ib-btn sm" id="pmz-ib-quick-export">Експорт JSON</button>' +
       '      <button type="button" class="pmz-ib-btn sm" id="pmz-ib-quick-png">Зберегти PNG</button>' +
       '    </div>' +
@@ -768,6 +773,7 @@
       '  </div>' +
       '</div>';
 
+    var elAppRoot = rootEl.querySelector('#pmz-ib-app-root');
     var elStatsBadge = rootEl.querySelector('#pmz-ib-stats-badge');
     var elPreviewBadge = rootEl.querySelector('#pmz-ib-preview-badge');
     var elToggleGrid = rootEl.querySelector('#pmz-ib-toggle-grid');
@@ -897,7 +903,26 @@
       });
     }
 
+    function isEditMode() {
+      return ui.mode === 'edit';
+    }
+
+    function setMode(nextMode) {
+      var normalized = nextMode === 'edit' ? 'edit' : 'view';
+      if (ui.mode === normalized) return;
+      ui.mode = normalized;
+      if (normalized === 'view') {
+        stopAutoScroll();
+        ui.placingId = null;
+        ui.selectedId = null;
+        hideDropPreview();
+      }
+      renderAll();
+    }
+
     function renderBoard() {
+      var editActive = isEditMode();
+      var readonly = !editActive || ui.mergePreviewActive;
       var items = getDisplayedItems();
       var placedCount = 0;
       var unplacedCount = 0;
@@ -906,13 +931,20 @@
         else unplacedCount++;
       }
 
+      elAppRoot.classList.toggle('is-view-mode', !editActive);
+      rootEl.querySelectorAll('[data-ib-mode]').forEach(function (mb) {
+        var active = mb.getAttribute('data-ib-mode') === ui.mode;
+        mb.classList.toggle('is-active', active);
+        mb.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
       elStatsBadge.innerHTML =
         'На айсбергу: <strong>' + placedCount + '</strong>' +
-        (unplacedCount > 0 ? ' • Нерозміщених: <strong>' + unplacedCount + '</strong>' : '');
+        (editActive && unplacedCount > 0 ? ' • Нерозміщених: <strong>' + unplacedCount + '</strong>' : '');
 
-      elPreviewBadge.style.display = ui.mergePreviewActive ? 'inline-flex' : 'none';
-      elBoard.classList.toggle('show-grid', ui.showGrid);
-      elBoard.classList.toggle('is-placing', !!ui.placingId && !ui.mergePreviewActive);
+      elPreviewBadge.style.display = (editActive && ui.mergePreviewActive) ? 'inline-flex' : 'none';
+      elBoard.classList.toggle('show-grid', editActive && ui.showGrid);
+      elBoard.classList.toggle('is-placing', !readonly && !!ui.placingId);
       elBoardShell.classList.toggle('hide-ruler', !ui.showRuler);
       elToggleGrid.classList.toggle('is-active', ui.showGrid);
       elToggleRuler.classList.toggle('is-active', ui.showRuler);
@@ -925,7 +957,7 @@
         zb.classList.toggle('is-active', parseFloat(zb.getAttribute('data-ib-zoom')) === ui.zoom);
       });
 
-      if (ui.placingId && !ui.mergePreviewActive) {
+      if (!readonly && ui.placingId) {
         var plItemBanner = findItemById(ui.placingId);
         elPlacingText.textContent = 'Торкніться вільної клітинки, щоб поставити «' + (plItemBanner ? plItemBanner.text : '') + '»';
         elPlacingBanner.classList.add('is-visible');
@@ -933,7 +965,9 @@
         elPlacingBanner.classList.remove('is-visible');
       }
 
-      if (ui.mergePreviewActive) {
+      if (!editActive) {
+        elStageTip.textContent = 'Режим перегляду. Перемкніться на «Редагування», щоб змінювати айсберг або об’єднувати файли.';
+      } else if (ui.mergePreviewActive) {
         elStageTip.textContent = 'Режим перегляду усереднення (щоб редагувати, вимкніть перегляд або застосуйте результат).';
       } else if (ui.placingId) {
         var pl = findItemById(ui.placingId);
@@ -949,7 +983,7 @@
         var cSpan = getColSpan(it.text, it.size);
         var rSpan = getRowSpan(it.size);
         var rect = getCellRectPercent(it.tier, it.subRow, it.col, cSpan, rSpan);
-        var isSel = !ui.mergePreviewActive && ui.selectedId === it.id;
+        var isSel = !readonly && ui.selectedId === it.id;
 
         var shiftBadge = '';
         if (ui.mergePreviewActive && it._mergeMeta) {
@@ -965,7 +999,7 @@
         html +=
           '<div class="pmz-ib-item' +
           (isSel ? ' is-selected' : '') +
-          (ui.mergePreviewActive ? ' is-readonly' : '') +
+          (readonly ? ' is-readonly' : '') +
           '" data-item-id="' + escapeHtml(it.id) + '" data-size="' + escapeHtml(it.size || 'md') + '"' +
           ' style="top:' + rect.top + '%;height:' + rect.height + '%;left:' + rect.left + '%;width:' + rect.width + '%;color:' + escapeHtml(it.color || '#ffffff') + ';"' +
           ' title="' + escapeHtml(it.text + ' (Шар ' + formatDepth(it.tier, it.subRow) + ', кол. ' + (it.col + 1) + ')') + '">' +
@@ -979,7 +1013,7 @@
 
     function renderTouchBar() {
       if (!elTouchBar) return;
-      var sel = (!ui.mergePreviewActive && ui.selectedId) ? findItemById(ui.selectedId) : null;
+      var sel = (isEditMode() && !ui.mergePreviewActive && ui.selectedId) ? findItemById(ui.selectedId) : null;
       if (!sel) {
         elTouchBar.classList.remove('is-visible');
         elTouchBar.innerHTML = '';
@@ -1624,7 +1658,7 @@
           ctx.drawImage(img, 0, 0, W, H);
 
           // Optional grid lines if currently shown
-          if (ui.showGrid) {
+          if (isEditMode() && ui.showGrid) {
             ctx.strokeStyle = 'rgba(255,255,255,0.16)';
             ctx.lineWidth = 1;
             for (var t = 0; t < TIERS; t++) {
@@ -2039,7 +2073,7 @@
     }
 
     function startDrag(e, itemId, fromTray) {
-      if (ui.mergePreviewActive) return;
+      if (!isEditMode() || ui.mergePreviewActive) return;
       if (dragState) return;
       var item = findItemById(itemId);
       if (!item) return;
@@ -2143,6 +2177,18 @@
     elBoard.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
 
+      if (!isEditMode()) {
+        var viewItemEl = e.target.closest('.pmz-ib-item');
+        if (viewItemEl) {
+          var vId = viewItemEl.getAttribute('data-item-id');
+          var vItem = findItemById(vId);
+          if (vItem) {
+            elCoords.textContent = vItem.text + ' • Шар ' + formatDepth(vItem.tier, vItem.subRow);
+          }
+        }
+        return;
+      }
+
       // Tap/Click-to-place or Tap-to-move mode has priority over selecting another item
       if (ui.placingId && !ui.mergePreviewActive) {
         var plItem = findItemById(ui.placingId);
@@ -2224,6 +2270,12 @@
       elPanelFile.classList.toggle('is-active', tabName === 'file');
       elPanelMerge.classList.toggle('is-active', tabName === 'merge');
     }
+
+    rootEl.querySelectorAll('[data-ib-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setMode(btn.getAttribute('data-ib-mode'));
+      });
+    });
 
     rootEl.querySelectorAll('[data-ib-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {

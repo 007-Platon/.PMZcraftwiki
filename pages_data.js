@@ -1,5 +1,5 @@
 ﻿// Auto-generated from Obsidian files in pages/
-window.WIKI_BUILD_VERSION = "20261220102512";
+window.WIKI_BUILD_VERSION = "20261220134900";
 window.WIKI_DATABASES = {
     "Гравці":  {
                    "filterTag":  "Player",
