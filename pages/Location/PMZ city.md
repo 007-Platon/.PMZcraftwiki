@@ -18,4 +18,8 @@ residents:
   - "[[Смоке]]"
   - "[[Martian Paw]]"
   - "[[Соня]]"
+parent: "[[Kingdom of PMZ]]"
+type:
+title:
+title_holder:
 ---

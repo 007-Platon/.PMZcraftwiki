@@ -77,6 +77,7 @@ function Download-MinecraftSkin {
 }
 
 $articles = @{}
+$articleFilePaths = @{}
 $databases = @{}
 $skins = @{}
 
@@ -235,6 +236,190 @@ if (Test-Path $pagesDir) {
             category = [string]$category
             relPath = [string]$relPath
         }
+        $articleFilePaths[$title] = $_.FullName
+    }
+
+    # =========================================================================
+    # Bi-directional Map <-> Obsidian Location Hierarchy Sync
+    # Priority: fill empty fields from either side; on conflict, Obsidian wins.
+    # =========================================================================
+    $mapDataPath = Join-Path $PSScriptRoot "map\base_map_data.js"
+    if (Test-Path $mapDataPath) {
+        try {
+            $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+            $mapRaw = [System.IO.File]::ReadAllText($mapDataPath, [System.Text.Encoding]::UTF8)
+            if ($mapRaw -match '(?s)^(.*?window\.PMZ_BASE_MAP_DATA\s*=\s*)(\{.*\})\s*;?\s*$') {
+                $mapPrefix = $matches[1]
+                $mapJsonStr = $matches[2]
+                $mapObj = $mapJsonStr | ConvertFrom-Json
+
+                if ($mapObj -and $mapObj.zones) {
+                    $normFn = { param([string]$s) if (-not $s) { return "" }; return (($s -replace '\s+', ' ').Trim().ToLower()) }
+                    $cleanFn = { param([string]$s) if (-not $s) { return "" }; return (($s -replace '\s+', ' ').Trim()) }
+                    $stripLinkFn = {
+                        param([string]$s)
+                        if (-not $s) { return "" }
+                        $t = $s.Trim()
+                        if ($t -match '^\[\[([^\]|]+)(?:\|[^\]]+)?\]\]$') { return $matches[1].Trim() }
+                        return ($t -replace '^!*\[\[', '' -replace '\]\]$', '').Trim()
+                    }
+
+                    # Collect Location articles
+                    $locArtByNorm = @{}
+                    $locArticles = @()
+                    foreach ($ak in $articles.Keys) {
+                        $a = $articles[$ak]
+                        $aCat = ($a.category + "").ToLower()
+                        $aTags = @($a.tags | ForEach-Object { ($_ + "").ToLower() })
+                        $isLoc = ($aCat -eq 'location' -or $aCat -eq 'locations' -or ($aTags -contains 'location') -or ($aTags -contains 'локація') -or ($aTags -contains 'локації'))
+                        if ($isLoc) {
+                            $locArticles += $a
+                            $nk = & $normFn $a.title
+                            if ($nk) { $locArtByNorm[$nk] = $a }
+                        }
+                    }
+
+                    # Index map zones
+                    $zonesById = @{}
+                    $zonesByLink = @{}
+                    $zonesByName = @{}
+                    foreach ($z in $mapObj.zones) {
+                        if ($z.id) { $zonesById[[string]$z.id] = $z }
+                        if ($z.link) {
+                            $lk = & $normFn ([string]$z.link)
+                            if ($lk -and -not $zonesByLink.ContainsKey($lk)) { $zonesByLink[$lk] = $z }
+                        }
+                        if ($z.name) {
+                            $zn = & $normFn ([string]$z.name)
+                            if ($zn -and -not $zonesByName.ContainsKey($zn)) { $zonesByName[$zn] = $z }
+                        }
+                    }
+
+                    $mapDirty = $false
+                    $mdUpdatedCount = 0
+                    $mapUpdatedCount = 0
+
+                    function Find-ZoneForTitle {
+                        param([string]$TargetTitle)
+                        $tk = & $normFn $TargetTitle
+                        if (-not $tk) { return $null }
+                        if ($zonesByLink.ContainsKey($tk)) { return $zonesByLink[$tk] }
+                        if ($zonesByName.ContainsKey($tk)) { return $zonesByName[$tk] }
+                        return $null
+                    }
+
+                    function Test-MapCycle {
+                        param([string]$ZoneId, [string]$CandidateParentId)
+                        if (-not $ZoneId -or -not $CandidateParentId) { return $false }
+                        if ($ZoneId -eq $CandidateParentId) { return $true }
+                        $curr = $CandidateParentId
+                        $guard = 0
+                        while ($curr -and $guard -lt 25) {
+                            if ($curr -eq $ZoneId) { return $true }
+                            if (-not $zonesById.ContainsKey($curr)) { break }
+                            $curr = [string]$zonesById[$curr].parentId
+                            $guard++
+                        }
+                        return $false
+                    }
+
+                    # Step A: Auto-link empty zone.link where name matches a Location article
+                    foreach ($a in $locArticles) {
+                        $z = Find-ZoneForTitle -TargetTitle $a.title
+                        if ($z) {
+                            $curLink = if ($z.PSObject.Properties['link']) { ([string]$z.link).Trim() } else { "" }
+                            if (-not $curLink) {
+                                $z | Add-Member -NotePropertyName 'link' -NotePropertyValue ([string]$a.title) -Force
+                                $zonesByLink[(& $normFn $a.title)] = $z
+                                $mapDirty = $true
+                                $mapUpdatedCount++
+                            }
+                        }
+                    }
+
+                    # Step B: Sync parent <-> parentId (Obsidian wins if both set; fill empty side otherwise)
+                    foreach ($a in $locArticles) {
+                        $z = Find-ZoneForTitle -TargetTitle $a.title
+                        if (-not $z) { continue }
+
+                        $meta = $a.metadata
+                        $mdParentRaw = ""
+                        foreach ($pk in @('parent', 'належить до', 'держава', 'state')) {
+                            if ($meta.ContainsKey($pk) -and -not [string]::IsNullOrWhiteSpace($meta[$pk])) {
+                                $mdParentRaw = [string]$meta[$pk]
+                                break
+                            }
+                        }
+                        $mdParentTarget = & $stripLinkFn $mdParentRaw
+
+                        $curMapParentId = if ($z.PSObject.Properties['parentId'] -and $z.parentId) { [string]$z.parentId } else { "" }
+                        $mapParentZone = if ($curMapParentId -and $zonesById.ContainsKey($curMapParentId)) { $zonesById[$curMapParentId] } else { $null }
+
+                        if ($mdParentTarget) {
+                            # Obsidian has explicit parent -> Obsidian wins -> update Map parentId
+                            $targetParentZone = Find-ZoneForTitle -TargetTitle $mdParentTarget
+                            if ($targetParentZone -and $targetParentZone.id -and ($curMapParentId -ne [string]$targetParentZone.id)) {
+                                if (-not (Test-MapCycle -ZoneId ([string]$z.id) -CandidateParentId ([string]$targetParentZone.id))) {
+                                    $z | Add-Member -NotePropertyName 'parentId' -NotePropertyValue ([string]$targetParentZone.id) -Force
+                                    $mapDirty = $true
+                                    $mapUpdatedCount++
+                                }
+                            }
+                        } elseif ($mapParentZone) {
+                            # Obsidian parent is empty, Map has valid parentId -> write parent into .md frontmatter
+                            $pLink = if ($mapParentZone.PSObject.Properties['link'] -and $mapParentZone.link) { [string]$mapParentZone.link } else { "" }
+                            $pCleanName = & $cleanFn ([string]$mapParentZone.name)
+                            $pDisplayTitle = if ($pLink -and $locArtByNorm.ContainsKey((& $normFn $pLink))) {
+                                $locArtByNorm[(& $normFn $pLink)].title
+                            } elseif ($pCleanName -and $locArtByNorm.ContainsKey((& $normFn $pCleanName))) {
+                                $locArtByNorm[(& $normFn $pCleanName)].title
+                            } else {
+                                $pCleanName
+                            }
+
+                            if ($pDisplayTitle) {
+                                $wikiVal = "[[$pDisplayTitle]]"
+                                $meta['parent'] = $wikiVal
+
+                                $mdPath = $articleFilePaths[$a.title]
+                                if ($mdPath -and (Test-Path $mdPath)) {
+                                    $mdText = [System.IO.File]::ReadAllText($mdPath, [System.Text.Encoding]::UTF8)
+                                    $nl = if ($mdText.Contains("`r`n")) { "`r`n" } else { "`n" }
+                                    if ($mdText -match '(?s)^---\r?\n(.*?)\r?\n---(.*)$') {
+                                        $fmBlock = $matches[1]
+                                        $restBlock = $matches[2]
+                                        $newLine = "parent: `"$wikiVal`""
+                                        if ($fmBlock -match '(?m)^parent\s*:\s*$') {
+                                            $fmUpdated = [regex]::Replace($fmBlock, '(?m)^parent\s*:\s*$', $newLine, 1)
+                                        } elseif ($fmBlock -notmatch '(?m)^parent\s*:') {
+                                            $fmUpdated = $fmBlock.TrimEnd("`r", "`n") + $nl + $newLine
+                                        } else {
+                                            $fmUpdated = $fmBlock
+                                        }
+                                        if ($fmUpdated -ne $fmBlock) {
+                                            $newMdText = "---" + $nl + $fmUpdated + $nl + "---" + $restBlock
+                                            [System.IO.File]::WriteAllText($mdPath, $newMdText, $utf8NoBom)
+                                            $mdUpdatedCount++
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if ($mapDirty) {
+                        $newMapJson = $mapObj | ConvertTo-Json -Depth 10 -Compress
+                        $newMapContent = $mapPrefix + $newMapJson + ";" + "`n"
+                        [System.IO.File]::WriteAllText($mapDataPath, $newMapContent, $utf8NoBom)
+                    }
+                    if ($mdUpdatedCount -gt 0 -or $mapUpdatedCount -gt 0) {
+                        Write-Host "Map <-> Obsidian sync: updated $mdUpdatedCount .md file(s) and $mapUpdatedCount map field(s)"
+                    }
+                }
+            }
+        } catch {
+            Write-Host "Warning: Map <-> Obsidian sync skipped due to error: $_"
+        }
     }
 
     # Also embed any local PNG referenced explicitly in article metadata (skin / head)
@@ -341,6 +526,7 @@ $versionedAssets = @(
     'map/base_map_data.js',
     'map/tiles_manifest.js',
     'location_map_widget.js',
+    'location_tree.js',
     'iceberg.css',
     'base_iceberg_data.js',
     'iceberg.js',

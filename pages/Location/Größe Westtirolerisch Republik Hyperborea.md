@@ -13,5 +13,10 @@ residents:
   - "[[Олійник]]"
   - "[[Микита]]"
 old_name: Велика пінусоїдська республіка "ДНР"
+type: Держава
+parent:
+title: Великий Вождь
+title_holder:
+  - "[[Олександр The Great Brokul]]"
 ---
 

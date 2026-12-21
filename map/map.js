@@ -811,6 +811,7 @@
   function finishDataLoad() {
     decompressAllZones(state.data.zones);
     ensureObjectTiers(state.data);
+    syncMapFromWikiArticles();
     state.data.zones.forEach(z => invalidateZoneCache(z));
     els.settingMapName.value = state.data.mapName || 'PMZ Server Map';
     els.settingOriginX.value = state.data.originX;
@@ -831,6 +832,56 @@
     updateInspectorUI();
     applyUrlFocusFromQuery();
     render();
+  }
+
+  function syncMapFromWikiArticles() {
+    if (!window.WIKI_ARTICLES || typeof window.WIKI_ARTICLES !== 'object') return;
+    const norm = s => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const stripLink = s => {
+      const t = String(s || '').trim();
+      const m = t.match(/^\[\[([^\]|]+)(?:\|[^\]]+)?\]\]$/);
+      return m ? m[1].trim() : t.replace(/^!*\[\[/, '').replace(/\]\]$/, '').trim();
+    };
+
+    const locArtByNorm = new Map();
+    Object.keys(window.WIKI_ARTICLES).forEach(k => {
+      const a = window.WIKI_ARTICLES[k];
+      if (!a) return;
+      const cat = String(a.category || '').toLowerCase();
+      if (cat === 'templates') return;
+      const tags = (a.tags || []).map(t => String(t || '').toLowerCase());
+      if (cat === 'location' || cat === 'locations' || tags.includes('location') || tags.includes('локація') || tags.includes('локації')) {
+        locArtByNorm.set(norm(a.title), a);
+      }
+    });
+
+    const zones = state.data.zones || [];
+    const zoneByLink = new Map();
+    const zoneByName = new Map();
+    zones.forEach(z => {
+      if (!z) return;
+      if (!z.link) {
+        const matched = locArtByNorm.get(norm(z.name));
+        if (matched) z.link = matched.title;
+      }
+      if (z.link) zoneByLink.set(norm(z.link), z);
+      if (z.name && !zoneByName.has(norm(z.name))) zoneByName.set(norm(z.name), z);
+    });
+
+    // Apply explicit Obsidian `parent` overrides (Obsidian wins on conflict)
+    zones.forEach(z => {
+      if (!z) return;
+      const art = (z.link ? locArtByNorm.get(norm(z.link)) : null) || locArtByNorm.get(norm(z.name));
+      if (!art || !art.metadata) return;
+      const m = art.metadata;
+      const pRaw = (m.parent || m['належить до'] || m['держава'] || m.state || '').trim();
+      if (!pRaw) return;
+      const pKey = norm(stripLink(pRaw));
+      const pZone = zoneByLink.get(pKey) || zoneByName.get(pKey);
+      if (pZone && pZone.id && pZone.id !== z.id && !wouldCreateCycle(z.id, pZone.id)) {
+        z.parentId = pZone.id;
+      }
+    });
   }
 
   let urlFocusApplied = false;
@@ -6959,10 +7010,80 @@
     const mc = worldToMinecraft(wx, wy);
     els.infoCardCoords.textContent = `Координати Minecraft: X: ${mc.x}, Z: ${mc.z}`;
 
-    if (target.link) {
+    // Enrich info card with synced Obsidian Wiki metadata (type, title/owner, parent) + Evolution Tree link
+    let wikiMetaEl = document.getElementById('info-card-wiki-meta');
+    if (!wikiMetaEl && els.infoCard) {
+      wikiMetaEl = document.createElement('div');
+      wikiMetaEl.id = 'info-card-wiki-meta';
+      wikiMetaEl.style.cssText = 'font-size:11.5px; color:#c8d0da; margin:6px 0 8px; display:flex; flex-direction:column; gap:3px; line-height:1.35;';
+      els.infoCardCoords.insertAdjacentElement('afterend', wikiMetaEl);
+    }
+
+    const norm = s => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const stripWiki = s => String(s || '').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, t, a) => (a || t).trim()).trim();
+    let matchedArt = null;
+    if (window.WIKI_ARTICLES) {
+      const targetKey = norm(target.link || target.name);
+      for (const ak of Object.keys(window.WIKI_ARTICLES)) {
+        if (norm(ak) === targetKey) {
+          matchedArt = window.WIKI_ARTICLES[ak];
+          break;
+        }
+      }
+    }
+
+    if (wikiMetaEl) {
+      const lines = [];
+      const meta = (matchedArt && matchedArt.metadata) ? matchedArt.metadata : {};
+      const locType = (meta.type || meta['тип'] || meta['характеристика'] || '').trim();
+      if (locType) lines.push(`<div><span style="color:#8b949e;">Тип:</span> <b style="color:#6ee7b7;">${locType}</b></div>`);
+
+      const titleVal = (meta.title || meta['титул'] || '').trim();
+      const holderVal = stripWiki(meta.title_holder || meta.titleHolder || meta['титулований'] || meta['хто титулований'] || meta.ruler || '');
+      const ownerVal = stripWiki(meta.owner || meta.owners || meta['власник'] || meta['кому належить'] || '');
+      if (titleVal || holderVal) {
+        lines.push(`<div><span style="color:#8b949e;">${titleVal || 'Правитель'}:</span> ${holderVal || '—'}</div>`);
+      } else if (ownerVal) {
+        lines.push(`<div><span style="color:#8b949e;">Власник:</span> ${ownerVal}</div>`);
+      }
+
+      if (target.parentId) {
+        const pZone = (state.data.zones || []).find(z => z.id === target.parentId);
+        if (pZone) {
+          lines.push(`<div><span style="color:#8b949e;">У складі:</span> ${(pZone.name || '').replace(/\n/g, ' ')}</div>`);
+        }
+      }
+      wikiMetaEl.innerHTML = lines.join('');
+      wikiMetaEl.style.display = lines.length ? 'flex' : 'none';
+    }
+
+    const wikiPageName = target.link || (matchedArt ? matchedArt.title : '');
+    let evoLinkBtn = document.getElementById('info-card-evo-btn');
+    if (!evoLinkBtn && els.infoCardLinkContainer) {
+      evoLinkBtn = document.createElement('a');
+      evoLinkBtn.id = 'info-card-evo-btn';
+      evoLinkBtn.className = 'info-card-link-btn tool-btn';
+      evoLinkBtn.style.cssText = 'margin-top:6px; justify-content:center; width:100%; box-sizing:border-box;';
+      evoLinkBtn.innerHTML = '<img src="icons/mc/filled_map.png" class="mc-icon" alt=""><span>Еволюція локацій</span>';
+      els.infoCardLinkContainer.appendChild(evoLinkBtn);
+    }
+
+    if (wikiPageName) {
       els.infoCardLinkContainer.style.display = 'block';
-      els.infoCardLinkBtn.href = `../empty.html?page=${encodeURIComponent(target.link)}`;
-      els.infoCardLinkText.textContent = `Читати: ${target.link}`;
+      els.infoCardLinkBtn.style.display = '';
+      els.infoCardLinkBtn.href = `../empty.html?page=${encodeURIComponent(wikiPageName)}`;
+      els.infoCardLinkText.textContent = `Читати: ${wikiPageName}`;
+      if (evoLinkBtn) {
+        evoLinkBtn.style.display = 'inline-flex';
+        evoLinkBtn.href = `../empty.html?page=${encodeURIComponent('Еволюція локацій')}&focus=${encodeURIComponent(wikiPageName)}`;
+      }
+    } else if (target.id) {
+      els.infoCardLinkContainer.style.display = 'block';
+      els.infoCardLinkBtn.style.display = 'none';
+      if (evoLinkBtn) {
+        evoLinkBtn.style.display = 'inline-flex';
+        evoLinkBtn.href = `../empty.html?page=${encodeURIComponent('Еволюція локацій')}&focus=${encodeURIComponent(target.id)}`;
+      }
     } else {
       els.infoCardLinkContainer.style.display = 'none';
     }

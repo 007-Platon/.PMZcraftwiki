@@ -6,21 +6,22 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>PMZ Craft Wiki</title>
-<link rel="stylesheet" href="style.css?v=20261221101645">
-<link rel="stylesheet" href="template_styles.css?v=20261221101645">
-<link rel="stylesheet" href="iceberg.css?v=20261221101645">
+<link rel="stylesheet" href="style.css?v=20261221122856">
+<link rel="stylesheet" href="template_styles.css?v=20261221122856">
+<link rel="stylesheet" href="iceberg.css?v=20261221122856">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="apple-touch-icon" href="images/logo.png">
 <link rel="icon" href="images/logo.png">
-<script src="marked.min.js?v=20261221101645"></script>
-<script src="pages_data.js?v=20261221101645"></script>
-<script src="skin_renderer.js?v=20261221101645"></script>
-<script src="evolution_graph.js?v=20261221101645"></script>
-<script src="map/base_map_data.js?v=20261221101645"></script>
-<script src="map/tiles_manifest.js?v=20261221101645"></script>
-<script src="location_map_widget.js?v=20261221101645"></script>
-<script src="base_iceberg_data.js?v=20261221101645"></script>
-<script src="iceberg.js?v=20261221101645"></script>
+<script src="marked.min.js?v=20261221122856"></script>
+<script src="pages_data.js?v=20261221122856"></script>
+<script src="skin_renderer.js?v=20261221122856"></script>
+<script src="evolution_graph.js?v=20261221122856"></script>
+<script src="map/base_map_data.js?v=20261221122856"></script>
+<script src="map/tiles_manifest.js?v=20261221122856"></script>
+<script src="location_map_widget.js?v=20261221122856"></script>
+<script src="location_tree.js?v=20261221122856"></script>
+<script src="base_iceberg_data.js?v=20261221122856"></script>
+<script src="iceberg.js?v=20261221122856"></script>
 <style>
   @font-face {
     font-family: 'MinecraftSeven';
@@ -2295,6 +2296,175 @@
   }
 
   /* =====================================================================
+     LOCATION EVOLUTION TREE ("Еволюція локацій") — extends .pmz-evo-*
+     ===================================================================== */
+  .pmz-evo-legend-chip.is-active-cat {
+    border-color: var(--chip-color, #4ade80);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+  .pmz-loc-evo-node {
+    padding: 5px 9px 5px 6px !important;
+  }
+  .pmz-loc-evo-node.is-state-node {
+    box-shadow: 0 0 0 1px var(--node-accent, #d6bf2e), 0 6px 18px rgba(0, 0, 0, 0.48);
+  }
+  .pmz-loc-evo-node.is-map-only {
+    border-style: dashed;
+    opacity: 0.92;
+  }
+  .pmz-loc-evo-icon-box {
+    width: 44px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #14161a;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 2px;
+    box-sizing: border-box;
+  }
+  .pmz-loc-evo-banner-img {
+    height: 42px;
+    width: auto;
+    max-width: 36px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.65));
+  }
+  .pmz-loc-evo-logo-img {
+    max-width: 40px;
+    max-height: 40px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.65));
+  }
+  .pmz-loc-evo-type-icon {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+  .pmz-loc-evo-type-pill {
+    font-size: 10px;
+    color: #dce2ea;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0 5px;
+    line-height: 1.45;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pmz-loc-evo-title-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+    font-size: 10.5px;
+    color: #facc15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pmz-loc-evo-title-row span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pmz-loc-evo-mini-head {
+    width: 14px;
+    height: 14px;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+    border: 1px solid rgba(0, 0, 0, 0.55);
+    background: #141619;
+  }
+  .pmz-loc-evo-drawer-thumb {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    background: #14161a;
+    border: 1px solid #2b2f38;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    box-sizing: border-box;
+  }
+  .pmz-loc-evo-drawer-banner {
+    height: 38px;
+    width: auto;
+    image-rendering: pixelated;
+  }
+  .pmz-loc-evo-drawer-logo {
+    max-width: 40px;
+    max-height: 40px;
+    object-fit: contain;
+  }
+  .pmz-loc-evo-drawer-icon {
+    width: 28px;
+    height: 28px;
+    image-rendering: pixelated;
+  }
+  .pmz-loc-evo-drawer-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pmz-loc-evo-drawer-title-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pmz-loc-evo-title-badge {
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 11px;
+    color: #facc15;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.34);
+    padding: 2px 7px;
+    letter-spacing: 0.3px;
+  }
+  .pmz-loc-evo-drawer-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .pmz-infobox-territories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .pmz-territory-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    background: #1d2025;
+    border: 1px solid #343841;
+    color: #8bb3f8 !important;
+    text-decoration: none !important;
+    font-size: 12px;
+    line-height: 1.3;
+    transition: border-color 0.12s ease, background-color 0.12s ease;
+  }
+  a.pmz-territory-chip:hover {
+    border-color: #1f8a52;
+    background: #262a31;
+    color: #ffffff !important;
+  }
+  .pmz-territory-chip img {
+    height: 16px;
+    width: auto;
+    image-rendering: pixelated;
+  }
+
+  /* =====================================================================
      ARTICLE IMAGES — MINECRAFT PARCHMENT MAP FRAME & LIGHTBOX
      ===================================================================== */
   .pmz-mc-map-figure {
@@ -2310,8 +2480,8 @@
     max-width: 100%;
     box-sizing: border-box;
     border: 18px solid transparent;
-    -webkit-border-image: url("images/icons/map-frame.png?v=20261221101645") 14 fill round;
-    border-image-source: url("images/icons/map-frame.png?v=20261221101645");
+    -webkit-border-image: url("images/icons/map-frame.png?v=20261221122856") 14 fill round;
+    border-image-source: url("images/icons/map-frame.png?v=20261221122856");
     border-image-slice: 14 fill;
     border-image-repeat: round;
     image-rendering: pixelated;
@@ -2848,8 +3018,8 @@
     display: block;
     background: #1a1c20;
     border: 10px solid transparent;
-    -webkit-border-image: url("images/icons/map-frame.png?v=20261221101645") 14 fill round;
-    border-image-source: url("images/icons/map-frame.png?v=20261221101645");
+    -webkit-border-image: url("images/icons/map-frame.png?v=20261221122856") 14 fill round;
+    border-image-source: url("images/icons/map-frame.png?v=20261221122856");
     border-image-slice: 14 fill;
     border-image-repeat: round;
     image-rendering: pixelated;
@@ -3708,7 +3878,7 @@
   }
 </style>
 <link rel="stylesheet" href="wiki_common.css">
-<link rel="stylesheet" href="minecraft_fonts.css?v=20261221101645" id="pmz-minecraft-fonts">
+<link rel="stylesheet" href="minecraft_fonts.css?v=20261221122856" id="pmz-minecraft-fonts">
 <script>try{if(localStorage.getItem('pmz_font_mode')==='default'){var l=document.getElementById('pmz-minecraft-fonts');if(l)l.disabled=true;}}catch(e){}</script>
 </head>
 <body class="skin-vector-legacy mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Minecraft_Wiki page-Main_Page rootpage-Minecraft_Wiki skin-vector action-view wgl-darkmode wgl-theme-dark"><div id="mw-page-base" class="noprint"></div>
@@ -5005,6 +5175,40 @@
       return;
     }
 
+    if (page.toLowerCase() === 'еволюція локацій' || page.toLowerCase() === 'дерево локацій') {
+      document.title = 'Еволюція локацій - PMZ Craft Wiki';
+      if (pageHeading) pageHeading.textContent = 'Еволюція локацій';
+      renderNavTabs([
+        { label: 'Головна', href: 'index.html', title: 'Перейти на головну сторінку' },
+        { label: 'Локації', href: 'empty.html?page=' + encodeURIComponent('Локації') },
+        { label: 'Еволюція локацій', href: 'empty.html?page=' + encodeURIComponent('Еволюція локацій'), active: true }
+      ]);
+
+      rootElem.innerHTML =
+        '<div class="mp-wrapper plainlinks">' +
+        '  <div class="mp-section" style="width: 100%;">' +
+        '    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">' +
+        '      <a class="pmz-profile-back" style="margin:0;" href="empty.html?page=' + encodeURIComponent('Локації') + '">← Усі локації</a>' +
+        '      <a class="pmz-list-doc-btn" href="map/index.html" title="Відкрити інтерактивну мапу сервера">Повна мапа ↗</a>' +
+        '    </div>' +
+        '    <div id="pmz-loc-evolution-root"></div>' +
+        '  </div>' +
+        '</div>';
+
+      var locEvoRoot = document.getElementById('pmz-loc-evolution-root');
+      if (locEvoRoot && typeof window.PMZLocationTree !== 'undefined') {
+        window.PMZLocationTree.createLocationEvolutionMap(locEvoRoot, {
+          articles: articles,
+          getPlayerSkinInfo: getPlayerSkinInfo,
+          findPlayerArticle: findPlayerArticle,
+          focusLocation: params.get('focus') || ''
+        });
+      } else {
+        renderPlaceholder('Еволюція локацій', 'Не вдалося завантажити модуль дерева локацій.');
+      }
+      return;
+    }
+
     if (page.toLowerCase() === 'випадкова сторінка' || page.toLowerCase() === 'random' || page.toLowerCase() === 'special:random') {
       var randomTarget = pickRandomArticleTitle(params.get('from') || '');
       if (randomTarget) {
@@ -5434,14 +5638,25 @@
         // ===============================================================
         // SPECIALIZED LOCATIONS CATALOG VIEW (Logo + Banner side-by-side + Map Sync)
         // ===============================================================
+        var locModel = (typeof window.PMZLocationMap !== 'undefined' && window.PMZLocationMap.buildUnifiedLocationsModel)
+          ? window.PMZLocationMap.buildUnifiedLocationsModel(articles, { includeMapOnly: false })
+          : null;
+
         html += '<div class="mp-section" style="width: 100%;">';
         html += '  <div class="pmz-players-toolbar">';
         html += '    <div class="pmz-players-title-group">';
         html += '      <span class="pmz-players-heading">Список локацій</span>';
         html += '      <span class="pmz-players-count" id="locations-visible-count">Усього: ' + matchingItems.length + '</span>';
+        html += '      <a class="pmz-list-doc-btn" href="empty.html?page=' + encodeURIComponent('Еволюція локацій') + '" title="Інтерактивне дерево держав, поселень і територій">Еволюція локацій</a>';
         html += '    </div>';
         html += '    <div class="pmz-players-controls">';
-        html += '      <input type="search" id="location-search-box" class="player-filter-input" style="margin: 0; max-width: 240px;" placeholder="Пошук локації...">';
+        html += '      <div class="pmz-mode-pills" role="group" aria-label="Фільтр за категорією локацій">';
+        html += '        <button type="button" class="pmz-pill-btn active" data-loc-cat="all">Усі</button>';
+        html += '        <button type="button" class="pmz-pill-btn" data-loc-cat="state">Держави</button>';
+        html += '        <button type="button" class="pmz-pill-btn" data-loc-cat="settlement">Поселення</button>';
+        html += '        <button type="button" class="pmz-pill-btn" data-loc-cat="structure">Споруди</button>';
+        html += '      </div>';
+        html += '      <input type="search" id="location-search-box" class="player-filter-input" style="margin: 0; max-width: 240px;" placeholder="Пошук локації, типу, титулу...">';
         html += '    </div>';
         html += '  </div>';
 
@@ -5451,24 +5666,38 @@
           html += '  <div class="pmz-locations-grid" id="locations-roster-grid">';
           matchingItems.forEach(function(item) {
             var mapMatch = (typeof window.PMZLocationMap !== 'undefined') ? window.PMZLocationMap.findLocationOnMap(item) : null;
+            var meta = item.metadata || {};
+            var typeInfo = (typeof window.PMZLocationMap !== 'undefined' && window.PMZLocationMap.getLocationTypeInfo)
+              ? window.PMZLocationMap.getLocationTypeInfo(meta, mapMatch)
+              : { shortLabel: (mapMatch ? mapMatch.tierShort : 'Локація'), label: (mapMatch ? mapMatch.tierLabel : 'PMZ Craft'), category: 'settlement' };
             var media = getLocationMedia(item, mapMatch);
             var pageUrl = 'empty.html?page=' + encodeURIComponent(item.title);
-            var accentColor = (mapMatch && mapMatch.fillColor) ? mapMatch.fillColor : '#137342';
-            var tierBadge = (mapMatch && mapMatch.tierShort) ? mapMatch.tierShort : 'Локація';
+            var accentColor = (mapMatch && mapMatch.fillColor) ? mapMatch.fillColor : (typeInfo.category === 'state' ? '#d6bf2e' : '#137342');
+            var tierBadge = typeInfo.shortLabel;
             var coordsStr = (mapMatch && mapMatch.mcCoords) ? ('X: ' + mapMatch.mcCoords.x + ', Z: ' + mapMatch.mcCoords.z) : '';
-            var parentStr = (mapMatch && mapMatch.parent) ? mapMatch.parent.name : '';
-            var meta = item.metadata || {};
+            var uNode = (locModel && locModel.byKey[item.title.trim().toLowerCase()]) || null;
+            var parentStr = '';
+            if (uNode && uNode.parentId && locModel.byKey[uNode.parentId]) {
+              parentStr = locModel.byKey[uNode.parentId].title;
+            } else if (mapMatch && mapMatch.parent) {
+              parentStr = mapMatch.parent.name;
+            }
+            var childCount = (uNode && uNode.childrenIds) ? uNode.childrenIds.length : 0;
             var ownerStr = (meta.owner || meta.owners || meta['власник'] || meta['власники'] || meta['кому належить'] || '').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, '$2$1').trim();
+            var titleStr = (meta.title || meta['титул'] || '') + ' ' + (meta.title_holder || meta['титулований'] || meta['хто титулований'] || meta.titles || meta['титули'] || '');
             var altSearchStr = (meta.alt_name || meta.subtitle || meta.native_name || meta['підназва'] || meta['альтернативна назва'] || '') + ' ' + (meta.old_name || meta.former_name || meta.previous_name || meta['стара назва'] || meta['колишня назва'] || '');
-            var searchIndex = (item.title + ' ' + altSearchStr + ' ' + tierBadge + ' ' + parentStr + ' ' + ownerStr + ' ' + coordsStr).toLowerCase();
+            var searchIndex = (item.title + ' ' + altSearchStr + ' ' + tierBadge + ' ' + typeInfo.label + ' ' + parentStr + ' ' + ownerStr + ' ' + titleStr + ' ' + coordsStr).toLowerCase();
 
             var hasLogo = !!media.logo;
             var hasBanner = !!media.banner;
             var pairClass = 'pmz-loc-media-pair' + ((hasLogo && hasBanner) ? ' dual' : ' single');
 
-            html += '    <a class="pmz-location-card" href="' + pageUrl + '" style="--loc-accent: ' + escapeHtml(accentColor) + ';" data-search="' + escapeHtml(searchIndex) + '" title="Відкрити локацію ' + escapeHtml(item.title) + '">';
+            html += '    <a class="pmz-location-card" href="' + pageUrl + '" style="--loc-accent: ' + escapeHtml(accentColor) + ';" data-search="' + escapeHtml(searchIndex) + '" data-loc-category="' + escapeHtml(typeInfo.category) + '" title="Відкрити локацію ' + escapeHtml(item.title) + '">';
             html += '      <div class="pmz-location-card-stage">';
             html += '        <span class="pmz-stage-badge">' + escapeHtml(tierBadge) + '</span>';
+            if (childCount > 0) {
+              html += '        <span class="pmz-year-badge">+' + childCount + ' терит.</span>';
+            }
             html += '        <div class="' + pairClass + '">';
             if (hasLogo) {
               html += '          <img class="pmz-loc-card-logo" src="' + escapeHtml(media.logo) + '" alt="' + escapeHtml(item.title) + '" decoding="async" loading="lazy" onload="if(this.naturalWidth<=128&&this.naturalHeight<=128){this.style.imageRendering=\'pixelated\';}" onerror="this.style.display=\'none\';" />';
@@ -5489,7 +5718,7 @@
             }
             html += '      </div>';
             html += '      <div class="pmz-location-card-footer">';
-            html += '        <span class="pmz-location-card-parent">' + escapeHtml(parentStr || (mapMatch ? mapMatch.tierLabel : 'PMZ Craft')) + '</span>';
+            html += '        <span class="pmz-location-card-parent">' + escapeHtml(parentStr || typeInfo.label || 'PMZ Craft') + '</span>';
             html += '        <span class="pmz-player-card-cta">Детальніше →</span>';
             html += '      </div>';
             html += '    </a>';
@@ -5503,22 +5732,37 @@
 
         var locSearch = document.getElementById('location-search-box');
         var locCount = document.getElementById('locations-visible-count');
-        if (locSearch) {
-          locSearch.addEventListener('input', function() {
-            var q = this.value.trim().toLowerCase();
-            var cards = rootElem.querySelectorAll('#locations-roster-grid .pmz-location-card');
-            var visible = 0;
-            cards.forEach(function(card) {
-              var hay = card.getAttribute('data-search') || '';
-              var show = !q || hay.indexOf(q) !== -1;
-              card.style.display = show ? '' : 'none';
-              if (show) visible++;
-            });
-            if (locCount) {
-              locCount.textContent = q ? ('Знайдено: ' + visible + ' з ' + matchingItems.length) : ('Усього: ' + matchingItems.length);
-            }
+        var activeLocCat = 'all';
+
+        function applyLocationCatalogFilters() {
+          var q = locSearch ? locSearch.value.trim().toLowerCase() : '';
+          var cards = rootElem.querySelectorAll('#locations-roster-grid .pmz-location-card');
+          var visible = 0;
+          cards.forEach(function(card) {
+            var hay = card.getAttribute('data-search') || '';
+            var cat = card.getAttribute('data-loc-category') || 'settlement';
+            var matchCat = (activeLocCat === 'all') || (cat === activeLocCat) || (activeLocCat === 'settlement' && cat === 'region');
+            var show = matchCat && (!q || hay.indexOf(q) !== -1);
+            card.style.display = show ? '' : 'none';
+            if (show) visible++;
           });
+          if (locCount) {
+            locCount.textContent = (q || activeLocCat !== 'all') ? ('Знайдено: ' + visible + ' з ' + matchingItems.length) : ('Усього: ' + matchingItems.length);
+          }
         }
+
+        if (locSearch) {
+          locSearch.addEventListener('input', applyLocationCatalogFilters);
+        }
+        rootElem.querySelectorAll('[data-loc-cat]').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            activeLocCat = btn.getAttribute('data-loc-cat');
+            rootElem.querySelectorAll('[data-loc-cat]').forEach(function(b) {
+              b.classList.toggle('active', b === btn);
+            });
+            applyLocationCatalogFilters();
+          });
+        });
         return;
       }
 
@@ -5822,7 +6066,8 @@
         var hiddenKeys = {
           'skin': true, 'head': true, 'image': true, 'avatar': true,
           'model': true, 'slim': true, 'role': true, 'роль': true,
-          'rank': true, 'ранг': true, 'nick': true, 'nickname': true, 'username': true
+          'rank': true, 'ранг': true, 'nick': true, 'nickname': true, 'username': true,
+          'title': true, 'титул': true, 'titles': true, 'титули': true
         };
 
         var dossierRowsHtml = '';
@@ -5830,6 +6075,31 @@
           dossierRowsHtml += '<div class="pmz-dossier-row">';
           dossierRowsHtml += '  <span class="pmz-dossier-key">Нік Minecraft:</span>';
           dossierRowsHtml += '  <span class="pmz-dossier-val">' + escapeHtml(pNick) + '<button type="button" class="pmz-copy-btn" id="copy-nick-btn" title="Скопіювати нік">Копіювати</button></span>';
+          dossierRowsHtml += '</div>';
+        }
+
+        // Automatically collect territorial titles from Locations + optional personal player title
+        var playerTitleBadges = [];
+        var personalTitleRaw = (pMeta.title || pMeta['титул'] || pMeta.titles || pMeta['титули'] || '').trim();
+        if (personalTitleRaw) {
+          personalTitleRaw.split(/[,;\r\n]+/).forEach(function(pt) {
+            var cleanPt = pt.trim();
+            if (cleanPt) playerTitleBadges.push('<span class="pmz-loc-evo-title-badge">' + formatMetaValue(cleanPt) + '</span>');
+          });
+        }
+        if (typeof window.PMZLocationMap !== 'undefined' && window.PMZLocationMap.getPlayerTitlesFromLocations) {
+          var locTitlesForPlayer = window.PMZLocationMap.getPlayerTitlesFromLocations(article.title, articles);
+          locTitlesForPlayer.forEach(function(lt) {
+            playerTitleBadges.push(
+              '<span class="pmz-loc-evo-title-badge">' + escapeHtml(lt.title) + '</span> — ' +
+              buildWikilinkHtml(lt.locationTitle, lt.locationTitle)
+            );
+          });
+        }
+        if (playerTitleBadges.length > 0) {
+          dossierRowsHtml += '<div class="pmz-dossier-row">';
+          dossierRowsHtml += '  <span class="pmz-dossier-key">Титули:</span>';
+          dossierRowsHtml += '  <span class="pmz-dossier-val" style="display:flex; flex-direction:column; gap:5px;">' + playerTitleBadges.map(function(b) { return '<div>' + b + '</div>'; }).join('') + '</span>';
           dossierRowsHtml += '</div>';
         }
         for (var mk in pMeta) {
@@ -6175,7 +6445,16 @@
         var lOwner = (lMeta.owner || lMeta.owners || lMeta['власник'] || lMeta['власники'] || lMeta['кому належить'] || '').trim();
         var lBuilt = (lMeta.built || lMeta.build_date || lMeta.founded || lMeta.date || lMeta['дата побудови'] || lMeta['дата заснування'] || '').trim();
         var lEra = (lMeta.years || lMeta.era || lMeta.period || lMeta['період'] || '').trim();
-        var lType = (lMeta.type || lMeta['тип'] || (mapMatch ? mapMatch.tierLabel : '')).trim();
+        var lTypeInfo = (typeof window.PMZLocationMap !== 'undefined' && window.PMZLocationMap.getLocationTypeInfo)
+          ? window.PMZLocationMap.getLocationTypeInfo(lMeta, mapMatch)
+          : { label: (lMeta.type || lMeta['тип'] || (mapMatch ? mapMatch.tierLabel : '')).trim(), shortLabel: 'Локація', category: 'settlement' };
+        var lType = lTypeInfo.label;
+        var lTitles = (typeof window.PMZLocationMap !== 'undefined' && window.PMZLocationMap.parseLocationTitles)
+          ? window.PMZLocationMap.parseLocationTitles(lMeta)
+          : [];
+        var lChildren = (typeof window.PMZLocationMap !== 'undefined' && window.PMZLocationMap.getLocationChildren)
+          ? window.PMZLocationMap.getLocationChildren(article.title, articles)
+          : [];
         var lParentManual = (lMeta.parent || lMeta.state || lMeta['держава'] || lMeta['належить до'] || '').trim();
         var lCoordsManual = (lMeta.coords || lMeta.coordinates || lMeta['координати'] || '').trim();
         var lResidentsManual = (lMeta.residents || lMeta['мешканці'] || '').trim();
@@ -6199,8 +6478,20 @@
           }
         });
 
-        // Back link
-        artHtml += '<a class="pmz-profile-back" href="empty.html?page=' + encodeURIComponent('Локації') + '">← Усі локації</a>';
+        // Map player title overrides for owner cards (so Platon's card on Sigma Plato's Empire shows "Імператор")
+        var ownerTitleByPlayer = {};
+        lTitles.forEach(function(lt) {
+          if (lt.holderTarget && lt.title) {
+            var hk = lt.holderTarget.toLowerCase();
+            if (!ownerTitleByPlayer[hk]) ownerTitleByPlayer[hk] = lt.title;
+          }
+        });
+
+        // Back link + quick jump to Evolution of Locations tree
+        artHtml += '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">';
+        artHtml += '  <a class="pmz-profile-back" style="margin:0;" href="empty.html?page=' + encodeURIComponent('Локації') + '">← Усі локації</a>';
+        artHtml += '  <a class="pmz-list-doc-btn" href="empty.html?page=' + encodeURIComponent('Еволюція локацій') + '&focus=' + encodeURIComponent(article.title) + '" title="Показати локацію на дереві еволюції">На дереві локацій</a>';
+        artHtml += '</div>';
 
         // Header: ONLY logo/banner + title (never map here; map is exclusively inside the Infobox!)
         artHtml += '<div class="pmz-loc-topbar">';
@@ -6244,6 +6535,31 @@
           if (valHtml) infoRows.push({ label: label, html: valHtml });
         }
 
+        // Territorial Titles & Title Holders
+        var titleHolderCanvases = [];
+        if (lTitles.length > 0) {
+          var titlesHtml = '<div class="pmz-loc-evo-drawer-titles">';
+          lTitles.forEach(function(lt, tIdx) {
+            var pArt = lt.holderTarget ? findPlayerArticle(lt.holderTarget) : null;
+            titlesHtml += '<div class="pmz-loc-evo-drawer-title-item">';
+            if (lt.title) {
+              titlesHtml += '<span class="pmz-loc-evo-title-badge">' + escapeHtml(lt.title) + '</span>';
+            }
+            if (pArt) {
+              titleHolderCanvases.push({ idx: tIdx, playerArticle: pArt });
+              titlesHtml += '<a class="pmz-resident-chip" href="empty.html?page=' + encodeURIComponent(pArt.title) + '">';
+              titlesHtml += '  <canvas class="pmz-resident-head-canvas" width="32" height="32" data-loc-title-idx="' + tIdx + '" aria-hidden="true"></canvas>';
+              titlesHtml += '  <span>' + escapeHtml(pArt.title) + '</span>';
+              titlesHtml += '</a>';
+            } else if (lt.holderLabel) {
+              titlesHtml += '<span>' + escapeHtml(lt.holderLabel) + '</span>';
+            }
+            titlesHtml += '</div>';
+          });
+          titlesHtml += '</div>';
+          addInfoRow(lTitles.length > 1 ? 'Титули' : 'Титул', titlesHtml);
+        }
+
         // If no owner is set yet, still display "Кому належить" row cleanly in the table
         if (ownerEntries.length === 0) {
           addInfoRow('Кому належить', '<span class="pmz-muted-val">Не вказано</span>');
@@ -6285,6 +6601,23 @@
           } else {
             addInfoRow('Належить до', escapeHtml(mapMatch.parent.name));
           }
+        }
+
+        // Subordinate territories (synced from BOTH Obsidian `parent` and Map `parentId`)
+        if (lChildren.length > 0) {
+          var terrHtml = '<div class="pmz-infobox-territories">';
+          lChildren.forEach(function(ch) {
+            var iconPart = ch.banner ? ('<img src="' + escapeHtml(ch.banner) + '" alt="" onerror="this.style.display=\'none\';" />') : '';
+            if (ch.hasArticle) {
+              terrHtml += '<a class="pmz-territory-chip" href="empty.html?page=' + encodeURIComponent(ch.title) + '">' + iconPart + '<span>' + escapeHtml(ch.title) + '</span></a>';
+            } else if (ch.mapId) {
+              terrHtml += '<a class="pmz-territory-chip" href="map/index.html?focus=' + encodeURIComponent(ch.mapId) + '">' + iconPart + '<span>' + escapeHtml(ch.title) + '</span></a>';
+            } else {
+              terrHtml += '<span class="pmz-territory-chip">' + iconPart + '<span>' + escapeHtml(ch.title) + '</span></span>';
+            }
+          });
+          terrHtml += '</div>';
+          addInfoRow('Території (' + lChildren.length + ')', terrHtml);
         }
 
         var copyCoordsText = '';
@@ -6340,7 +6673,8 @@
           'owner': true, 'owners': true, 'власник': true, 'власники': true, 'кому належить': true,
           'built': true, 'build_date': true, 'founded': true, 'date': true, 'дата побудови': true, 'дата заснування': true,
           'years': true, 'era': true, 'period': true, 'період': true,
-          'type': true, 'тип': true,
+          'type': true, 'тип': true, 'характеристика': true, 'government': true, 'форма правління': true,
+          'title': true, 'титул': true, 'title_holder': true, 'titleholder': true, 'титулований': true, 'хто титулований': true, 'ruler': true, 'правитель': true, 'titles': true, 'титули': true,
           'parent': true, 'state': true, 'держава': true, 'належить до': true,
           'coords': true, 'coordinates': true, 'координати': true,
           'residents': true, 'мешканці': true
@@ -6434,7 +6768,8 @@
             if (oe.playerArticle) {
               var oMeta = oe.playerArticle.metadata || {};
               var oNick = (oMeta.nick || oMeta.nickname || oMeta.username || '').trim();
-              var oRole = (oMeta.role || oMeta['роль'] || oMeta.status || oMeta['статус'] || '').trim();
+              var oTitleBadge = ownerTitleByPlayer[oe.playerArticle.title.toLowerCase()] || '';
+              var oRole = oTitleBadge || (oMeta.role || oMeta['роль'] || oMeta.status || oMeta['статус'] || '').trim();
               var oUrl = 'empty.html?page=' + encodeURIComponent(oe.playerArticle.title);
               artHtml += '        <a class="pmz-owner-mini-card" href="' + oUrl + '" data-loc-owner-idx="' + oIdx + '" title="Відкрити профіль ' + escapeHtml(oe.playerArticle.title) + '">';
               artHtml += '          <div class="pmz-owner-mini-head">';
@@ -6515,6 +6850,15 @@
             var rInfo = getPlayerSkinInfo(re.playerArticle);
             window.PMZSkinRenderer.loadSkin(rInfo.sources, function(skinData) {
               window.PMZSkinRenderer.renderHead2D(rHead, skinData.canvas, { overlay: true });
+            });
+          });
+
+          titleHolderCanvases.forEach(function(th) {
+            var tHead = rootElem.querySelector('canvas[data-loc-title-idx="' + th.idx + '"]');
+            if (!tHead) return;
+            var tInfo = getPlayerSkinInfo(th.playerArticle);
+            window.PMZSkinRenderer.loadSkin(tInfo.sources, function(skinData) {
+              window.PMZSkinRenderer.renderHead2D(tHead, skinData.canvas, { overlay: true });
             });
           });
         }

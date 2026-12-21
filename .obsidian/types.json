@@ -5,6 +5,11 @@
     "tags": "tags",
     "residents": "multitext",
     "base": "multitext",
-    "owner": "multitext"
+    "owner": "multitext",
+    "title_holder": "multitext",
+    "titles": "multitext",
+    "parent": "text",
+    "type": "text",
+    "title": "text"
   }
 }

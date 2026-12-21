@@ -988,12 +988,442 @@
     };
   }
 
+  // =========================================================================
+  // UNIFIED LOCATION MODEL, TITLES, TYPES & BI-DIRECTIONAL HIERARCHY HELPERS
+  // =========================================================================
+
+  function parseWikiLinkRef(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return { target: '', label: '' };
+    var m = s.match(/^\[\[([^\]|]+)(?:\|([^\]]+))?\]\]\]?$/);
+    if (m) {
+      return { target: m[1].trim(), label: (m[2] || m[1]).trim() };
+    }
+    var cleaned = s.replace(/^!*\[\[/, '').replace(/\]\]\]?$/, '').trim();
+    return { target: cleaned, label: cleaned };
+  }
+
+  function splitMetaList(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return [];
+    return s.split(/[,;\r\n]+/).map(function (p) { return p.trim(); }).filter(Boolean);
+  }
+
+  function extractBuiltYear(meta) {
+    if (!meta) return null;
+    var keys = ['built', 'build_date', 'founded', 'date', 'year', 'дата побудови', 'дата заснування', 'рік'];
+    for (var i = 0; i < keys.length; i++) {
+      var val = meta[keys[i]];
+      if (val !== undefined && val !== null && String(val).trim() !== '') {
+        var m = String(val).match(/(19|20)\d{2}/);
+        if (m) return parseInt(m[0], 10);
+      }
+    }
+    return null;
+  }
+
+  function getLocationTypeInfo(meta, mapMatch) {
+    meta = meta || {};
+    var customRaw = String(
+      meta.type || meta['тип'] || meta['характеристика'] || meta.government || meta['форма правління'] || ''
+    ).trim();
+    var tier = (mapMatch && mapMatch.tier) ? mapMatch.tier : '';
+    var label = customRaw || (mapMatch ? mapMatch.tierShort : 'Локація');
+    var low = label.toLowerCase();
+
+    var category = 'settlement';
+    if (/(імпер|республік|монарх|королівств|держав|федерац|альянс|союз|теократ|князівств|герцогств|царств|empire|republic|monarchy|kingdom|state)/i.test(low) || (!customRaw && tier === 'state')) {
+      category = 'state';
+    } else if (/(област|регіон|провінц|земл|острів|остров|архіпелаг|континент|province|region|island)/i.test(low) || (!customRaw && tier === 'province')) {
+      category = 'region';
+    } else if (/(будівл|храм|маяк|дім|дом|фортец|замок|база|ферм|конюшн|портал|базар|ринок|вежа|міст|мост|арена|музей|бібліотек|пам'ят|івент|корпорац|спавн|house|lighthouse|temple|castle|base|farm|building)/i.test(low) || (!customRaw && tier === 'house')) {
+      category = 'structure';
+    }
+
+    var iconUrl = 'map/icons/mc/bell.png';
+    if (/(імпер|монарх|королівств|князівств|герцогств|царств|держав|альянс|empire|monarchy|kingdom|state)/i.test(low)) {
+      iconUrl = 'map/icons/mc/golden_helmet.png';
+    } else if (/(республік|федерац|област|регіон|провінц|republic|province|region)/i.test(low)) {
+      iconUrl = 'map/icons/mc/filled_map.png';
+    } else if (/(храм|спавн|івент|теократ|temple|spawn)/i.test(low)) {
+      iconUrl = 'map/icons/mc/nether_star.png';
+    } else if (/(маяк|lighthouse)/i.test(low)) {
+      iconUrl = 'map/icons/mc/ender_eye.png';
+    } else if (/(острів|остров|архіпелаг|island)/i.test(low)) {
+      iconUrl = 'map/icons/mc/compass.png';
+    } else if (/(будівл|дім|дом|фортец|замок|конюшн|вежа|корпорац|house|castle|building)/i.test(low)) {
+      iconUrl = 'map/icons/mc/bricks.png';
+    } else if (/(село|база|район|ферм|village|base|district|farm)/i.test(low)) {
+      iconUrl = 'map/icons/mc/campfire.png';
+    } else if (!customRaw && tier === 'state') {
+      iconUrl = 'map/icons/mc/golden_helmet.png';
+    } else if (!customRaw && tier === 'province') {
+      iconUrl = 'map/icons/mc/filled_map.png';
+    } else if (!customRaw && tier === 'district') {
+      iconUrl = 'map/icons/mc/campfire.png';
+    } else if (!customRaw && tier === 'house') {
+      iconUrl = 'map/icons/mc/bricks.png';
+    }
+
+    return {
+      label: label,
+      shortLabel: label,
+      category: category,
+      iconUrl: iconUrl,
+      isCustom: !!customRaw
+    };
+  }
+
+  /**
+   * Parse territorial titles & title holders from Location frontmatter.
+   * Supports:
+   *  - Simple pair: `title` (or `титул`) + `title_holder` (or `титулований`, `хто титулований`, `ruler`, `правитель`)
+   *  - Multi-title list: `titles` (or `титули`) with items like `"Імператор: [[Платон]]"` or `"Імператор — [[Платон]]"`
+   */
+  function parseLocationTitles(meta) {
+    meta = meta || {};
+    var results = [];
+    var seen = {};
+
+    function addEntry(titleStr, holderRaw) {
+      var t = String(titleStr || '').trim();
+      var ref = parseWikiLinkRef(holderRaw);
+      if (!t && !ref.target) return;
+      var key = (t.toLowerCase() + '|' + ref.target.toLowerCase());
+      if (seen[key]) return;
+      seen[key] = true;
+      results.push({
+        title: t,
+        holderTarget: ref.target,
+        holderLabel: ref.label
+      });
+    }
+
+    var singleTitle = String(meta.title || meta['титул'] || '').trim();
+    var singleHoldersRaw = String(
+      meta.title_holder || meta.titleHolder || meta['титулований'] || meta['хто титулований'] || meta.ruler || meta['правитель'] || ''
+    ).trim();
+
+    if (singleTitle || singleHoldersRaw) {
+      var holders = splitMetaList(singleHoldersRaw);
+      if (holders.length > 0) {
+        holders.forEach(function (h) { addEntry(singleTitle, h); });
+      } else if (singleTitle) {
+        addEntry(singleTitle, '');
+      }
+    }
+
+    var multiRaw = String(meta.titles || meta['титули'] || '').trim();
+    if (multiRaw) {
+      splitMetaList(multiRaw).forEach(function (entry) {
+        var sepMatch = entry.match(/^([^:—\-]+?)\s*(?::|—|–|\s-\s)\s*(.+)$/);
+        if (sepMatch) {
+          addEntry(sepMatch[1], sepMatch[2]);
+        } else {
+          addEntry(entry, '');
+        }
+      });
+    }
+
+    return results;
+  }
+
+  function isLocationArticleObj(art) {
+    if (!art) return false;
+    var cat = String(art.category || '').toLowerCase();
+    if (cat === 'templates') return false;
+    var tags = (art.tags || []).map(function (t) { return String(t || '').toLowerCase(); });
+    return tags.indexOf('location') !== -1 || tags.indexOf('локація') !== -1 || tags.indexOf('локації') !== -1 || cat === 'location' || cat === 'locations';
+  }
+
+  function getPlayerTitlesFromLocations(playerTitle, articles) {
+    var target = normKey(playerTitle);
+    if (!target || !articles) return [];
+    var out = [];
+    var seen = {};
+    for (var k in articles) {
+      if (!Object.prototype.hasOwnProperty.call(articles, k)) continue;
+      var art = articles[k];
+      if (!isLocationArticleObj(art)) continue;
+      var titles = parseLocationTitles(art.metadata || {});
+      titles.forEach(function (entry) {
+        if (!entry.holderTarget) return;
+        if (normKey(entry.holderTarget) === target || normKey(entry.holderLabel) === target) {
+          var key = (entry.title.toLowerCase() + '|' + art.title.toLowerCase());
+          if (!seen[key]) {
+            seen[key] = true;
+            out.push({
+              title: entry.title || 'Правитель',
+              locationTitle: art.title
+            });
+          }
+        }
+      });
+    }
+    out.sort(function (a, b) { return a.locationTitle.localeCompare(b.locationTitle, 'uk'); });
+    return out;
+  }
+
+  function resolveRawLocationMedia(meta, mapMatch) {
+    meta = meta || {};
+    function normPath(raw, defDir) {
+      if (!raw) return '';
+      var p = parseWikiLinkRef(raw).target.replace(/\\/g, '/');
+      if (!p) return '';
+      var m = p.match(/(?:PMZ_Wiki)\/(.*)$/i);
+      if (m) p = m[1];
+      p = p.replace(/^\/?(?:map\/)?icons\/(?!mc\/)/i, 'images/banners/');
+      p = p.replace(/^\/?images\/Logos\//, 'images/logos/');
+      if (p.indexOf('/') === -1 && !/^[a-z]+:/i.test(p)) return defDir + p;
+      return p;
+    }
+    var logo = normPath(meta.logo || meta.Logo || meta['логотип'] || '', 'images/logos/');
+    var banner = normPath(meta.banner || meta.Banner || meta['банер'] || '', 'images/banners/');
+    if (!banner && mapMatch && mapMatch.bannerPath) banner = mapMatch.bannerPath;
+    return { logo: logo, banner: banner };
+  }
+
+  /**
+   * Build unified graph model combining Obsidian Location articles + Map zones.
+   * Priority for parent: Obsidian frontmatter `parent` overrides Map `parentId` if both exist.
+   */
+  function buildUnifiedLocationsModel(articles, options) {
+    options = options || {};
+    var includeMapOnly = !!options.includeMapOnly;
+    var mapData = getMapData();
+    var mapZones = (mapData && Array.isArray(mapData.zones)) ? mapData.zones : [];
+    var zonesById = {};
+    mapZones.forEach(function (z) { if (z && z.id) zonesById[z.id] = z; });
+
+    var nodes = [];
+    var byKey = {};
+    var byZoneId = {};
+
+    // 1. Add all Obsidian Location articles
+    if (articles && typeof articles === 'object') {
+      for (var ak in articles) {
+        if (!Object.prototype.hasOwnProperty.call(articles, ak)) continue;
+        var art = articles[ak];
+        if (!isLocationArticleObj(art)) continue;
+
+        var key = normKey(art.title);
+        if (!key || byKey[key]) continue;
+        var meta = art.metadata || {};
+        var mapMatch = findLocationOnMap(art);
+        var typeInfo = getLocationTypeInfo(meta, mapMatch);
+        var titles = parseLocationTitles(meta);
+        var media = resolveRawLocationMedia(meta, mapMatch);
+        var owners = splitMetaList(meta.owner || meta.owners || meta['власник'] || meta['власники'] || meta['кому належить'] || '').map(parseWikiLinkRef).filter(function (r) { return !!r.target; });
+        var residents = splitMetaList(meta.residents || meta['мешканці'] || '').map(parseWikiLinkRef).filter(function (r) { return !!r.target; });
+        var explicitParentRaw = String(meta.parent || meta['належить до'] || meta['держава'] || meta.state || '').trim();
+        var explicitParent = explicitParentRaw ? parseWikiLinkRef(explicitParentRaw).target : '';
+
+        var node = {
+          id: key,
+          title: art.title,
+          hasArticle: true,
+          article: art,
+          meta: meta,
+          mapMatch: mapMatch,
+          mapId: (mapMatch && mapMatch.id) ? mapMatch.id : '',
+          typeInfo: typeInfo,
+          titles: titles,
+          owners: owners,
+          residents: residents,
+          builtYear: extractBuiltYear(meta),
+          builtRaw: String(meta.built || meta.build_date || meta.founded || meta.date || meta['дата побудови'] || '').trim(),
+          altName: String(meta.alt_name || meta.subtitle || meta.native_name || meta['підназва'] || meta['альтернативна назва'] || '').trim(),
+          oldName: String(meta.old_name || meta.former_name || meta.previous_name || meta['стара назва'] || meta['колишня назва'] || '').trim(),
+          logo: media.logo,
+          banner: media.banner,
+          fillColor: (mapMatch && mapMatch.fillColor) ? mapMatch.fillColor : (typeInfo.category === 'state' ? '#d6bf2e' : '#137342'),
+          mcCoords: (mapMatch && mapMatch.mcCoords) ? mapMatch.mcCoords : null,
+          areaBlocks: (mapMatch && mapMatch.areaBlocks) ? mapMatch.areaBlocks : 0,
+          areaChunks: (mapMatch && mapMatch.areaChunks) ? mapMatch.areaChunks : 0,
+          explicitParent: explicitParent,
+          parentId: null,
+          childrenIds: [],
+          totalDescendants: 0
+        };
+
+        byKey[key] = node;
+        nodes.push(node);
+        if (node.mapId) byZoneId[node.mapId] = node;
+      }
+    }
+
+    // 2. Optionally include Map-only zones without Obsidian articles
+    if (includeMapOnly) {
+      mapZones.forEach(function (z) {
+        if (!z || !z.id || byZoneId[z.id]) return;
+        var zName = cleanName(z.name);
+        if (!zName) return;
+        var zKey = normKey(zName);
+        if (byKey[zKey]) {
+          if (!byKey[zKey].mapId) {
+            byKey[zKey].mapId = z.id;
+            byZoneId[z.id] = byKey[zKey];
+          }
+          return;
+        }
+        var mm = buildMatchInfo('zone', z, mapData);
+        var typeInfo = getLocationTypeInfo({}, mm);
+        var node = {
+          id: 'map:' + z.id,
+          title: zName,
+          hasArticle: false,
+          article: null,
+          meta: {},
+          mapMatch: mm,
+          mapId: z.id,
+          typeInfo: typeInfo,
+          titles: [],
+          owners: [],
+          residents: [],
+          builtYear: null,
+          builtRaw: '',
+          altName: '',
+          oldName: '',
+          logo: '',
+          banner: mm.bannerPath || '',
+          fillColor: mm.fillColor || '#4b5563',
+          mcCoords: mm.mcCoords,
+          areaBlocks: mm.areaBlocks,
+          areaChunks: mm.areaChunks,
+          explicitParent: '',
+          parentId: null,
+          childrenIds: [],
+          totalDescendants: 0
+        };
+        byKey[node.id] = node;
+        byZoneId[z.id] = node;
+        nodes.push(node);
+      });
+    }
+
+    // 3. Resolve parent-child relationships (Obsidian explicitParent wins; fallback to Map parentId)
+    nodes.forEach(function (n) {
+      var targetParent = null;
+      if (n.explicitParent) {
+        var pk = normKey(n.explicitParent);
+        if (byKey[pk]) {
+          targetParent = byKey[pk];
+        } else {
+          // Match by map zone name if parent is map-only
+          for (var zi = 0; zi < mapZones.length; zi++) {
+            if (normKey(mapZones[zi].name) === pk && byZoneId[mapZones[zi].id]) {
+              targetParent = byZoneId[mapZones[zi].id];
+              break;
+            }
+          }
+        }
+      } else if (n.mapMatch && n.mapMatch.item && n.mapMatch.item.parentId) {
+        var mpId = n.mapMatch.item.parentId;
+        if (byZoneId[mpId]) {
+          targetParent = byZoneId[mpId];
+        } else if (zonesById[mpId]) {
+          var pz = zonesById[mpId];
+          var pzLinkKey = pz.link ? normKey(pz.link) : '';
+          var pzNameKey = normKey(pz.name);
+          targetParent = byKey[pzLinkKey] || byKey[pzNameKey] || null;
+        }
+      }
+
+      if (targetParent && targetParent.id !== n.id) {
+        n.parentId = targetParent.id;
+      }
+    });
+
+    // Guard against cycles
+    nodes.forEach(function (n) {
+      if (!n.parentId) return;
+      var visited = {};
+      visited[n.id] = true;
+      var curr = n.parentId;
+      while (curr) {
+        if (visited[curr]) {
+          n.parentId = null;
+          break;
+        }
+        visited[curr] = true;
+        curr = byKey[curr] ? byKey[curr].parentId : null;
+      }
+    });
+
+    // Populate childrenIds
+    nodes.forEach(function (n) {
+      if (n.parentId && byKey[n.parentId]) {
+        byKey[n.parentId].childrenIds.push(n.id);
+      }
+    });
+
+    // Sort children deterministically (states/regions first, then Ukrainian alphabet)
+    var catWeight = { state: 0, region: 1, settlement: 2, structure: 3 };
+    nodes.forEach(function (n) {
+      n.childrenIds.sort(function (a, b) {
+        var na = byKey[a], nb = byKey[b];
+        var wa = catWeight[na.typeInfo.category] !== undefined ? catWeight[na.typeInfo.category] : 9;
+        var wb = catWeight[nb.typeInfo.category] !== undefined ? catWeight[nb.typeInfo.category] : 9;
+        if (wa !== wb) return wa - wb;
+        return na.title.localeCompare(nb.title, 'uk');
+      });
+    });
+
+    // Compute totalDescendants
+    function countDesc(id, guard) {
+      if (guard > 20) return 0;
+      var node = byKey[id];
+      if (!node || !node.childrenIds.length) return 0;
+      var total = 0;
+      node.childrenIds.forEach(function (cid) {
+        total += 1 + countDesc(cid, guard + 1);
+      });
+      return total;
+    }
+    nodes.forEach(function (n) {
+      n.totalDescendants = countDesc(n.id, 0);
+    });
+
+    // Collect distinct sorted years & types
+    var yearSet = {};
+    var typeSet = {};
+    nodes.forEach(function (n) {
+      if (n.builtYear !== null) yearSet[n.builtYear] = true;
+      if (n.typeInfo && n.typeInfo.label) typeSet[n.typeInfo.label] = true;
+    });
+    var years = Object.keys(yearSet).map(function (y) { return parseInt(y, 10); }).sort(function (a, b) { return a - b; });
+    var types = Object.keys(typeSet).sort(function (a, b) { return a.localeCompare(b, 'uk'); });
+
+    return {
+      nodes: nodes,
+      byKey: byKey,
+      byZoneId: byZoneId,
+      years: years,
+      types: types
+    };
+  }
+
+  function getLocationChildren(locTitle, articles) {
+    var model = buildUnifiedLocationsModel(articles, { includeMapOnly: true });
+    var key = normKey(locTitle);
+    var node = model.byKey[key];
+    if (!node || !node.childrenIds.length) return [];
+    return node.childrenIds.map(function (cid) { return model.byKey[cid]; }).filter(Boolean);
+  }
+
   global.PMZLocationMap = {
     getMapData: getMapData,
     findLocationOnMap: findLocationOnMap,
     getTierLabel: getTierLabel,
     getTierShort: getTierShort,
     toWikiIconPath: toWikiIconPath,
-    createMiniMap: createMiniMap
+    createMiniMap: createMiniMap,
+    parseWikiLinkRef: parseWikiLinkRef,
+    extractBuiltYear: extractBuiltYear,
+    getLocationTypeInfo: getLocationTypeInfo,
+    parseLocationTitles: parseLocationTitles,
+    getPlayerTitlesFromLocations: getPlayerTitlesFromLocations,
+    buildUnifiedLocationsModel: buildUnifiedLocationsModel,
+    getLocationChildren: getLocationChildren
   };
 })(window);

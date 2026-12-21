@@ -9,5 +9,6 @@ residents:
   - "[[Платон]]"
   - "[[Аріна]]"
 built: "2022"
+parent: "[[Sigma Plato's Empire]]"
 ---
 Яйця
