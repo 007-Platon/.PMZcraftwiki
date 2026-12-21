@@ -6,21 +6,21 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>PMZ Craft Wiki</title>
-<link rel="stylesheet" href="style.css?v=20261220134900">
-<link rel="stylesheet" href="template_styles.css?v=20261220134900">
-<link rel="stylesheet" href="iceberg.css?v=20261220134900">
+<link rel="stylesheet" href="style.css?v=20261221101645">
+<link rel="stylesheet" href="template_styles.css?v=20261221101645">
+<link rel="stylesheet" href="iceberg.css?v=20261221101645">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="apple-touch-icon" href="images/logo.png">
 <link rel="icon" href="images/logo.png">
-<script src="marked.min.js?v=20261220134900"></script>
-<script src="pages_data.js?v=20261220134900"></script>
-<script src="skin_renderer.js?v=20261220134900"></script>
-<script src="evolution_graph.js?v=20261220134900"></script>
-<script src="map/base_map_data.js?v=20261220134900"></script>
-<script src="map/tiles_manifest.js?v=20261220134900"></script>
-<script src="location_map_widget.js?v=20261220134900"></script>
-<script src="base_iceberg_data.js?v=20261220134900"></script>
-<script src="iceberg.js?v=20261220134900"></script>
+<script src="marked.min.js?v=20261221101645"></script>
+<script src="pages_data.js?v=20261221101645"></script>
+<script src="skin_renderer.js?v=20261221101645"></script>
+<script src="evolution_graph.js?v=20261221101645"></script>
+<script src="map/base_map_data.js?v=20261221101645"></script>
+<script src="map/tiles_manifest.js?v=20261221101645"></script>
+<script src="location_map_widget.js?v=20261221101645"></script>
+<script src="base_iceberg_data.js?v=20261221101645"></script>
+<script src="iceberg.js?v=20261221101645"></script>
 <style>
   @font-face {
     font-family: 'MinecraftSeven';
@@ -2310,8 +2310,8 @@
     max-width: 100%;
     box-sizing: border-box;
     border: 18px solid transparent;
-    -webkit-border-image: url("images/icons/map-frame.png?v=20261220134900") 14 fill round;
-    border-image-source: url("images/icons/map-frame.png?v=20261220134900");
+    -webkit-border-image: url("images/icons/map-frame.png?v=20261221101645") 14 fill round;
+    border-image-source: url("images/icons/map-frame.png?v=20261221101645");
     border-image-slice: 14 fill;
     border-image-repeat: round;
     image-rendering: pixelated;
@@ -2848,8 +2848,8 @@
     display: block;
     background: #1a1c20;
     border: 10px solid transparent;
-    -webkit-border-image: url("images/icons/map-frame.png?v=20261220134900") 14 fill round;
-    border-image-source: url("images/icons/map-frame.png?v=20261220134900");
+    -webkit-border-image: url("images/icons/map-frame.png?v=20261221101645") 14 fill round;
+    border-image-source: url("images/icons/map-frame.png?v=20261221101645");
     border-image-slice: 14 fill;
     border-image-repeat: round;
     image-rendering: pixelated;
@@ -2945,6 +2945,178 @@
     color: #9ba3ad;
     background: #202226;
     border: 2px solid #191b1f;
+  }
+
+  /* Spoiler / Sensitive Chronicle Entries ([!terakt], [!spoiler]) */
+  .pmz-chronicle-entry.is-spoiler {
+    border-color: #3d2222;
+  }
+  .pmz-chronicle-entry.is-spoiler.is-terakt::before {
+    background: #d9483b;
+    border-color: #ffd3cf;
+  }
+  .pmz-chronicle-entry.is-spoiler.is-terakt .pmz-chronicle-date {
+    border-left-color: #d9483b;
+  }
+  .pmz-chronicle-head-right {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pmz-spoiler-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background: rgba(217, 72, 59, 0.18);
+    border: 1px solid rgba(217, 72, 59, 0.65);
+    color: #ff9c94;
+  }
+  .pmz-chronicle-entry.is-spoiler:not(.is-terakt) .pmz-spoiler-badge {
+    background: rgba(217, 158, 59, 0.16);
+    border-color: rgba(217, 158, 59, 0.6);
+    color: #f6cf82;
+  }
+  .pmz-spoiler-hide-btn {
+    display: none;
+    align-items: center;
+    padding: 2px 8px;
+    background: #2b2d32;
+    border: 1px solid #454952;
+    color: #c7cdd6;
+    font-size: 11.5px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  .pmz-spoiler-hide-btn:hover {
+    background: #3a3e46;
+    color: #ffffff;
+    border-color: #676d79;
+  }
+  .pmz-chronicle-entry.is-spoiler.is-revealed .pmz-spoiler-hide-btn {
+    display: inline-flex;
+  }
+  .pmz-spoiler-gate {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    padding: 22px 16px;
+    margin-top: 6px;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(217, 72, 59, 0.06),
+      rgba(217, 72, 59, 0.06) 10px,
+      rgba(20, 21, 24, 0.72) 10px,
+      rgba(20, 21, 24, 0.72) 20px
+    );
+    border: 2px dashed rgba(217, 72, 59, 0.5);
+    cursor: pointer;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+  }
+  .pmz-chronicle-entry.is-spoiler:not(.is-terakt) .pmz-spoiler-gate {
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(217, 158, 59, 0.06),
+      rgba(217, 158, 59, 0.06) 10px,
+      rgba(20, 21, 24, 0.72) 10px,
+      rgba(20, 21, 24, 0.72) 20px
+    );
+    border-color: rgba(217, 158, 59, 0.45);
+  }
+  .pmz-spoiler-gate:hover {
+    border-color: rgba(255, 130, 118, 0.85);
+  }
+  .pmz-spoiler-gate-title {
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 14.5px;
+    color: #f3d2cf;
+    line-height: 1.35;
+  }
+  .pmz-chronicle-entry.is-spoiler:not(.is-terakt) .pmz-spoiler-gate-title {
+    color: #f5e2ba;
+  }
+  .pmz-spoiler-gate-sub {
+    font-size: 12.5px;
+    color: #a3aab4;
+    max-width: 520px;
+  }
+  .pmz-spoiler-open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    background: #8f2922;
+    border: 2px solid #2b0f0d;
+    color: #ffffff;
+    font-family: 'MinecraftSeven', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.16), inset -2px -2px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.12s ease;
+  }
+  .pmz-spoiler-open-btn:hover {
+    background: #b1332a;
+  }
+  .pmz-chronicle-entry.is-spoiler:not(.is-terakt) .pmz-spoiler-open-btn {
+    background: #8a6420;
+    border-color: #2c200a;
+  }
+  .pmz-chronicle-entry.is-spoiler:not(.is-terakt) .pmz-spoiler-open-btn:hover {
+    background: #a87b29;
+  }
+  .pmz-chronicle-entry.is-spoiler.is-revealed .pmz-spoiler-gate {
+    display: none;
+  }
+  .pmz-spoiler-content {
+    display: none;
+  }
+  .pmz-chronicle-entry.is-spoiler.is-revealed .pmz-spoiler-content {
+    display: block;
+  }
+  .pmz-spoiler-notice {
+    margin: 4px 0 12px;
+    padding: 11px 14px;
+    background: rgba(155, 39, 31, 0.16);
+    border: 2px solid rgba(217, 72, 59, 0.55);
+    border-left: 4px solid #d9483b;
+    color: #f1dedc;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .pmz-chronicle-entry.is-spoiler:not(.is-terakt) .pmz-spoiler-notice {
+    background: rgba(194, 139, 44, 0.14);
+    border-color: rgba(217, 158, 59, 0.5);
+    border-left-color: #d99e3b;
+    color: #f3ead7;
+  }
+  .pmz-spoiler-notice-law {
+    font-weight: 600;
+    color: #ffb8b0;
+  }
+  .pmz-spoiler-notice-note {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 160, 150, 0.24);
+    color: #e6e9ef;
+  }
+  .pmz-spoiler-notice-note p {
+    margin: 0;
+  }
+  .pmz-spoiler-notice-note a {
+    color: #8bb3f8;
+    text-decoration: none;
+  }
+  .pmz-spoiler-notice-note a:hover {
+    text-decoration: underline;
   }
 
   /* =====================================================================
@@ -3536,7 +3708,7 @@
   }
 </style>
 <link rel="stylesheet" href="wiki_common.css">
-<link rel="stylesheet" href="minecraft_fonts.css?v=20261220134900" id="pmz-minecraft-fonts">
+<link rel="stylesheet" href="minecraft_fonts.css?v=20261221101645" id="pmz-minecraft-fonts">
 <script>try{if(localStorage.getItem('pmz_font_mode')==='default'){var l=document.getElementById('pmz-minecraft-fonts');if(l)l.disabled=true;}}catch(e){}</script>
 </head>
 <body class="skin-vector-legacy mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Minecraft_Wiki page-Main_Page rootpage-Minecraft_Wiki skin-vector action-view wgl-darkmode wgl-theme-dark"><div id="mw-page-base" class="noprint"></div>
@@ -3967,6 +4139,7 @@
       var entries = [];
       var current = null;
       var dateHeadingRe = /^(?:#{1,4}\s+|\*\*)(\d{2}\.\d{2}\.\d{4})(?:\*\*)?\s*$/;
+      var calloutStartRe = /^>\s*\[!(terakt|danger|warning|spoiler)\](?:\s+(.*))?$/i;
       var imgEmbedRe = /!\[\[([^\]]+)\]\]/g;
       var imgExtRe = /\.(png|jpe?g|webp|gif|svg)$/i;
 
@@ -3988,9 +4161,12 @@
         return true;
       }
 
+      var inCallout = false;
       lines.forEach(function(line) {
-        var dm = line.trim().match(dateHeadingRe);
+        var trimmed = line.trim();
+        var dm = trimmed.match(dateHeadingRe);
         if (dm) {
+          inCallout = false;
           var dateStr = dm[1];
           var dParts = dateStr.split('.');
           var monthNum = parseInt(dParts[1], 10) || 0;
@@ -3998,7 +4174,8 @@
             date: dateStr,
             month: monthNum,
             textLines: [],
-            images: []
+            images: [],
+            spoiler: null
           };
           entries.push(current);
           return;
@@ -4006,6 +4183,26 @@
         if (!current) {
           introLines.push(line);
           return;
+        }
+        var cm = trimmed.match(calloutStartRe);
+        if (cm && !current.spoiler) {
+          var cType = cm[1].toLowerCase();
+          var cTitle = (cm[2] || '').trim();
+          var isTeraktKind = (cType === 'terakt' || cType === 'danger' || (cType === 'warning' && (!cTitle || /теракт/i.test(cTitle))));
+          current.spoiler = {
+            kind: isTeraktKind ? 'terakt' : 'spoiler',
+            title: cTitle || (isTeraktKind ? 'Теракт' : 'Спойлер'),
+            noteLines: []
+          };
+          inCallout = true;
+          return;
+        }
+        if (inCallout) {
+          if (/^>/.test(trimmed)) {
+            current.spoiler.noteLines.push(trimmed.replace(/^>\s?/, ''));
+            return;
+          }
+          inCallout = false;
         }
         var stripped = line.replace(imgEmbedRe, function(m, inner) {
           return pushImageFromMatch(current, inner) ? '' : m;
@@ -4017,8 +4214,11 @@
 
       var totalImages = 0;
       entries.forEach(function(e) {
+        if (e.spoiler) {
+          e.spoiler.noteMd = e.spoiler.noteLines.join('\n').trim();
+        }
         e.textMd = e.textLines.join('\n').trim();
-        e.hasText = e.textMd.length > 0;
+        e.hasText = e.textMd.length > 0 || !!(e.spoiler && e.spoiler.noteMd);
         totalImages += e.images.length;
       });
 
@@ -4085,13 +4285,18 @@
             }
           }
           if (!matched) return;
-          var plain = en.textMd
-            .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function(_, t, a) { return (a || t).trim(); })
-            .replace(/[*_`>#~]+/g, '')
-            .replace(/\s+/g, ' ')
-            .trim();
-          if (plain.length > 185) {
-            plain = plain.slice(0, 182).trim() + '…';
+          var plain = '';
+          if (en.spoiler) {
+            plain = '⚠ Спойлер (' + en.spoiler.title + ') — відкрийте запис у літописі, щоб переглянути.';
+          } else {
+            plain = en.textMd
+              .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function(_, t, a) { return (a || t).trim(); })
+              .replace(/[*_`>#~]+/g, '')
+              .replace(/\s+/g, ' ')
+              .trim();
+            if (plain.length > 185) {
+              plain = plain.slice(0, 182).trim() + '…';
+            }
           }
           mentions.push({
             year: ch.year,
@@ -6458,23 +6663,60 @@
 
           var zoomIconSvg = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><line x1="10.5" y1="10.5" x2="14.5" y2="14.5"/></svg>';
           var COLLAPSE_LIMIT = 9;
+          var TERAKT_LAW_WARNING_HTML = 'Показані тут дії порушують закони PMZ. Якщо вирішите їх повторити — на вас чекатимуть <em>foreseen consequences</em>.';
 
           artHtml += '<div class="pmz-chronicle-timeline" id="pmz-chronicle-timeline" style="--lore-accent: ' + escapeHtml(loreAccent) + ';">';
           chronicle.entries.forEach(function(en, eIdx) {
             var anchorId = makeDateAnchorId(en.date);
-            var searchHay = (en.date + ' ' + en.textMd.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, '$2 $1')).toLowerCase();
+            var sp = en.spoiler || null;
+            var isTerakt = !!(sp && sp.kind === 'terakt');
+            var searchTextCombined = en.textMd + (sp && sp.noteMd ? (' ' + sp.noteMd) : '') + (sp ? (' ' + sp.title) : '');
+            var searchHay = (en.date + ' ' + searchTextCombined.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, '$2 $1')).toLowerCase();
             var mentionsAttr = '|' + (en.mentions || []).map(function(mn) { return mn.title.toLowerCase(); }).join('|') + '|';
-            artHtml += '  <article class="pmz-chronicle-entry' + (en.hasText ? '' : ' no-text') + '" id="' + escapeHtml(anchorId) + '" data-date="' + escapeHtml(en.date) + '" data-entry-idx="' + eIdx + '" data-month="' + en.month + '" data-has-text="' + (en.hasText ? '1' : '0') + '" data-mentions="' + escapeHtml(mentionsAttr) + '" data-search="' + escapeHtml(searchHay) + '">';
+            var entryClasses = 'pmz-chronicle-entry' + (en.hasText ? '' : ' no-text') + (sp ? (' is-spoiler' + (isTerakt ? ' is-terakt' : '')) : '');
+
+            artHtml += '  <article class="' + entryClasses + '" id="' + escapeHtml(anchorId) + '" data-date="' + escapeHtml(en.date) + '" data-entry-idx="' + eIdx + '" data-month="' + en.month + '" data-has-text="' + (en.hasText ? '1' : '0') + '" data-mentions="' + escapeHtml(mentionsAttr) + '" data-search="' + escapeHtml(searchHay) + '">';
             artHtml += '    <div class="pmz-chronicle-entry-head">';
             artHtml += '      <span class="pmz-chronicle-date-group">';
             artHtml += '        <span class="pmz-chronicle-date">' + escapeHtml(en.date) + '</span>';
             artHtml += '        <button type="button" class="pmz-chronicle-anchor-btn" data-copy-date-anchor="' + escapeHtml(anchorId) + '" title="Скопіювати посилання на дату ' + escapeHtml(en.date) + '">#</button>';
             artHtml += '      </span>';
-            if (en.images.length > 0) {
-              artHtml += '      <span class="pmz-chronicle-img-count" data-open-gallery-entry="' + eIdx + '" title="Відкрити скріншоти">' + escapeHtml(formatUkPlural(en.images.length, 'скріншот', 'скріншоти', 'скріншотів')) + '</span>';
+            artHtml += '      <span class="pmz-chronicle-head-right">';
+            if (sp) {
+              artHtml += '        <span class="pmz-spoiler-badge">⚠ ' + escapeHtml(sp.title) + '</span>';
+              artHtml += '        <button type="button" class="pmz-spoiler-hide-btn" data-spoiler-hide="' + eIdx + '">Сховати</button>';
             }
+            if (en.images.length > 0) {
+              artHtml += '        <span class="pmz-chronicle-img-count" data-open-gallery-entry="' + eIdx + '" title="Відкрити скріншоти">' + escapeHtml(formatUkPlural(en.images.length, 'скріншот', 'скріншоти', 'скріншотів')) + '</span>';
+            }
+            artHtml += '      </span>';
             artHtml += '    </div>';
-            if (en.hasText) {
+
+            if (sp) {
+              var gateTitle = isTerakt ? '⚠ Чутливий запис (теракт)' : ('Спойлер: ' + sp.title);
+              var gateSub = isTerakt
+                ? 'Запис і скріншоти цієї події приховані під спойлером. Натисніть, щоб переглянути.'
+                : 'Вміст цієї дати приховано під спойлером. Натисніть, щоб відкрити.';
+              artHtml += '    <div class="pmz-spoiler-gate" role="button" tabindex="0" data-spoiler-open="' + eIdx + '" aria-expanded="false">';
+              artHtml += '      <div class="pmz-spoiler-gate-title">' + escapeHtml(gateTitle) + '</div>';
+              artHtml += '      <div class="pmz-spoiler-gate-sub">' + escapeHtml(gateSub) + '</div>';
+              artHtml += '      <button type="button" class="pmz-spoiler-open-btn" data-spoiler-open="' + eIdx + '">Відкрити спойлер</button>';
+              artHtml += '    </div>';
+              artHtml += '    <div class="pmz-spoiler-content">';
+              if (isTerakt || sp.noteMd) {
+                artHtml += '      <div class="pmz-spoiler-notice">';
+                if (isTerakt) {
+                  artHtml += '        <div class="pmz-spoiler-notice-law">⚠ ' + TERAKT_LAW_WARNING_HTML + '</div>';
+                }
+                if (sp.noteMd) {
+                  var noteHtml = (typeof marked !== 'undefined') ? marked.parse(parseObsidianLinks(sp.noteMd)) : '<p>' + escapeHtml(sp.noteMd) + '</p>';
+                  artHtml += '        <div class="pmz-spoiler-notice-note"' + (isTerakt ? '' : ' style="margin-top:0;padding-top:0;border-top:none;"') + '>' + noteHtml + '</div>';
+                }
+                artHtml += '      </div>';
+              }
+            }
+
+            if (en.textMd) {
               var entryMdHtml = (typeof marked !== 'undefined') ? marked.parse(parseObsidianLinks(en.textMd)) : '<p>' + escapeHtml(en.textMd) + '</p>';
               artHtml += '    <div class="pmz-chronicle-text">' + entryMdHtml + '</div>';
             }
@@ -6483,8 +6725,9 @@
               artHtml += '    <div class="pmz-chronicle-gallery ' + galClass + '" data-gallery-entry="' + eIdx + '">';
               en.images.forEach(function(imgObj, imgIdx) {
                 var isExtra = (en.images.length > COLLAPSE_LIMIT && imgIdx >= COLLAPSE_LIMIT);
+                var deferLoad = isExtra || !!sp;
                 artHtml += '      <div class="pmz-chronicle-shot' + (isExtra ? ' is-hidden-extra' : '') + '" role="button" tabindex="0" data-entry-idx="' + eIdx + '" data-shot-idx="' + imgIdx + '" aria-label="Відкрити скріншот від ' + escapeHtml(en.date) + ' (' + (imgIdx + 1) + ' з ' + en.images.length + ')">';
-                if (isExtra) {
+                if (deferLoad) {
                   artHtml += '        <img data-src="' + escapeHtml(imgObj.src) + '" alt="Скріншот ' + escapeHtml(en.date) + '" loading="lazy" decoding="async" />';
                 } else {
                   artHtml += '        <img src="' + escapeHtml(imgObj.src) + '" alt="Скріншот ' + escapeHtml(en.date) + '" loading="lazy" decoding="async" />';
@@ -6497,6 +6740,9 @@
                 var hiddenCnt = en.images.length - COLLAPSE_LIMIT;
                 artHtml += '    <button type="button" class="pmz-gallery-expand-btn" data-expand-entry="' + eIdx + '" data-hidden-count="' + hiddenCnt + '" data-total-count="' + en.images.length + '">Показати ще ' + escapeHtml(formatUkPlural(hiddenCnt, 'скріншот', 'скріншоти', 'скріншотів')) + ' (усього ' + en.images.length + ') ↓</button>';
               }
+            }
+            if (sp) {
+              artHtml += '    </div>'; // close pmz-spoiler-content
             }
             artHtml += '  </article>';
           });
@@ -6643,10 +6889,51 @@
             });
           });
 
+          // Wire spoiler open / hide controls (lazy-hydrating visible images on reveal)
+          function revealSpoilerEntry(entryEl) {
+            if (!entryEl || entryEl.classList.contains('is-revealed')) return;
+            entryEl.classList.add('is-revealed');
+            var gate = entryEl.querySelector('.pmz-spoiler-gate');
+            if (gate) gate.setAttribute('aria-expanded', 'true');
+            entryEl.querySelectorAll('.pmz-chronicle-shot:not(.is-hidden-extra) img[data-src]').forEach(function(im) {
+              im.setAttribute('src', im.getAttribute('data-src'));
+              im.removeAttribute('data-src');
+            });
+          }
+
+          rootElem.querySelectorAll('.pmz-spoiler-gate').forEach(function(gate) {
+            function doOpen(e) {
+              if (e) e.stopPropagation();
+              revealSpoilerEntry(gate.closest('.pmz-chronicle-entry'));
+            }
+            gate.addEventListener('click', doOpen);
+            gate.addEventListener('keydown', function(e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                doOpen(e);
+              }
+            });
+          });
+
+          rootElem.querySelectorAll('[data-spoiler-hide]').forEach(function(hideBtn) {
+            hideBtn.addEventListener('click', function() {
+              var entryEl = hideBtn.closest('.pmz-chronicle-entry');
+              if (!entryEl) return;
+              entryEl.classList.remove('is-revealed');
+              var gate = entryEl.querySelector('.pmz-spoiler-gate');
+              if (gate) gate.setAttribute('aria-expanded', 'false');
+            });
+          });
+
           // Clicking the screenshot count badge when images are hidden opens that entry's lightbox directly
           rootElem.querySelectorAll('[data-open-gallery-entry]').forEach(function(badge) {
             badge.addEventListener('click', function() {
               if (showImages) return;
+              var entryEl = badge.closest('.pmz-chronicle-entry');
+              if (entryEl && entryEl.classList.contains('is-spoiler') && !entryEl.classList.contains('is-revealed')) {
+                revealSpoilerEntry(entryEl);
+                return;
+              }
               var eIdx = parseInt(badge.getAttribute('data-open-gallery-entry'), 10);
               var entryObj = chronicle.entries[eIdx];
               if (entryObj && entryObj.images.length) {
@@ -6806,7 +7093,7 @@ document.addEventListener('click', function(e) {
   var a = e.target.closest('a');
   if (!a) return;
   var href = a.getAttribute('href');
-  if (!href || href === '#' || href.startsWith('#') || href === 'index.html' || href === './index.html' || a.hasAttribute('download')) {
+  if (!href || href === '#' || href.startsWith('#') || href.startsWith('index.html') || href.startsWith('./index.html') || a.hasAttribute('download')) {
     return;
   }
   if (href.startsWith('empty.html') || href.startsWith('map/') || href.startsWith('http://') || href.startsWith('https://')) {

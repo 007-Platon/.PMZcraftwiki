@@ -124,6 +124,18 @@
   font-size: 11.5px;
 }
 
+.pmz-ib-panel .pmz-ib-btn {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+#pmz-ib-save-base-js {
+  font-size: 10px;
+  letter-spacing: 0;
+  padding: 7px 6px 9px;
+}
+
 /* Mode Switcher (View / Edit) */
 .pmz-ib-mode-switch {
   display: inline-flex;
