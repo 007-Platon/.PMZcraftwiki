@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css?v=20261221122856">
 <link rel="stylesheet" href="template_styles.css?v=20261221122856">
 <link rel="stylesheet" href="iceberg.css?v=20261221122856">
+<link rel="stylesheet" href="enchantments.css?v=20261223172500">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="apple-touch-icon" href="images/logo.png">
 <link rel="icon" href="images/logo.png">
@@ -22,6 +23,9 @@
 <script src="location_tree.js?v=20261221122856"></script>
 <script src="base_iceberg_data.js?v=20261221122856"></script>
 <script src="iceberg.js?v=20261221122856"></script>
+<script src="enchantments_data.js?v=20261223170000"></script>
+<script src="base_trading_hall_data.js?v=20261223170000"></script>
+<script src="enchantments.js?v=20261223172500"></script>
 <style>
   @font-face {
     font-family: 'MinecraftSeven';
@@ -4024,6 +4028,7 @@
           <li id="n-Locations" class="mw-list-item"><a href="empty.html?page=Локації"><span>Локації</span></a></li>
           <li id="n-Lore" class="mw-list-item"><a href="empty.html?page=Лор"><span>Лор</span></a></li>
           <li id="n-Map" class="mw-list-item"><a href="map/index.html"><span>Мапа</span></a></li>
+          <li id="n-Enchantments" class="mw-list-item"><a href="empty.html?page=Зачарування"><span>Зачарування</span></a></li>
           <li id="n-Memes" class="mw-list-item"><a href="empty.html?page=Меми"><span>Меми</span></a></li>
           <li id="n-Iceberg" class="mw-list-item"><a href="empty.html?page=Айсберг"><span>Айсберг</span></a></li>
         </ul>
@@ -5082,6 +5087,33 @@
 
     if (page.toLowerCase() === 'мапа') {
       window.location.href = 'map/index.html';
+      return;
+    }
+
+    if (page.toLowerCase() === 'зачарування' || page.toLowerCase() === 'enchantments' || page.toLowerCase() === 'трейд-хол') {
+      document.title = 'Зачарування - PMZ Craft Wiki';
+      if (pageHeading) pageHeading.textContent = 'Зачарування';
+      renderNavTabs([
+        { label: 'Головна', href: 'index.html', title: 'Перейти на головну сторінку' },
+        { label: 'Зачарування', href: 'empty.html?page=' + encodeURIComponent('Зачарування'), active: true }
+      ]);
+
+      rootElem.innerHTML =
+        '<div class="mp-wrapper plainlinks">' +
+        '  <div class="mp-section" style="width: 100%;">' +
+        '    <div id="pmz-enchantments-root"></div>' +
+        '  </div>' +
+        '</div>';
+
+      var enchRoot = document.getElementById('pmz-enchantments-root');
+      var initialTab = params.get('tab') || (page.toLowerCase() === 'трейд-хол' ? 'tradehall' : 'map');
+      if (enchRoot && typeof window.PMZEnchantments !== 'undefined') {
+        window.PMZEnchantments.createEnchantmentsApp(enchRoot, {
+          initialTab: initialTab
+        });
+      } else {
+        renderPlaceholder('Зачарування', 'Не вдалося завантажити модуль зачарувань.');
+      }
       return;
     }
 

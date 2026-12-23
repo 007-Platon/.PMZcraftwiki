@@ -530,6 +530,10 @@ $versionedAssets = @(
     'iceberg.css',
     'base_iceberg_data.js',
     'iceberg.js',
+    'enchantments.css',
+    'enchantments_data.js',
+    'base_trading_hall_data.js',
+    'enchantments.js',
     'images/icons/map-frame.png'
 )
 foreach ($htmlName in @('empty.html', 'index.html')) {
