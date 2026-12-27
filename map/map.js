@@ -975,6 +975,12 @@
   }
 
   // --- Chunk / Tile-Based Image Loading ---
+  function getBaseCacheVersionQuery() {
+    if (window.location && window.location.protocol === 'file:') return '';
+    const v = window.PMZ_TILES_MANIFEST && window.PMZ_TILES_MANIFEST.updatedAt;
+    return v ? `?v=${v}` : '';
+  }
+
   function loadOverviewImage() {
     if (state.isCustomMap && (state.customOverviewMid || state.customOverviewLow || state.customMapImg)) {
       state.overviewLoaded = true;
@@ -983,25 +989,45 @@
       return;
     }
     state.overviewLoaded = false;
-    const img = new Image();
-    img.onload = () => {
-      state.overviewImg = img;
-      state.overviewLoaded = true;
-      initMinimap();
-      render();
-    };
-    img.onerror = () => {
-      console.warn('overview.png not found, falling back to base_map.png');
-      const fallback = new Image();
-      fallback.onload = () => {
-        state.overviewImg = fallback;
+
+    const startLoad = (srcUrl) => {
+      const img = new Image();
+      img.onload = () => {
+        state.overviewImg = img;
         state.overviewLoaded = true;
         initMinimap();
         render();
       };
-      fallback.src = getAssetUrl('base_map.png');
+      img.onerror = () => {
+        console.warn('overview.png not found, falling back to base_map.png');
+        const fallback = new Image();
+        fallback.onload = () => {
+          state.overviewImg = fallback;
+          state.overviewLoaded = true;
+          initMinimap();
+          render();
+        };
+        fallback.src = `base_map.png${getBaseCacheVersionQuery()}`;
+      };
+      img.src = srcUrl;
     };
-    img.src = getAssetUrl('overview.png');
+
+    const isFileProto = (window.location && window.location.protocol === 'file:');
+    if (isFileProto) {
+      if (window.PMZ_OVERVIEW_DATA_URL) {
+        startLoad(window.PMZ_OVERVIEW_DATA_URL);
+        return;
+      }
+      // Load overview_data.js only on file:// so local PNG export stays untainted without bloating web/mobile
+      const s = document.createElement('script');
+      s.src = 'overview_data.js';
+      s.onload = () => startLoad(window.PMZ_OVERVIEW_DATA_URL || 'overview.png');
+      s.onerror = () => startLoad('overview.png');
+      document.head.appendChild(s);
+      return;
+    }
+
+    startLoad(`overview.png${getBaseCacheVersionQuery()}`);
   }
 
   // --- Bounded High-Performance Tile LRU Cache ---
@@ -1595,7 +1621,7 @@
     }
 
     try {
-      // 1. Write overview.png
+      // 1. Write overview.png AND overview_data.js (for untainted local file:// reload & export)
       let ovBlob = state.customOverviewMidBlob;
       if (!ovBlob && state.customOverviewMid instanceof HTMLCanvasElement) {
         ovBlob = await canvasToPngBlob(state.customOverviewMid);
@@ -1605,6 +1631,20 @@
         const ovW = await ovHandle.createWritable();
         await ovW.write(ovBlob);
         await ovW.close();
+
+        // Also update overview_data.js automatically so local file:// never shows an old overview!
+        const ovDataUrl = await new Promise((res, rej) => {
+          const fr = new FileReader();
+          fr.onload = () => res(fr.result);
+          fr.onerror = rej;
+          fr.readAsDataURL(ovBlob);
+        });
+        const ovJsContent = `/** PMZ Server Map - Embedded Overview (Auto-updated on base map save; loaded on file://) */\nwindow.PMZ_OVERVIEW_DATA_URL = ${JSON.stringify(ovDataUrl)};\n`;
+        const ovJsHandle = await dirHandle.getFileHandle('overview_data.js', { create: true });
+        const ovJsW = await ovJsHandle.createWritable();
+        await ovJsW.write(ovJsContent);
+        await ovJsW.close();
+        window.PMZ_OVERVIEW_DATA_URL = ovDataUrl;
       }
 
       // 2. Open/create tiles/ subfolder and remove old stale tile_*.png files
@@ -1642,10 +1682,11 @@
         }
       }
 
-      // 4. Write tiles_manifest.js with dynamic dimensions & existing tiles list
+      // 4. Write tiles_manifest.js with dynamic dimensions, active tiles list & cache-busting updatedAt
       const tileSize = state.customTileSize || CUSTOM_TILE_SIZE;
       const manifestObj = {
         version: 1,
+        updatedAt: Date.now(),
         width: state.customMapWidth,
         height: state.customMapHeight,
         tileSize: tileSize,
@@ -1728,7 +1769,7 @@
         img.onerror = null;
         img.src = '';
       };
-      img.src = `tiles/tile_${col}_${row}.png`;
+      img.src = `tiles/tile_${col}_${row}.png${getBaseCacheVersionQuery()}`;
     }
 
     return null;
