@@ -423,12 +423,16 @@
             result.push(ov);
           }
         }
-        (n.titles || []).forEach(function (t) {
-          if (t && t.holderTarget) addCandidate(t.holderTarget);
-        });
-        (n.owners || []).forEach(function (o) {
-          if (o && o.target) addCandidate(o.target);
-        });
+        // Prefer explicit location owners; fall back to title holders only when no owner is set
+        if (n.owners && n.owners.length > 0) {
+          n.owners.forEach(function (o) {
+            if (o && o.target) addCandidate(o.target);
+          });
+        } else {
+          (n.titles || []).forEach(function (t) {
+            if (t && t.holderTarget) addCandidate(t.holderTarget);
+          });
+        }
         if (!result.length) {
           result.push(ensureOwnerNode(''));
         }

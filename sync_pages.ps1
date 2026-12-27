@@ -148,7 +148,16 @@ if (Test-Path $pagesDir) {
             $currentKey = $null
             $mediaKeys = @('skin', 'head', 'image', 'avatar', 'logo', 'banner', 'map', 'icon', 'flag', 'emblem', 'coat_of_arms', 'герб', 'прапор', 'банер', 'логотип')
             foreach ($line in $fmLines) {
-                if ($line -match '^([A-Za-zА-Яа-яІіЇїЄєҐґ0-9_\- ]+?)\s*:\s*(.*)$') {
+                if ($currentKey -and $currentKey -ne "tags" -and $line -match '^\s+-\s*(.+)$') {
+                    $itemVal = Unquote-YamlValue $matches[1]
+                    if ($itemVal) {
+                        if ($metadata.ContainsKey($currentKey) -and -not [string]::IsNullOrWhiteSpace($metadata[$currentKey])) {
+                            $metadata[$currentKey] = $metadata[$currentKey] + ", " + $itemVal
+                        } else {
+                            $metadata[$currentKey] = [string]$itemVal
+                        }
+                    }
+                } elseif ($line -match '^([A-Za-zА-Яа-яІіЇїЄєҐґ0-9_][A-Za-zА-Яа-яІіЇїЄєҐґ0-9_\- ]*?)\s*:\s*(.*)$') {
                     $k = $matches[1].Trim()
                     $rawVal = $matches[2].Trim()
                     $currentKey = $k
@@ -167,15 +176,6 @@ if (Test-Path $pagesDir) {
                             $v = $v -replace '\\', '/'
                         }
                         $metadata[$k] = [string]$v
-                    }
-                } elseif ($currentKey -and $currentKey -ne "tags" -and $line -match '^\s+-\s*(.+)$') {
-                    $itemVal = Unquote-YamlValue $matches[1]
-                    if ($itemVal) {
-                        if ($metadata.ContainsKey($currentKey) -and -not [string]::IsNullOrWhiteSpace($metadata[$currentKey])) {
-                            $metadata[$currentKey] = $metadata[$currentKey] + ", " + $itemVal
-                        } else {
-                            $metadata[$currentKey] = [string]$itemVal
-                        }
                     }
                 }
             }
