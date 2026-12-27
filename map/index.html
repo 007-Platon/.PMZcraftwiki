@@ -5,7 +5,7 @@
   <title>Мапа сервера ПМЗ</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <link rel="icon" href="../images/logo.png">
-  <link rel="stylesheet" href="map.css?v=20261227145928">
+  <link rel="stylesheet" href="map.css?v=20261227151500">
 </head>
 <body>
   <div id="app-container">
@@ -991,12 +991,14 @@
   <!-- Load Wiki pages dynamically if available -->
   <script src="../pages_data.js?v=20261227145928"></script>
   <!-- Load Embedded Offline Assets (Prevents Canvas Tainting on file://) -->
-  <script src="map_assets.js?v=20261227145928"></script>
+  <script src="map_assets.js?v=20261227151500"></script>
   <!-- Load Saved Base Map Data (Auto-loaded on startup & reload) -->
-  <script src="base_map_data.js?v=20261227145928"></script>
+  <script src="base_map_data.js?v=20261227151500"></script>
   <!-- Load Base Tiles Manifest (Dynamic map dimensions & tile size) -->
-  <script src="tiles_manifest.js?v=20261227145928"></script>
+  <script src="tiles_manifest.js?v=20261227151500"></script>
+  <!-- Load Pre-baked Pixel Font Bitmaps (Guarantees identical MinecraftSeven on iOS/Android/PC) -->
+  <script src="mc_font_data.js?v=20261227151500"></script>
   <!-- Load Main Map Engine -->
-  <script src="map.js?v=20261227145928"></script>
+  <script src="map.js?v=20261227151500"></script>
 </body>
 </html>

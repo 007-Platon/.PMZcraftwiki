@@ -3013,6 +3013,7 @@
   }
 
   function isCanvasFontLoaded(fontFamily) {
+    if (fontFamily === 'MinecraftSeven' && window.PMZ_MC_FONT_BITMAPS) return true;
     if (!document.fonts || typeof document.fonts.check !== 'function') return true;
     try {
       return document.fonts.check(`80px ${fontFamily}`, 'МонастирABC');
@@ -3022,9 +3023,18 @@
   }
 
   function getMinecraftGlyph(ch, fontFamily) {
-    const fontReady = isCanvasFontLoaded(fontFamily);
     const key = `${fontFamily}|${ch}`;
-    if (fontReady && glyphBitmapCache.has(key)) return glyphBitmapCache.get(key);
+    if (glyphBitmapCache.has(key)) return glyphBitmapCache.get(key);
+
+    // 0. Pre-baked 1-bit MinecraftSeven pixel bitmaps — 100% immune to iOS WebKit canvas font fallback!
+    if (fontFamily === 'MinecraftSeven' && window.PMZ_MC_FONT_BITMAPS && Object.prototype.hasOwnProperty.call(window.PMZ_MC_FONT_BITMAPS, ch)) {
+      const packed = window.PMZ_MC_FONT_BITMAPS[ch];
+      const glyph = { adv: packed[0], cells: packed.slice(1) };
+      glyphBitmapCache.set(key, glyph);
+      return glyph;
+    }
+
+    const fontReady = isCanvasFontLoaded(fontFamily);
 
     // High-resolution 8x8 sampling per MC pixel (baseSize=80 -> 100 font units = 8.000px, lsb=50 = 4.000px)
     // Sampling the central 4x4 core of each 8x8 cell makes extraction 100% immune to iOS CoreText / DirectWrite AA differences!
