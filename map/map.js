@@ -2971,90 +2971,113 @@
     return [d[0], d[1], d[2]];
   }
 
-  function getMinecraftGlyph(ch, fontFamily) {
-    const key = `${fontFamily}|${ch}`;
-    if (glyphBitmapCache.has(key)) return glyphBitmapCache.get(key);
+  function isCanvasFontLoaded(fontFamily) {
+    if (!document.fonts || typeof document.fonts.check !== 'function') return true;
+    try {
+      return document.fonts.check(`80px ${fontFamily}`, 'МонастирABC');
+    } catch (e) {
+      return true;
+    }
+  }
 
-    if (!_glyphCanvas) {
+  function getMinecraftGlyph(ch, fontFamily) {
+    const fontReady = isCanvasFontLoaded(fontFamily);
+    const key = `${fontFamily}|${ch}`;
+    if (fontReady && glyphBitmapCache.has(key)) return glyphBitmapCache.get(key);
+
+    // High-resolution 8x8 sampling per MC pixel (baseSize=80 -> 100 font units = 8.000px, lsb=50 = 4.000px)
+    // Sampling the central 4x4 core of each 8x8 cell makes extraction 100% immune to iOS CoreText / DirectWrite AA differences!
+    const S = 8;
+    const canvasSize = 160;
+    const baseSize = 80;
+    const pad = 32;       // multiple of 8
+    const baselineY = 112; // multiple of 8
+
+    if (!_glyphCanvas || _glyphCanvas.width !== canvasSize) {
       _glyphCanvas = document.createElement('canvas');
-      _glyphCanvas.width = 48;
-      _glyphCanvas.height = 48;
+      _glyphCanvas.width = canvasSize;
+      _glyphCanvas.height = canvasSize;
       _glyphCtx = _glyphCanvas.getContext('2d', { willReadFrequently: true });
     }
 
-    const baseSize = 20;  // 100 font units = 2.000px, 50 font units = 1.000px
-    const pad = 12;       // even
-    const baselineY = 32; // even
     const fontStr = `${baseSize}px ${fontFamily}, monospace`;
-
-    _glyphCtx.clearRect(0, 0, 48, 48);
+    _glyphCtx.clearRect(0, 0, canvasSize, canvasSize);
     _glyphCtx.font = fontStr;
     _glyphCtx.textAlign = 'left';
     _glyphCtx.textBaseline = 'alphabetic';
     _glyphCtx.fillStyle = '#ffffff';
 
-    const adv20 = _glyphCtx.measureText(ch).width;
-    const advMc = Math.max(1, Math.round(adv20 / 2));
+    const adv80 = _glyphCtx.measureText(ch).width;
+    const advMc = Math.max(1, Math.round(adv80 / S));
 
     if (ch === ' ' || ch === '\t') {
       const spaceGlyph = { cells: [], adv: Math.max(3, advMc) };
-      glyphBitmapCache.set(key, spaceGlyph);
+      if (fontReady) glyphBitmapCache.set(key, spaceGlyph);
       return spaceGlyph;
     }
 
     _glyphCtx.fillText(ch, pad, baselineY);
-    const raw = _glyphCtx.getImageData(0, 0, 48, 48).data;
+    const raw = _glyphCtx.getImageData(0, 0, canvasSize, canvasSize).data;
 
-    // Auto-detect exact 2x2 grid phase (xOff in {0,1}, yOff in {0,1}) minimizing intra-cell split error
-    let errX0 = 0, errX1 = 0, errY0 = 0, errY1 = 0;
-    for (let y = 0; y < 46; y++) {
-      for (let x = 0; x < 46; x += 2) {
-        const a0 = raw[(y * 48 + x) * 4 + 3];
-        const a1 = raw[(y * 48 + x + 1) * 4 + 3];
-        const a2 = raw[(y * 48 + x + 2) * 4 + 3];
-        errX0 += Math.abs(a0 - a1);
-        errX1 += Math.abs(a1 - a2);
+    // Auto-detect exact 8x8 grid phase (xOff, yOff in 0..7) by maximizing alpha transitions on cell boundaries
+    const scoreX = new Int32Array(S);
+    const scoreY = new Int32Array(S);
+    for (let y = 1; y < canvasSize - 1; y++) {
+      const rowOff = y * canvasSize;
+      const prevRowOff = (y - 1) * canvasSize;
+      const yMod = y & 7;
+      for (let x = 1; x < canvasSize - 1; x++) {
+        const a = raw[(rowOff + x) * 4 + 3];
+        const aLeft = raw[(rowOff + x - 1) * 4 + 3];
+        const aUp = raw[(prevRowOff + x) * 4 + 3];
+        if (a !== aLeft) scoreX[x & 7] += Math.abs(a - aLeft);
+        if (a !== aUp) scoreY[yMod] += Math.abs(a - aUp);
       }
     }
-    const bestXOff = errX1 <= errX0 ? 1 : 0;
 
-    for (let y = 0; y < 46; y += 2) {
-      for (let x = 0; x < 48; x++) {
-        const a0 = raw[(y * 48 + x) * 4 + 3];
-        const a1 = raw[((y + 1) * 48 + x) * 4 + 3];
-        const a2 = raw[((y + 2) * 48 + x) * 4 + 3];
-        errY0 += Math.abs(a0 - a1);
-        errY1 += Math.abs(a1 - a2);
-      }
+    let bestXOff = 4; // MinecraftSeven lsb=50 -> 4px at baseSize=80
+    let maxSX = -1;
+    for (let o = 0; o < S; o++) {
+      if (scoreX[o] > maxSX) { maxSX = scoreX[o]; bestXOff = o; }
     }
-    const bestYOff = errY1 < errY0 ? 1 : 0;
+    let bestYOff = 0;
+    let maxSY = -1;
+    for (let o = 0; o < S; o++) {
+      if (scoreY[o] > maxSY) { maxSY = scoreY[o]; bestYOff = o; }
+    }
 
-    const baseGX = pad >> 1;       // 6
-    const baseGY = baselineY >> 1; // 16
+    const baseGX = pad / S;       // 4
+    const baseGY = baselineY / S; // 14
+    const maxCells = Math.floor((canvasSize - S) / S); // 19
     const cells = [];
 
-    for (let gy = 0; gy < 23; gy++) {
-      const py = gy * 2 + bestYOff;
-      for (let gx = 0; gx < 23; gx++) {
-        const px = gx * 2 + bestXOff;
-        const a00 = raw[(py * 48 + px) * 4 + 3];
-        const a10 = raw[(py * 48 + px + 1) * 4 + 3];
-        const a01 = raw[((py + 1) * 48 + px) * 4 + 3];
-        const a11 = raw[((py + 1) * 48 + px + 1) * 4 + 3];
-        if (((a00 + a10 + a01 + a11) >> 2) >= 128) {
+    for (let gy = 0; gy < maxCells; gy++) {
+      const py0 = gy * S + bestYOff;
+      for (let gx = 0; gx < maxCells; gx++) {
+        const px0 = gx * S + bestXOff;
+        // Sample central 4x4 core (2px inset from all 4 edges -> completely immune to edge antialiasing!)
+        let sum = 0;
+        for (let dy = 2; dy <= 5; dy++) {
+          const rOff = (py0 + dy) * canvasSize;
+          for (let dx = 2; dx <= 5; dx++) {
+            sum += raw[(rOff + px0 + dx) * 4 + 3];
+          }
+        }
+        if (sum >= 2048) { // average alpha >= 128 across 16 central pixels
           cells.push(gx - baseGX, gy - baseGY);
         }
       }
     }
 
     const glyph = { cells, adv: advMc };
-    glyphBitmapCache.set(key, glyph);
+    if (fontReady) glyphBitmapCache.set(key, glyph);
     return glyph;
   }
 
   function getCrispTextSprite(text, pixelScale, fgColor, useShadow, fontFamily) {
+    const fontReady = isCanvasFontLoaded(fontFamily);
     const cacheKey = `${text}|${pixelScale}|${fgColor}|${useShadow ? 1 : 0}|${fontFamily}`;
-    if (textSpriteCache.has(cacheKey)) {
+    if (fontReady && textSpriteCache.has(cacheKey)) {
       return textSpriteCache.get(cacheKey);
     }
 
@@ -3155,11 +3178,13 @@
     outCtx.putImageData(outImg, 0, 0);
 
     const sprite = { canvas: outCanvas, width: outW, height: outH };
-    if (textSpriteCache.size >= MAX_TEXT_SPRITE_CACHE) {
-      const oldestKey = textSpriteCache.keys().next().value;
-      textSpriteCache.delete(oldestKey);
+    if (fontReady) {
+      if (textSpriteCache.size >= MAX_TEXT_SPRITE_CACHE) {
+        const oldestKey = textSpriteCache.keys().next().value;
+        textSpriteCache.delete(oldestKey);
+      }
+      textSpriteCache.set(cacheKey, sprite);
     }
-    textSpriteCache.set(cacheKey, sprite);
     return sprite;
   }
 
@@ -3176,12 +3201,15 @@
     // Always build from the single ultra-compact exact 1x Minecraft 1-bit bitmap sprite
     const sprite = getCrispTextSprite(text, 1, fgColor, useShadow, fontFamily);
 
-    // Compute pixel scale: snap to exact integer when near one (e.g. 20px -> 2x, 30px -> 3x, 16px@125% -> 2x)
-    // and smoothly scale with nearest-neighbor for intermediate slider values or map-scaled zoom!
-    let scale = Math.max(0.5, effPx / 10);
-    const nearestInt = Math.round(scale);
-    if (nearestInt >= 1 && Math.abs(scale - nearestInt) <= 0.12) {
-      scale = nearestInt;
+    // Always snap to exact integer physical pixels for scale < 6 (guarantees uniform stroke width on Retina/mobile & PC!)
+    let scale = Math.max(1, effPx / 10);
+    if (scale < 6) {
+      scale = Math.max(1, Math.round(scale));
+    } else {
+      const nearestInt = Math.round(scale);
+      if (Math.abs(scale - nearestInt) <= 0.25) {
+        scale = nearestInt;
+      }
     }
 
     const destW = Math.max(1, Math.round(sprite.width * scale));
@@ -3965,8 +3993,8 @@
 
   function resizeCanvas() {
     const rect = els.viewportContainer.getBoundingClientRect();
-    const maxDpr = window.innerWidth <= 768 ? 2 : 3;
-    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    // Use native devicePixelRatio up to 3x (so 3x Retina iPhones render 1:1 physical pixels without 1.5x compositor blur/warp!)
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const physW = Math.max(1, Math.round(rect.width * dpr));
     const physH = Math.max(1, Math.round(rect.height * dpr));
     const cssW = physW / dpr;
@@ -7754,23 +7782,24 @@
   }
 
   // --- Initialization ---
-  if (document.fonts && typeof document.fonts.load === 'function') {
-    document.fonts.load('20px MinecraftSeven').then(() => {
-      glyphBitmapCache.clear();
-      textSpriteCache.clear();
-      render();
-    }).catch(() => {
-      glyphBitmapCache.clear();
-      textSpriteCache.clear();
-      render();
-    });
+  const FONT_LOAD_SAMPLE = 'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯабвгґдеєжзиіїйклмнопрстуфхцчшщьюяABCabc0123';
+  function refreshFontCachesAndRender() {
+    glyphBitmapCache.clear();
+    textSpriteCache.clear();
+    render();
   }
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => {
-      glyphBitmapCache.clear();
-      textSpriteCache.clear();
-      render();
-    });
+  if (document.fonts) {
+    if (typeof document.fonts.load === 'function') {
+      document.fonts.load('80px MinecraftSeven', FONT_LOAD_SAMPLE)
+        .then(refreshFontCachesAndRender)
+        .catch(refreshFontCachesAndRender);
+    }
+    if (document.fonts.ready) {
+      document.fonts.ready.then(refreshFontCachesAndRender);
+    }
+    if (typeof document.fonts.addEventListener === 'function') {
+      document.fonts.addEventListener('loadingdone', refreshFontCachesAndRender);
+    }
   }
 
   setupEventListeners();
