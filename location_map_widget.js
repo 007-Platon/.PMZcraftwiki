@@ -444,6 +444,13 @@
     return null;
   }
 
+  function getMapCacheQuery() {
+    if (global.location && global.location.protocol === 'file:') return '';
+    var m = global.PMZ_TILES_MANIFEST;
+    var v = (m && m.updatedAt) ? m.updatedAt : (global.WIKI_BUILD_VERSION || '');
+    return v ? ('?v=' + v) : '';
+  }
+
   function loadOverview(onReady) {
     if (sharedOverviewImg && sharedOverviewImg.complete && sharedOverviewImg.naturalWidth > 0) {
       onReady(sharedOverviewImg);
@@ -463,7 +470,7 @@
       sharedOverviewLoading = false;
       sharedOverviewCallbacks.splice(0);
     };
-    img.src = 'map/overview.png';
+    img.src = 'map/overview.png' + getMapCacheQuery();
   }
 
   function getTile(col, row, manifest, onLoad) {
@@ -483,7 +490,7 @@
       img.onerror = function () {
         sharedTileLoading.delete(key);
       };
-      img.src = 'map/tiles/tile_' + col + '_' + row + '.png';
+      img.src = 'map/tiles/tile_' + col + '_' + row + '.png' + getMapCacheQuery();
     }
     return null;
   }

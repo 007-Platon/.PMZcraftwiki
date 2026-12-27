@@ -552,5 +552,27 @@ foreach ($htmlName in @('empty.html', 'index.html')) {
     }
 }
 
+$mapVersionedAssets = @(
+    'map.css',
+    '../pages_data.js',
+    'map_assets.js',
+    'base_map_data.js',
+    'tiles_manifest.js',
+    'map.js'
+)
+$mapHtmlPath = Join-Path $PSScriptRoot 'map\index.html'
+if (Test-Path $mapHtmlPath) {
+    $mapHtmlText = [System.IO.File]::ReadAllText($mapHtmlPath, [System.Text.Encoding]::UTF8)
+    $mapUpdated = $mapHtmlText
+    foreach ($asset in $mapVersionedAssets) {
+        $escAsset = [regex]::Escape($asset)
+        $pattern = "(?<=['""])($escAsset)(?:\?v=[0-9a-zA-Z_\-]+)?(?=['""])"
+        $mapUpdated = [regex]::Replace($mapUpdated, $pattern, ('$1?v=' + $buildVersion))
+    }
+    if ($mapUpdated -ne $mapHtmlText) {
+        [System.IO.File]::WriteAllText($mapHtmlPath, $mapUpdated, [System.Text.Encoding]::UTF8)
+    }
+}
+
 $skinFileCount = if (Test-Path $skinsDir) { (Get-ChildItem -Path $skinsDir -Filter "*.png" -File).Count } else { 0 }
 Write-Host "Synced $($databases.Count) database(s), $($articles.Count) article(s), $skinFileCount skin(s), and $($wikiImages.Count) image ref(s) to pages_data.js (v=$buildVersion)"
