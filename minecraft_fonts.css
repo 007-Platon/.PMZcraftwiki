@@ -1,7 +1,7 @@
 /* ==========================================================================
-   PMZ Craft Wiki — Minecraft Fonts Theme
-   - Кнопки (Buttons): MinecraftTen
-   - Простий текст (Body & UI text): MinecraftSeven
+   PMZ Craft Wiki — Minecraft Fonts Theme (Bedrock Ore UI Dark)
+   - Кнопки, вкладки, перемикачі та основний текст: MinecraftSeven (як у Bedrock)
+   - Заголовки розділів і бренд-заголовки: MinecraftTen
    Для повернення до стандартних шрифтів див. FONTS_ROLLBACK.md
    ========================================================================== */
 
@@ -21,9 +21,13 @@
   font-display: swap;
 }
 
-/* 1. Простий текст та загальний інтерфейс — MinecraftSeven */
+/* 1. Увесь інтерфейс, текст, кнопки, вкладки та поля — MinecraftSeven */
 html,
 body,
+button,
+input,
+textarea,
+select,
 .mw-body,
 .mw-body-content,
 .mw-parser-output,
@@ -44,12 +48,11 @@ body,
 #mw-panel,
 #mw-head,
 #p-personal,
+#p-associated-pages a,
+#p-associated-pages span,
 #footer,
 #footer-info,
 #footer-places,
-input,
-textarea,
-select,
 dialog.pmz-modal,
 .pmz-modal-body,
 .pmz-modal-title,
@@ -61,69 +64,71 @@ dialog.pmz-modal,
 .pmz-player-card-nick,
 .pmz-info-key,
 .pmz-info-val,
-.pmz-skin-stage-hint {
-  font-family: 'MinecraftSeven', sans-serif !important;
-}
-
-/* Код у статтях залишаємо читабельним моноширинним із MinecraftSeven */
-.wiki-article-body pre,
-.wiki-article-body code,
-.wiki-source-note code {
-  font-family: 'MinecraftSeven', Consolas, monospace !important;
-}
-
-/* 2. Кнопки та інтерактивні вкладки — MinecraftTen */
-button,
-input[type="button"],
-input[type="submit"],
+.pmz-skin-stage-hint,
 .cdx-button,
+.pmz-btn,
+.pmz-seg-btn,
 .mp-button,
 .mp-button a,
 .mp-button span,
 .mp-icon-link a,
 .mp-icon-link span,
 .pmz-modal-ok,
-.pmz-modal-close,
 .pmz-pill-btn,
-.pmz-ctrl-btn,
-.pmz-copy-btn,
 .pmz-action-btn,
-.pmz-player-card-cta,
-#p-associated-pages a,
-#p-associated-pages span,
+.pmz-search-page-btn,
+.pmz-mobile-menu-btn,
+.pmz-sort-dir-btn,
+.pmz-list-doc-btn,
+.pmz-open-full-map-btn,
+.pmz-lore-year-pill,
+.pmz-lore-pager-btn,
+.pmz-gallery-expand-btn,
+.pmz-spoiler-open-btn,
+.pmz-lore-mentions-more-btn,
+.pmz-ench-btn,
+.pmz-ench-seg-btn,
+.pmz-ib-btn,
+.pmz-ib-mode-btn,
+.pmz-player-card-cta {
+  font-family: 'MinecraftSeven', sans-serif !important;
+  font-weight: normal;
+}
+
+/* Код у статтях залишаємо читабельним із MinecraftSeven */
+.wiki-article-body pre,
+.wiki-article-body code,
+.wiki-source-note code {
+  font-family: 'MinecraftSeven', Consolas, monospace !important;
+}
+
+/* 2. Портали Головної (Minecraft / Discord), кнопка «Наш Discord» та заголовки розділів — MinecraftTen */
+.mp-portal-wrapper .mp-button,
+.mp-portal-wrapper .mp-button a,
+.mp-portal-wrapper .mp-button span,
+.mp-social-wrapper .mp-button,
+.mp-social-wrapper .mp-button a,
+.mp-social-wrapper .mp-button span,
+#open-discord-modal,
+#open-discord-modal span,
 #mw-panel nav.vector-menu-portal h3,
-#mw-panel nav.vector-menu-portal h3 span {
+#mw-panel nav.vector-menu-portal h3 span,
+.pmz-lore-section-heading,
+.pmz-players-heading {
   font-family: 'MinecraftTen', 'MinecraftSeven', sans-serif !important;
   font-weight: normal !important;
   letter-spacing: 0.4px;
 }
 
-/* Невелике вирівнювання розмірів для кращої читабельності MinecraftTen на кнопках */
-.mp-button {
+.mp-portal-wrapper .mp-button,
+.mp-social-wrapper .mp-button {
   font-size: 1.05em;
 }
-.mp-icon-link {
-  font-size: 15px !important;
-}
-#p-associated-pages a span {
-  font-size: 1.05em;
-}
+
 #mw-panel nav.vector-menu-portal h3 .vector-menu-heading-label {
   font-size: 1.08em;
 }
-.cdx-button,
-.pmz-pill-btn,
-.pmz-ctrl-btn,
-.pmz-copy-btn,
-.pmz-action-btn,
-.pmz-modal-ok {
-  letter-spacing: 0.5px;
-}
 
-/* Чіпси засновників у мапі еволюції (імена + циферки) — MinecraftSeven */
-button.pmz-evo-legend-chip,
-button.pmz-evo-legend-chip span,
-.pmz-evo-legend-num {
-  font-family: 'MinecraftSeven', sans-serif !important;
-  letter-spacing: 0.2px;
+.mp-icon-link {
+  font-size: 14px !important;
 }

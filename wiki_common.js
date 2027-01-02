@@ -492,31 +492,78 @@
       }
     });
 
-    var portal = document.getElementById('p-useful-pages');
-    var heading = document.getElementById('p-useful-pages-label');
-    if (portal && heading && !heading.dataset.pmzWired) {
-      heading.dataset.pmzWired = '1';
-      try {
-        if (localStorage.getItem('pmz_sidebar_sections_collapsed') === '1') {
-          portal.classList.add('collapsed');
-          heading.setAttribute('aria-expanded', 'false');
+    /* Reusable Collapsible Template (.pmz-collapse & #p-useful-pages) */
+    function wireCollapsible(root, trigger, body, storageKey) {
+      if (!root || !trigger || trigger.dataset.pmzCollapseWired) return;
+      trigger.dataset.pmzCollapseWired = '1';
+
+      function applyState(collapsed, instant) {
+        if (instant) root.classList.add('pmz-no-anim');
+        root.classList.toggle('collapsed', !!collapsed);
+        trigger.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        if (body) {
+          if (collapsed) body.setAttribute('inert', '');
+          else body.removeAttribute('inert');
         }
-      } catch (e) {}
-      function togglePortal() {
-        var isCollapsed = portal.classList.toggle('collapsed');
-        heading.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+        if (instant) {
+          void root.offsetHeight;
+          root.classList.remove('pmz-no-anim');
+        }
+      }
+
+      var initialCollapsed = root.classList.contains('collapsed') || root.classList.contains('is-collapsed');
+      if (storageKey) {
         try {
-          localStorage.setItem('pmz_sidebar_sections_collapsed', isCollapsed ? '1' : '0');
+          var saved = localStorage.getItem(storageKey);
+          if (saved === '1') initialCollapsed = true;
+          else if (saved === '0') initialCollapsed = false;
         } catch (e) {}
       }
-      heading.addEventListener('click', togglePortal);
-      heading.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          togglePortal();
+      applyState(initialCollapsed, true);
+
+      function toggle() {
+        var next = !root.classList.contains('collapsed');
+        applyState(next, false);
+        if (storageKey) {
+          try {
+            localStorage.setItem(storageKey, next ? '1' : '0');
+          } catch (e) {}
         }
+      }
+
+      trigger.addEventListener('click', toggle);
+      if (trigger.tagName !== 'BUTTON') {
+        trigger.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      }
+    }
+
+    function initCollapsibles(scope) {
+      var container = scope || document;
+      var portal = container.querySelector ? container.querySelector('#p-useful-pages') : document.getElementById('p-useful-pages');
+      if (portal) {
+        wireCollapsible(
+          portal,
+          portal.querySelector('#p-useful-pages-label, h3'),
+          portal.querySelector('.vector-menu-content'),
+          'pmz_sidebar_sections_collapsed'
+        );
+      }
+      var items = container.querySelectorAll ? container.querySelectorAll('.pmz-collapse, [data-pmz-collapse]') : [];
+      items.forEach(function (el) {
+        var trigger = el.querySelector(':scope > .pmz-collapse-head, :scope > h3');
+        var body = el.querySelector(':scope > .pmz-collapse-body, :scope > .vector-menu-content');
+        var key = el.getAttribute('data-pmz-collapse') || '';
+        wireCollapsible(el, trigger, body, key ? ('pmz_collapse_' + key) : '');
       });
     }
+
+    window.PMZCollapse = { init: initCollapsibles };
+    initCollapsibles(document);
   }
 
   function boot() {

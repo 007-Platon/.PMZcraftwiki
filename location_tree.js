@@ -1230,8 +1230,13 @@
           } else if (t.holderLabel) {
             holderPart = '<span>' + escapeHtml(t.holderLabel) + '</span>';
           }
+          var plateHtml = t.title
+            ? ((window.PMZLocationMap && window.PMZLocationMap.buildTitlePlateHtml)
+                ? window.PMZLocationMap.buildTitlePlateHtml(t.title, t.color || n.fillColor, 'pmz-title-plate--sm')
+                : ('<span class="pmz-title-plate pmz-title-plate--sm">' + escapeHtml(t.title) + '</span>'))
+            : '';
           return '<div class="pmz-loc-evo-drawer-title-item">' +
-            (t.title ? ('<span class="pmz-loc-evo-title-badge">' + escapeHtml(t.title) + '</span>') : '') +
+            plateHtml +
             holderPart +
             '</div>';
         }).join('');

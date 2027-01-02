@@ -6,26 +6,27 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>PMZ Craft Wiki</title>
-<link rel="stylesheet" href="style.css?v=20261227145928">
-<link rel="stylesheet" href="template_styles.css?v=20261227145928">
-<link rel="stylesheet" href="iceberg.css?v=20261227145928">
-<link rel="stylesheet" href="enchantments.css?v=20261227145928">
+<link rel="stylesheet" href="style.css?v=20270102131832">
+<link rel="stylesheet" href="template_styles.css?v=20270102131832">
+<link rel="stylesheet" href="pmz_design.css?v=20270102131832">
+<link rel="stylesheet" href="iceberg.css?v=20270102131832">
+<link rel="stylesheet" href="enchantments.css?v=20270102131832">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="apple-touch-icon" href="images/logo.png">
 <link rel="icon" href="images/logo.png">
-<script src="marked.min.js?v=20261227145928"></script>
-<script src="pages_data.js?v=20261227145928"></script>
-<script src="skin_renderer.js?v=20261227145928"></script>
-<script src="evolution_graph.js?v=20261227145928"></script>
-<script src="map/base_map_data.js?v=20261227145928"></script>
-<script src="map/tiles_manifest.js?v=20261227145928"></script>
-<script src="location_map_widget.js?v=20261227145928"></script>
-<script src="location_tree.js?v=20261227145928"></script>
-<script src="base_iceberg_data.js?v=20261227145928"></script>
-<script src="iceberg.js?v=20261227145928"></script>
-<script src="enchantments_data.js?v=20261227145928"></script>
-<script src="base_trading_hall_data.js?v=20261227145928"></script>
-<script src="enchantments.js?v=20261227145928"></script>
+<script src="marked.min.js?v=20270102131832"></script>
+<script src="pages_data.js?v=20270102131832"></script>
+<script src="skin_renderer.js?v=20270102131832"></script>
+<script src="evolution_graph.js?v=20270102131832"></script>
+<script src="map/base_map_data.js?v=20270102131832"></script>
+<script src="map/tiles_manifest.js?v=20270102131832"></script>
+<script src="location_map_widget.js?v=20270102131832"></script>
+<script src="location_tree.js?v=20270102131832"></script>
+<script src="base_iceberg_data.js?v=20270102131832"></script>
+<script src="iceberg.js?v=20270102131832"></script>
+<script src="enchantments_data.js?v=20270102131832"></script>
+<script src="base_trading_hall_data.js?v=20270102131832"></script>
+<script src="enchantments.js?v=20270102131832"></script>
 <style>
   @font-face {
     font-family: 'MinecraftSeven';
@@ -127,34 +128,36 @@
     image-rendering: crisp-edges;
   }
   .wiki-article-body pre {
-    background: #141516;
-    border: 1px solid #34373a;
-    border-radius: 4px;
+    background: var(--pmz-bg-slot, #181a1e);
+    border: 2px solid var(--pmz-border-dark, #16181c);
+    border-radius: 0;
     padding: 12px 16px;
     overflow-x: auto;
     font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
     font-size: 13px;
-    color: #e0e0e0;
+    color: var(--pmz-text, #eef1f5);
     line-height: 1.5;
   }
   .wiki-article-body code {
-    background: #252729;
+    background: var(--pmz-bg-slot, #181a1e);
     padding: 2px 5px;
-    border-radius: 3px;
+    border: 1px solid var(--pmz-border-subtle, #343840);
+    border-radius: 0;
     font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
     font-size: 13px;
     color: #e09968;
   }
   .wiki-article-body pre code {
     background: none;
+    border: none;
     padding: 0;
     color: inherit;
   }
   .wiki-article-body blockquote {
-    border-left: 3px solid #4a77b0;
+    border-left: 3px solid var(--pmz-green, #137342);
     padding-left: 14px;
     margin: 14px 0;
-    color: #b4bac0;
+    color: var(--pmz-text-muted, #9da4b0);
     font-style: italic;
   }
   .wiki-article-body ul, .wiki-article-body ol {
@@ -164,21 +167,13 @@
   .wiki-article-body li {
     margin-bottom: 6px;
   }
+  /* Filter input sizing (template lives in pmz_design.css) */
   .player-filter-input {
-    background: #1a1a1b;
-    border: 1px solid #45474a;
-    color: #fff;
     padding: 6px 12px;
-    border-radius: 4px;
     font-size: 13px;
-    outline: none;
     width: 100%;
     max-width: 280px;
     margin-bottom: 12px;
-    box-sizing: border-box;
-  }
-  .player-filter-input:focus {
-    border-color: #6ea8fe;
   }
 
   /* =====================================================================
@@ -193,9 +188,9 @@
   .pmz-location-card {
     display: flex;
     flex-direction: column;
-    background: #27292d;
-    border: 2px solid #1b1c1f;
-    border-top: 3px solid var(--loc-accent, #137342);
+    background: var(--pmz-bg-card, #282a2f);
+    border: 2px solid var(--pmz-border-dark, #16181c);
+    border-top: 3px solid var(--loc-accent, var(--pmz-green, #137342));
     box-shadow: inset 2px 2px rgba(255, 255, 255, 0.06), inset -2px -2px rgba(0, 0, 0, 0.35);
     text-decoration: none !important;
     color: inherit !important;
@@ -204,13 +199,13 @@
   }
   .pmz-location-card:hover {
     transform: translateY(-2px);
-    border-color: #1f8a52;
-    border-top-color: var(--loc-accent, #1f8a52);
-    background: #2c2f34;
+    border-color: var(--pmz-green-focus, #2ecc71);
+    border-top-color: var(--loc-accent, var(--pmz-green-focus, #2ecc71));
+    background: var(--pmz-bg-card-hover, #30333a);
     box-shadow: inset 2px 2px rgba(255, 255, 255, 0.09), inset -2px -2px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.38);
   }
   .pmz-location-card:focus-visible {
-    outline: 2px solid #4ade80;
+    outline: 2px solid var(--pmz-green-text, #6ee7a8);
     outline-offset: 2px;
   }
   .pmz-location-card-stage {
@@ -271,7 +266,7 @@
   .pmz-location-card-body {
     padding: 11px 13px 10px;
     background: #222428;
-    border-top: 2px solid #1b1c1f;
+    border-top: 2px solid var(--pmz-border-dark, #16181c);
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -396,9 +391,9 @@
 
   /* Wikipedia-style Infobox in PMZ Dark Minecraft Theme */
   .pmz-loc-infobox {
-    background: #23252a;
-    border: 2px solid #181a1d;
-    border-top: 4px solid var(--loc-accent, #137342);
+    background: var(--pmz-bg-panel, #222428);
+    border: 2px solid var(--pmz-border-dark, #16181c);
+    border-top: 4px solid var(--loc-accent, var(--pmz-green, #137342));
     box-shadow: inset 2px 2px rgba(255, 255, 255, 0.05), inset -2px -2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.35);
     overflow: hidden;
     font-size: 13.5px;
@@ -408,7 +403,7 @@
     background: linear-gradient(180deg, #2b2e35 0%, #212328 100%);
     padding: 13px 14px 11px;
     text-align: center;
-    border-bottom: 2px solid #181a1d;
+    border-bottom: 2px solid var(--pmz-border-dark, #16181c);
   }
   .pmz-infobox-title {
     font-family: 'MinecraftSeven', 'MinecraftFive', sans-serif;
@@ -442,7 +437,7 @@
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     font-family: 'MinecraftSeven', sans-serif;
     font-size: 12px;
-    color: #6ee7b7;
+    color: var(--pmz-green-text, #6ee7a8);
     letter-spacing: 0.4px;
   }
 
@@ -453,7 +448,7 @@
     gap: 10px;
     padding: 14px 12px;
     background: #1d1f24;
-    border-bottom: 2px solid #181a1d;
+    border-bottom: 2px solid var(--pmz-border-dark, #16181c);
     align-items: end;
   }
   .pmz-infobox-heraldry.single {
@@ -500,7 +495,7 @@
   .pmz-infobox-map-section {
     padding: 10px 10px 12px;
     background: #1a1c20;
-    border-bottom: 2px solid #181a1d;
+    border-bottom: 2px solid var(--pmz-border-dark, #16181c);
   }
   .pmz-loc-map-wrap {
     position: relative;
@@ -521,35 +516,18 @@
   .pmz-loc-map-canvas.grabbing {
     cursor: grabbing;
   }
+  /* Mini-map mode switcher uses unified Bedrock .pmz-seg template in pmz_design.css */
   .pmz-map-hud-modes {
     position: absolute;
     top: 7px;
     left: 7px;
-    display: inline-flex;
-    background: rgba(16, 18, 22, 0.84);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    padding: 2px;
-    gap: 2px;
     z-index: 2;
   }
   .pmz-map-hud-pill {
-    background: transparent;
-    color: #b7bec7;
-    border: none;
-    padding: 3px 7px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background-color 0.12s ease, color 0.12s ease;
-  }
-  .pmz-map-hud-pill:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
-  }
-  .pmz-map-hud-pill.active {
-    background: #137342;
-    color: #ffffff;
+    --seg-py: 3px;
+    --seg-px: 8px;
+    --seg-lip: 3px;
+    --seg-font: 11px;
   }
   .pmz-map-hud-zoom {
     position: absolute;
@@ -577,9 +555,9 @@
     transition: background-color 0.12s ease, color 0.12s ease;
   }
   .pmz-map-hud-btn:hover {
-    background: #137342;
+    background: var(--pmz-green, #137342);
     color: #ffffff;
-    border-color: #1f9d5d;
+    border-color: var(--pmz-green-focus, #2ecc71);
   }
   .pmz-map-hud-coords {
     position: absolute;
@@ -605,24 +583,9 @@
     font-size: 11.5px;
     color: #9ba3ad;
   }
+  /* Infobox full-map button sizing (3D button template lives in pmz_design.css) */
   .pmz-open-full-map-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 10px 6px;
-    background: #137342;
-    color: #ffffff !important;
-    border: 2px solid #16181b;
-    font-size: 11.5px;
-    font-weight: bold;
-    text-decoration: none !important;
-    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
-    box-shadow: 0 -2px 0 0 rgba(0, 0, 0, 0.3) inset, 1px 1px 0 0 rgba(255, 255, 255, 0.18) inset;
-    transition: background-color 0.12s ease;
-    white-space: nowrap;
-  }
-  .pmz-open-full-map-btn:hover {
-    background: #178a4f;
+    --btn-font: 11.5px;
   }
 
   /* Infobox Data Table (Key / Value like Wikipedia) */
@@ -678,7 +641,7 @@
   .pmz-infobox-owners-section {
     padding: 10px 10px 12px;
     background: #1c1e23;
-    border-bottom: 2px solid #181a1d;
+    border-bottom: 2px solid var(--pmz-border-dark, #16181c);
   }
   .pmz-infobox-section-label {
     font-family: 'MinecraftSeven', sans-serif;
@@ -703,7 +666,7 @@
   .pmz-owner-mini-card {
     display: flex;
     flex-direction: column;
-    background: #27292d;
+    background: var(--pmz-bg-card, #282a2f);
     border: 2px solid #16181b;
     box-shadow: inset 2px 2px rgba(255, 255, 255, 0.05), inset -2px -2px rgba(0, 0, 0, 0.35);
     text-decoration: none !important;
@@ -713,8 +676,8 @@
   }
   .pmz-owner-mini-card:hover {
     transform: translateY(-2px);
-    border-color: #1f8a52;
-    background: #2c2f34;
+    border-color: var(--pmz-green-focus, #2ecc71);
+    background: var(--pmz-bg-card-hover, #30333a);
     box-shadow: inset 2px 2px rgba(255, 255, 255, 0.08), inset -2px -2px rgba(0, 0, 0, 0.35), 0 6px 14px rgba(0, 0, 0, 0.4);
   }
   .pmz-owner-mini-head {
@@ -723,7 +686,7 @@
     gap: 7px;
     padding: 7px 8px;
     background: #222428;
-    border-bottom: 2px solid #181a1d;
+    border-bottom: 2px solid var(--pmz-border-dark, #16181c);
   }
   .pmz-owner-head-wrap {
     width: 30px;
@@ -815,7 +778,7 @@
     text-decoration: none;
   }
   a.pmz-owner-text-card:hover {
-    border-color: #1f8a52;
+    border-color: var(--pmz-green-focus, #2ecc71);
     color: #ffffff;
   }
 
@@ -839,7 +802,7 @@
     transition: border-color 0.12s ease, background-color 0.12s ease;
   }
   a.pmz-resident-chip:hover {
-    border-color: #1f8a52;
+    border-color: var(--pmz-green-focus, #2ecc71);
     background: #262a31;
     color: #ffffff !important;
   }
@@ -853,17 +816,7 @@
     border: 1px solid #101214;
   }
 
-  /* Collapsible sidebar portal ("Розділи") */
-  #p-useful-pages h3 {
-    cursor: pointer;
-    user-select: none;
-  }
-  #p-useful-pages h3:before {
-    transition: transform 0.15s ease;
-  }
-  #p-useful-pages.collapsed .vector-menu-content {
-    display: none;
-  }
+  /* Collapsible sidebar portal ("Розділи") uses unified .pmz-collapse animation in pmz_design.css */
 
   /* =====================================================================
      PLAYERS LIST (PMZ Craft Wiki style, inspired by card roster layout)
@@ -904,34 +857,11 @@
     flex-wrap: wrap;
     gap: 8px;
   }
-  .pmz-mode-pills {
-    display: inline-flex;
-    background: #1a1c1f;
-    border: 2px solid #202125;
-    padding: 2px;
-    gap: 2px;
-  }
-  .pmz-pill-btn {
-    background: transparent;
-    color: #b5bbc2;
-    border: 1px solid transparent;
-    padding: 5px 9px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-    font-family: inherit;
-    white-space: nowrap;
-  }
-  .pmz-pill-btn:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.06);
-  }
-  .pmz-pill-btn.active {
-    background: #137342;
-    color: #ffffff;
-    border-color: #1c9658;
-    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
+  /* .pmz-mode-pills / .pmz-pill-btn / .pmz-sort-dir-btn / .pmz-list-doc-btn
+     use the unified templates in pmz_design.css (size-only overrides here) */
+  .pmz-list-doc-btn {
+    --btn-px: 12px;
+    --btn-font: 12.5px;
   }
 
   /* Secondary toolbar row: Sorting + Minecraft Ore-UI Switch */
@@ -944,7 +874,7 @@
     margin-bottom: 14px;
     padding: 8px 12px;
     background: #222428;
-    border: 2px solid #1b1c1f;
+    border: 2px solid var(--pmz-border-dark, #16181c);
     box-shadow: inset 2px 2px rgba(255, 255, 255, 0.04), inset -2px -2px rgba(0, 0, 0, 0.3);
   }
   .pmz-sort-group {
@@ -959,163 +889,28 @@
     color: #a6acb4;
     white-space: nowrap;
   }
-  .pmz-sort-dir-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: #2b2e34;
-    color: #e6eaef;
-    border: 2px solid #181a1d;
-    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.08), inset -2px -2px 0 rgba(0, 0, 0, 0.32);
-    padding: 5px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-  }
-  .pmz-sort-dir-btn:hover {
-    background: #353940;
-    border-color: #1f8a52;
-    color: #ffffff;
-  }
-  .pmz-sort-dir-btn:active {
-    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.35);
-  }
 
-  /* Minecraft Bedrock Ore-UI Toggle Switch */
-  .pmz-mc-switch-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    user-select: none;
-    padding-top: 4px; /* room for protruding 3D thumb */
-  }
-  .pmz-mc-switch-text {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #dce1e7;
-    white-space: nowrap;
-  }
-  .pmz-mc-switch-input {
-    position: absolute;
-    opacity: 0;
-    width: 1px;
-    height: 1px;
-    pointer-events: none;
-  }
-  .pmz-mc-switch-track {
-    position: relative;
-    display: inline-block;
-    width: 52px;
-    height: 24px;
-    box-sizing: border-box;
-    background: #8c8d8f;
-    border: 2px solid #1b1c1d;
-    box-shadow: inset 0 2px 0 #a3a4a6, inset -2px 0 0 #9a9b9d;
-    transition: background-color 0.14s ease, box-shadow 0.14s ease;
-    flex-shrink: 0;
-  }
-  .pmz-mc-switch-input:checked + .pmz-mc-switch-track {
-    background: #3c8527;
-    box-shadow: inset 2px 2px 0 #52a535, inset 0 -2px 0 #2e6b1d;
-  }
-  .pmz-mc-switch-input:focus-visible + .pmz-mc-switch-track {
-    outline: 2px solid #4ade80;
-    outline-offset: 3px;
-  }
-  .pmz-mc-switch-icon-on,
-  .pmz-mc-switch-icon-off {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .pmz-mc-switch-icon-on {
-    left: 11px;
-    width: 2px;
-    height: 10px;
-    background: #ffffff;
-    opacity: 0;
-    transition: opacity 0.12s ease;
-  }
-  .pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-icon-on {
-    opacity: 1;
-  }
-  .pmz-mc-switch-icon-off {
-    right: 7px;
-    width: 10px;
-    height: 10px;
-    opacity: 1;
-    transition: opacity 0.12s ease;
-  }
-  .pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-icon-off {
-    opacity: 0;
-  }
-  .pmz-mc-switch-thumb {
-    position: absolute;
-    bottom: -2px;
-    left: -2px;
-    width: 27px;
-    height: 28px;
-    box-sizing: border-box;
-    background: #d0d1d4;
-    border: 2px solid #1b1c1d;
-    box-shadow: inset 2px 2px 0 #f2f2f3, inset -2px 0 0 #e2e3e5, inset 0 -5px 0 #58585a;
-    transform: translateX(0);
-    transition: transform 0.14s ease, background-color 0.12s ease;
-  }
-  .pmz-mc-switch-label:hover .pmz-mc-switch-thumb {
-    background: #dedfe2;
-  }
-  .pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-thumb {
-    transform: translateX(25px);
-  }
+  /* Minecraft Bedrock Ore-UI Toggle Switch is defined canonically in pmz_design.css */
   .pmz-year-badge {
     position: absolute;
     top: 8px;
     right: 10px;
     font-family: 'MinecraftSeven', Consolas, monospace;
     font-size: 11px;
-    color: #9ee6b8;
-    background: rgba(19, 115, 66, 0.35);
-    border: 1px solid rgba(74, 222, 128, 0.35);
+    color: var(--pmz-green-text, #6ee7a8);
+    background: var(--pmz-green-soft-bg, rgba(19, 115, 66, 0.28));
+    border: 1px solid rgba(46, 204, 113, 0.42);
     padding: 1px 6px;
     pointer-events: none;
   }
   .pmz-players-empty {
     grid-column: 1 / -1;
     text-align: center;
-    color: #9ba3ad;
+    color: var(--pmz-text-muted, #9da4b0);
     padding: 28px 16px;
-    background: #1f2125;
-    border: 2px dashed #34373e;
+    background: var(--pmz-bg-panel, #222428);
+    border: 2px dashed var(--pmz-border-subtle, #343840);
     font-size: 14px;
-  }
-  .pmz-list-doc-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    background: #2b2e34;
-    color: #e6eaef !important;
-    border: 2px solid #181a1d;
-    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.08), inset -2px -2px 0 rgba(0, 0, 0, 0.32);
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: none !important;
-    white-space: nowrap;
-    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-  }
-  .pmz-list-doc-btn:hover {
-    background: #137342;
-    border-color: #1f9d5d;
-    color: #ffffff !important;
   }
   .pmz-year-divider {
     grid-column: 1 / -1;
@@ -1126,8 +921,8 @@
     margin-bottom: 2px;
     padding: 6px 12px;
     background: linear-gradient(90deg, rgba(19, 115, 66, 0.24) 0%, rgba(34, 36, 40, 0.78) 55%, rgba(28, 30, 34, 0.4) 100%);
-    border: 2px solid #1b1c1f;
-    border-left: 4px solid #22c55e;
+    border: 2px solid var(--pmz-border-dark, #16181c);
+    border-left: 4px solid var(--pmz-green-focus, #2ecc71);
     box-shadow: inset 2px 2px rgba(255, 255, 255, 0.04), inset -2px -2px rgba(0, 0, 0, 0.3);
   }
   .pmz-year-divider:first-child {
@@ -1144,14 +939,14 @@
   .pmz-year-divider-line {
     flex: 1;
     height: 2px;
-    background: linear-gradient(90deg, rgba(74, 222, 128, 0.4) 0%, rgba(255, 255, 255, 0.08) 100%);
+    background: linear-gradient(90deg, rgba(110, 231, 168, 0.4) 0%, rgba(255, 255, 255, 0.08) 100%);
   }
   .pmz-year-divider-count {
     font-size: 11.5px;
     font-weight: 600;
     color: #a6e3b8;
     background: rgba(18, 20, 23, 0.75);
-    border: 1px solid rgba(74, 222, 128, 0.3);
+    border: 1px solid rgba(110, 231, 168, 0.3);
     padding: 2px 8px;
     white-space: nowrap;
   }
@@ -1173,8 +968,8 @@
   .pmz-player-card {
     display: flex;
     flex-direction: column;
-    background: #27292d;
-    border: 2px solid #1b1c1f;
+    background: var(--pmz-bg-card, #282a2f);
+    border: 2px solid var(--pmz-border-dark, #16181c);
     box-shadow: inset 2px 2px rgba(255, 255, 255, 0.06), inset -2px -2px rgba(0, 0, 0, 0.35);
     text-decoration: none !important;
     color: inherit !important;
@@ -1183,12 +978,12 @@
   }
   .pmz-player-card:hover {
     transform: translateY(-2px);
-    border-color: #1f8a52;
-    background: #2c2f34;
+    border-color: var(--pmz-green-focus, #2ecc71);
+    background: var(--pmz-bg-card-hover, #30333a);
     box-shadow: inset 2px 2px rgba(255, 255, 255, 0.09), inset -2px -2px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.38);
   }
   .pmz-player-card:focus-visible {
-    outline: 2px solid #4ade80;
+    outline: 2px solid var(--pmz-green-text, #6ee7a8);
     outline-offset: 2px;
   }
 
@@ -1198,7 +993,7 @@
     gap: 10px;
     padding: 10px 12px;
     background: #222428;
-    border-bottom: 2px solid #1b1c1f;
+    border-bottom: 2px solid var(--pmz-border-dark, #16181c);
   }
   .pmz-head-canvas-wrap {
     width: 42px;
@@ -1283,10 +1078,20 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 12px;
-    background: #202226;
-    border-top: 2px solid #181a1d;
+    gap: 8px;
+    min-height: 36px;
+    padding: 6px 10px;
+    background: var(--pmz-bg-panel, #222428);
+    border-top: 2px solid var(--pmz-border-dark, #16181c);
     font-size: 12px;
+    box-sizing: border-box;
+  }
+  .pmz-player-card-title-slot {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
   }
   .pmz-player-card-status {
     display: inline-flex;
@@ -1301,17 +1106,20 @@
   .pmz-status-dot {
     width: 7px;
     height: 7px;
-    background: #22c55e;
-    box-shadow: 0 0 6px rgba(34, 197, 94, 0.55);
+    background: var(--pmz-green-focus, #2ecc71);
+    box-shadow: 0 0 6px rgba(46, 204, 113, 0.55);
     display: inline-block;
   }
   .pmz-player-card-cta {
     color: #8bb3f8;
     font-weight: 600;
+    margin-left: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
     transition: color 0.12s ease, transform 0.12s ease;
   }
   .pmz-player-card:hover .pmz-player-card-cta {
-    color: #4ade80;
+    color: var(--pmz-green-text, #6ee7a8);
     transform: translateX(2px);
   }
 
@@ -1394,7 +1202,7 @@
     grid-template-columns: minmax(290px, 340px) 1fr;
     gap: 20px;
     background: linear-gradient(135deg, #212328 0%, #2a2d33 100%);
-    border: 2px solid #1b1c1f;
+    border: 2px solid var(--pmz-border-dark, #16181c);
     box-shadow: inset 2px 2px rgba(255, 255, 255, 0.06), inset -2px -2px rgba(0, 0, 0, 0.4);
     padding: 18px;
     margin-bottom: 18px;
@@ -1415,7 +1223,7 @@
     width: 100%;
     height: 340px;
     background: radial-gradient(circle at 50% 48%, #353942 0%, #202227 65%, #16181c 100%);
-    border: 2px solid #181a1d;
+    border: 2px solid var(--pmz-border-dark, #16181c);
     box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.55);
     display: flex;
     align-items: center;
@@ -1447,19 +1255,14 @@
   .pmz-render-modes {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    align-items: flex-end;
+    gap: 0;
   }
   .pmz-render-modes .pmz-pill-btn {
     flex: 1 1 auto;
-    text-align: center;
-    background: #1c1e22;
-    border: 1px solid #30343a;
-    padding: 5px 7px;
-    font-size: 11.5px;
-  }
-  .pmz-render-modes .pmz-pill-btn.active {
-    background: #137342;
-    border-color: #1f9d5d;
+    --seg-py: 5px;
+    --seg-px: 8px;
+    --seg-font: 11.5px;
   }
 
   .pmz-viewer-controls {
@@ -1468,25 +1271,7 @@
     gap: 4px;
     padding-top: 2px;
   }
-  .pmz-ctrl-btn {
-    background: #23262b;
-    color: #c5cbd3;
-    border: 1px solid #363a42;
-    padding: 4px 8px;
-    font-size: 11.5px;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-  }
-  .pmz-ctrl-btn:hover {
-    background: #2f333a;
-    color: #ffffff;
-  }
-  .pmz-ctrl-btn.active {
-    background: #1c3d2d;
-    color: #6ee7b7;
-    border-color: #267a50;
-  }
+  /* .pmz-ctrl-btn template lives canonically in pmz_design.css */
 
   .pmz-profile-info-col {
     display: flex;
@@ -1500,7 +1285,7 @@
     font-size: 12px;
     letter-spacing: 1.2px;
     text-transform: uppercase;
-    color: #6ee7b7;
+    color: var(--pmz-green-text, #6ee7a8);
     margin-bottom: 6px;
   }
   .pmz-dossier-name {
@@ -1513,13 +1298,12 @@
     line-height: 1.2;
     text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
   }
-  .pmz-dossier-rank {
-    display: inline-block;
-    font-family: 'MinecraftSeven', sans-serif;
-    font-size: 15px;
-    color: #4ade80;
-    margin-bottom: 14px;
-    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.55);
+  .pmz-dossier-hero-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 2px 0 14px;
   }
 
   .pmz-dossier-facts {
@@ -1537,7 +1321,7 @@
     line-height: 1.45;
     padding: 6px 10px;
     background: rgba(18, 20, 23, 0.45);
-    border-left: 3px solid #137342;
+    border-left: 3px solid var(--pmz-green, #137342);
   }
   .pmz-dossier-key {
     color: #9ba3ad;
@@ -1579,31 +1363,9 @@
     padding-top: 10px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
+  /* .pmz-action-btn uses the unified 3D button template in pmz_design.css */
   .pmz-action-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 14px 10px;
-    background: #137342;
-    color: #ffffff !important;
-    border: 2px solid #1d1e21;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-    text-decoration: none !important;
-    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
-    box-shadow: 0 -4px 0 0 rgba(0, 0, 0, 0.28) inset, 2px 2px 0 0 rgba(255, 255, 255, 0.18) inset;
-    transition: background-color 0.12s ease;
-    font-family: inherit;
-  }
-  .pmz-action-btn:hover {
-    background: #178a4f;
-  }
-  .pmz-action-btn.secondary {
-    background: #3a3d42;
-  }
-  .pmz-action-btn.secondary:hover {
-    background: #484c52;
+    --btn-px: 14px;
   }
 
   /* =====================================================================
@@ -1717,7 +1479,7 @@
     gap: 8px 12px;
     padding: 7px 10px;
     background: #222428;
-    border: 2px solid #1b1c1f;
+    border: 2px solid var(--pmz-border-dark, #16181c);
   }
   .pmz-evo-years-bar {
     display: flex;
@@ -1749,13 +1511,13 @@
     transition: border-color 0.12s ease, background-color 0.12s ease;
   }
   .pmz-evo-legend-chip:hover {
-    border-color: var(--chip-color, #4ade80);
+    border-color: var(--chip-color, var(--pmz-green-text, #6ee7a8));
     background: #25282e;
   }
   .pmz-evo-legend-dot {
     width: 9px;
     height: 9px;
-    background: var(--chip-color, #4ade80);
+    background: var(--chip-color, var(--pmz-green-text, #6ee7a8));
     display: inline-block;
     flex-shrink: 0;
   }
@@ -1765,49 +1527,21 @@
     font-size: 12px;
   }
 
-  /* Compact Minecraft switches row for Timelapse camera behavior */
+  /* Compact Minecraft switches row for Timelapse camera behavior (switch base in pmz_design.css) */
   .pmz-evo-tl-switches {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 8px 16px;
     padding: 5px 10px 6px;
-    background: #1e2024;
-    border: 2px solid #1b1c1f;
+    background: var(--pmz-bg-panel, #222428);
+    border: 2px solid var(--pmz-border-dark, #16181c);
   }
   .pmz-evo-tl-switches-title {
     font-size: 11.5px;
     font-weight: 600;
-    color: #8f98a3;
+    color: var(--pmz-text-muted, #9da4b0);
     white-space: nowrap;
-  }
-  .pmz-mc-switch-label.is-compact {
-    gap: 8px;
-    padding-top: 3px;
-  }
-  .pmz-mc-switch-label.is-compact .pmz-mc-switch-text {
-    font-size: 12px;
-  }
-  .pmz-mc-switch-label.is-compact .pmz-mc-switch-track {
-    width: 42px;
-    height: 20px;
-  }
-  .pmz-mc-switch-label.is-compact .pmz-mc-switch-icon-on {
-    left: 9px;
-    height: 8px;
-  }
-  .pmz-mc-switch-label.is-compact .pmz-mc-switch-icon-off {
-    right: 5px;
-    width: 8px;
-    height: 8px;
-  }
-  .pmz-mc-switch-label.is-compact .pmz-mc-switch-thumb {
-    width: 22px;
-    height: 23px;
-    box-shadow: inset 2px 2px 0 #f2f2f3, inset -2px 0 0 #e2e3e5, inset 0 -4px 0 #58585a;
-  }
-  .pmz-mc-switch-label.is-compact .pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-thumb {
-    transform: translateX(20px);
   }
 
   .pmz-evo-viewport {
@@ -1861,7 +1595,7 @@
     position: absolute;
     background: rgba(255, 255, 255, 0.02);
     border: 1px dashed rgba(255, 255, 255, 0.08);
-    border-top: 3px solid rgba(34, 197, 94, 0.45);
+    border-top: 3px solid rgba(46, 204, 113, 0.45);
     pointer-events: none;
     box-sizing: border-box;
   }
@@ -1871,7 +1605,7 @@
     justify-content: space-between;
     padding: 7px 12px;
     background: rgba(19, 115, 66, 0.22);
-    border-bottom: 1px solid rgba(74, 222, 128, 0.25);
+    border-bottom: 1px solid rgba(110, 231, 168, 0.25);
     font-family: 'MinecraftSeven', sans-serif;
     font-size: 16px;
     color: #ffffff;
@@ -1892,25 +1626,25 @@
     padding: 6px 8px;
     background: #23262b;
     border: 2px solid #353942;
-    border-left: 4px solid var(--node-accent, #4ade80);
+    border-left: 4px solid var(--node-accent, var(--pmz-green-text, #6ee7a8));
     box-shadow: inset 1px 1px rgba(255, 255, 255, 0.06), 0 4px 12px rgba(0, 0, 0, 0.42);
     cursor: pointer;
     transition: opacity 0.32s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.25s ease, background-color 0.16s ease;
   }
   .pmz-evo-node.is-founder {
-    background: linear-gradient(135deg, var(--node-bg, rgba(74, 222, 128, 0.14)) 0%, #23262b 80%);
-    border-color: var(--node-accent, #4ade80);
+    background: linear-gradient(135deg, var(--node-bg, rgba(110, 231, 168, 0.14)) 0%, #23262b 80%);
+    border-color: var(--node-accent, var(--pmz-green-text, #6ee7a8));
   }
   .pmz-evo-node:hover,
   .pmz-evo-node.is-highlighted {
-    border-color: var(--node-accent, #4ade80);
+    border-color: var(--node-accent, var(--pmz-green-text, #6ee7a8));
     background: #2b2f36;
-    box-shadow: 0 0 0 1px var(--node-accent, #4ade80), 0 6px 18px var(--node-glow, rgba(74, 222, 128, 0.35));
+    box-shadow: 0 0 0 1px var(--node-accent, var(--pmz-green-text, #6ee7a8)), 0 6px 18px var(--node-glow, rgba(110, 231, 168, 0.35));
     z-index: 8;
   }
   .pmz-evo-node.is-selected {
     border-color: #ffffff;
-    box-shadow: 0 0 0 2px var(--node-accent, #4ade80), 0 8px 24px var(--node-glow, rgba(74, 222, 128, 0.5));
+    box-shadow: 0 0 0 2px var(--node-accent, var(--pmz-green-text, #6ee7a8)), 0 8px 24px var(--node-glow, rgba(110, 231, 168, 0.5));
     z-index: 12;
   }
   .pmz-evo-node.is-dimmed {
@@ -1923,7 +1657,7 @@
   }
   .pmz-evo-node.is-tl-entering {
     border-color: #ffffff !important;
-    box-shadow: 0 0 0 2px var(--node-accent, #4ade80), 0 0 22px var(--node-glow, rgba(74, 222, 128, 0.7)) !important;
+    box-shadow: 0 0 0 2px var(--node-accent, var(--pmz-green-text, #6ee7a8)), 0 0 22px var(--node-glow, rgba(110, 231, 168, 0.7)) !important;
     z-index: 14;
   }
   .pmz-evo-edge.is-tl-hidden {
@@ -1939,9 +1673,9 @@
     opacity: 0.14;
   }
   .pmz-evo-col-band.is-tl-col-active {
-    background: rgba(34, 197, 94, 0.06);
-    border-color: rgba(74, 222, 128, 0.32);
-    border-top-color: #4ade80;
+    background: rgba(46, 204, 113, 0.06);
+    border-color: rgba(110, 231, 168, 0.32);
+    border-top-color: var(--pmz-green-text, #6ee7a8);
   }
 
   /* Floating Timelapse HUD */
@@ -1954,7 +1688,7 @@
     max-width: calc(100% - 32px);
     background: rgba(24, 26, 31, 0.92);
     border: 2px solid #141518;
-    border-top: 3px solid #22c55e;
+    border-top: 3px solid var(--pmz-green-focus, #2ecc71);
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
     padding: 8px 14px 9px;
     z-index: 26;
@@ -1971,7 +1705,7 @@
     font-family: 'MinecraftSeven', 'MinecraftFive', sans-serif;
     font-size: 20px;
     font-weight: bold;
-    color: #4ade80;
+    color: var(--pmz-green-text, #6ee7a8);
     text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
     line-height: 1;
     white-space: nowrap;
@@ -1982,7 +1716,7 @@
   @keyframes pmzTlYearPop {
     0%   { transform: scale(0.75); color: #ffffff; }
     55%  { transform: scale(1.18); color: #86efac; }
-    100% { transform: scale(1); color: #4ade80; }
+    100% { transform: scale(1); color: var(--pmz-green-text, #6ee7a8); }
   }
   .pmz-evo-tl-info {
     display: flex;
@@ -2011,14 +1745,14 @@
   }
   .pmz-evo-tl-bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, #16a34a 0%, #4ade80 100%);
+    background: linear-gradient(90deg, #16a34a 0%, var(--pmz-green-text, #6ee7a8) 100%);
     transition: width 0.3s ease;
   }
 
   .pmz-evo-root {
     background: linear-gradient(135deg, #1b2d24 0%, #202328 100%) !important;
-    border: 2px solid #22c55e !important;
-    box-shadow: 0 0 22px rgba(34, 197, 94, 0.28), inset 2px 2px rgba(255, 255, 255, 0.08) !important;
+    border: 2px solid var(--pmz-green-focus, #2ecc71) !important;
+    box-shadow: 0 0 22px rgba(46, 204, 113, 0.28), inset 2px 2px rgba(255, 255, 255, 0.08) !important;
     justify-content: center;
     padding: 10px 12px;
     gap: 10px;
@@ -2087,7 +1821,7 @@
   .pmz-evo-node-invites {
     font-size: 10px;
     font-weight: 700;
-    color: var(--node-accent, #4ade80);
+    color: var(--node-accent, var(--pmz-green-text, #6ee7a8));
     background: rgba(0, 0, 0, 0.35);
     border: 1px solid rgba(255, 255, 255, 0.12);
     padding: 0 5px;
@@ -2154,17 +1888,9 @@
     color: #9ba3ad;
     margin-top: 2px;
   }
+  /* .pmz-evo-drawer-close inherits unified .pmz-close-btn template in pmz_design.css */
   .pmz-evo-drawer-close {
-    background: transparent;
-    border: none;
-    color: #9ba3ad;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-    padding: 2px 6px;
-  }
-  .pmz-evo-drawer-close:hover {
-    color: #ffffff;
+    --close-size: 28px;
   }
   .pmz-evo-drawer-body {
     padding: 12px;
@@ -2188,9 +1914,9 @@
     display: inline-block;
     font-size: 12px;
     font-weight: 600;
-    color: #6ee7b7;
+    color: var(--pmz-green-text, #6ee7a8);
     background: rgba(19, 115, 66, 0.28);
-    border: 1px solid rgba(74, 222, 128, 0.35);
+    border: 1px solid rgba(110, 231, 168, 0.35);
     padding: 2px 8px;
   }
   .pmz-evo-jump-list {
@@ -2209,8 +1935,8 @@
     transition: background-color 0.12s ease, border-color 0.12s ease;
   }
   .pmz-evo-jump-chip:hover {
-    background: #137342;
-    border-color: #22c55e;
+    background: var(--pmz-green, #137342);
+    border-color: var(--pmz-green-focus, #2ecc71);
     color: #ffffff;
   }
   .pmz-evo-jump-chip small {
@@ -2236,7 +1962,7 @@
   .pmz-evo-mini-stat strong {
     font-family: 'MinecraftSeven', sans-serif;
     font-size: 16px;
-    color: #4ade80;
+    color: var(--pmz-green-text, #6ee7a8);
   }
 
   .pmz-evo-stats-pop {
@@ -2294,7 +2020,7 @@
     border-color: #3a3f4a;
   }
   .pmz-evo-stat-item b {
-    color: #4ade80;
+    color: var(--pmz-green-text, #6ee7a8);
     font-size: 11.5px;
     white-space: nowrap;
   }
@@ -2303,7 +2029,7 @@
      LOCATION EVOLUTION TREE ("Еволюція локацій") — extends .pmz-evo-*
      ===================================================================== */
   .pmz-evo-legend-chip.is-active-cat {
-    border-color: var(--chip-color, #4ade80);
+    border-color: var(--chip-color, var(--pmz-green-text, #6ee7a8));
     background: rgba(255, 255, 255, 0.08);
     color: #ffffff;
   }
@@ -2458,7 +2184,7 @@
     transition: border-color 0.12s ease, background-color 0.12s ease;
   }
   a.pmz-territory-chip:hover {
-    border-color: #1f8a52;
+    border-color: var(--pmz-green-focus, #2ecc71);
     background: #262a31;
     color: #ffffff !important;
   }
@@ -2484,8 +2210,8 @@
     max-width: 100%;
     box-sizing: border-box;
     border: 18px solid transparent;
-    -webkit-border-image: url("images/icons/map-frame.png?v=20261227145928") 14 fill round;
-    border-image-source: url("images/icons/map-frame.png?v=20261227145928");
+    -webkit-border-image: url("images/icons/map-frame.png?v=20270102131832") 14 fill round;
+    border-image-source: url("images/icons/map-frame.png?v=20270102131832");
     border-image-slice: 14 fill;
     border-image-repeat: round;
     image-rendering: pixelated;
@@ -2497,7 +2223,7 @@
     filter: brightness(1.03);
   }
   .pmz-mc-map-frame:focus-visible {
-    outline: 2px solid #4ade80;
+    outline: 2px solid var(--pmz-green-text, #6ee7a8);
     outline-offset: 4px;
   }
   .pmz-mc-map-img {
@@ -2609,7 +2335,7 @@
     padding: 0;
   }
   .pmz-lightbox-close:hover {
-    background: #137342;
+    background: var(--pmz-green, #137342);
     border-color: #ffffff;
   }
   dialog.pmz-img-lightbox .pmz-mc-map-frame {
@@ -2643,7 +2369,7 @@
     transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
   }
   .pmz-lightbox-nav:hover {
-    background: #137342;
+    background: var(--pmz-green, #137342);
     border-color: #ffffff;
     color: #ffffff;
   }
@@ -2676,9 +2402,9 @@
   .pmz-lore-card {
     display: flex;
     flex-direction: column;
-    background: #27292d;
-    border: 2px solid #1b1c1f;
-    border-top: 3px solid var(--lore-accent, #137342);
+    background: var(--pmz-bg-card, #282a2f);
+    border: 2px solid var(--pmz-border-dark, #16181c);
+    border-top: 3px solid var(--lore-accent, var(--pmz-green, #137342));
     box-shadow: inset 2px 2px rgba(255, 255, 255, 0.06), inset -2px -2px rgba(0, 0, 0, 0.35);
     text-decoration: none !important;
     color: inherit !important;
@@ -2687,12 +2413,12 @@
   }
   .pmz-lore-card:hover {
     transform: translateY(-3px);
-    border-color: var(--lore-accent, #1f8a52);
-    background: #2c2f34;
+    border-color: var(--lore-accent, var(--pmz-green-focus, #2ecc71));
+    background: var(--pmz-bg-card-hover, #30333a);
     box-shadow: inset 2px 2px rgba(255, 255, 255, 0.09), inset -2px -2px rgba(0, 0, 0, 0.35), 0 10px 22px rgba(0, 0, 0, 0.42);
   }
   .pmz-lore-card:focus-visible {
-    outline: 2px solid #4ade80;
+    outline: 2px solid var(--pmz-green-text, #6ee7a8);
     outline-offset: 2px;
   }
   .pmz-lore-card-stage {
@@ -2741,7 +2467,7 @@
     padding: 2px 7px;
     background: rgba(18, 20, 24, 0.84);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    border-left: 3px solid var(--lore-accent, #137342);
+    border-left: 3px solid var(--lore-accent, var(--pmz-green, #137342));
     font-family: 'MinecraftSeven', sans-serif;
     font-size: 11.5px;
     color: #e4e8ee;
@@ -2750,7 +2476,7 @@
   .pmz-lore-card-body {
     padding: 12px 14px 11px;
     background: #222428;
-    border-top: 2px solid #1b1c1f;
+    border-top: 2px solid var(--pmz-border-dark, #16181c);
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -2802,9 +2528,9 @@
     width: 56px;
     height: 56px;
     padding: 6px;
-    background: #202226;
+    background: var(--pmz-bg-panel, #222428);
     border: 2px solid #17181b;
-    border-top: 3px solid var(--lore-accent, #137342);
+    border-top: 3px solid var(--lore-accent, var(--pmz-green, #137342));
     box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
     display: flex;
     align-items: center;
@@ -2836,32 +2562,13 @@
   .pmz-lore-year-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
+    gap: 0;
+    align-items: flex-end;
   }
+  /* .pmz-lore-year-pill uses the unified Bedrock segmented template in pmz_design.css */
   .pmz-lore-year-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 11px;
-    background: #2b2d31;
-    border: 2px solid #1c1d21;
-    color: #cfd5dd !important;
-    font-family: 'MinecraftSeven', sans-serif;
-    font-size: 13px;
-    text-decoration: none !important;
-    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.06), inset -2px -2px rgba(0, 0, 0, 0.3);
-    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-  }
-  .pmz-lore-year-pill:hover {
-    background: #35383e;
-    color: #ffffff !important;
-    border-color: #4b5059;
-  }
-  .pmz-lore-year-pill.active {
-    background: #137342;
-    border-color: #0d4f2d;
-    color: #ffffff !important;
-    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.16), inset -2px -2px rgba(0, 0, 0, 0.25);
+    --seg-px: 12px;
+    --seg-font: 13px;
   }
 
   .pmz-lore-controls {
@@ -2872,35 +2579,22 @@
     gap: 10px 14px;
     padding: 10px 12px;
     margin-bottom: 18px;
-    background: #202226;
-    border: 2px solid #181a1d;
+    background: var(--pmz-bg-panel, #222428);
+    border: 2px solid var(--pmz-border-dark, #16181c);
     box-shadow: inset 1px 1px rgba(255, 255, 255, 0.04);
   }
   .pmz-lore-months {
     display: flex;
     flex-wrap: wrap;
-    gap: 5px;
-    align-items: center;
+    row-gap: 4px;
+    align-items: flex-end;
   }
+  /* .pmz-lore-month-btn uses unified Bedrock .pmz-seg template in pmz_design.css */
   .pmz-lore-month-btn {
-    background: #2b2d32;
-    border: 1px solid #3c4048;
-    color: #c7cdd6;
-    padding: 4px 9px;
-    font-size: 12px;
-    font-family: inherit;
-    cursor: pointer;
-    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-  }
-  .pmz-lore-month-btn:hover {
-    background: #363940;
-    color: #ffffff;
-  }
-  .pmz-lore-month-btn.active {
-    background: #137342;
-    border-color: #1e9658;
-    color: #ffffff;
-    font-weight: bold;
+    --seg-py: 4px;
+    --seg-px: 9px;
+    --seg-lip: 3px;
+    --seg-font: 12px;
   }
   .pmz-lore-controls-right {
     display: flex;
@@ -2921,7 +2615,7 @@
   }
   .pmz-chronicle-entry {
     position: relative;
-    background: #24262b;
+    background: var(--pmz-bg-card, #282a2f);
     border: 2px solid #1b1d21;
     box-shadow: inset 2px 2px rgba(255, 255, 255, 0.04), inset -2px -2px rgba(0, 0, 0, 0.3);
     padding: 14px 16px 15px;
@@ -2933,9 +2627,9 @@
     top: 17px;
     width: 12px;
     height: 12px;
-    background: var(--lore-accent, #137342);
+    background: var(--lore-accent, var(--pmz-green, #137342));
     border: 2px solid #e6e9ef;
-    box-shadow: 0 0 0 3px #1b1c1f;
+    box-shadow: 0 0 0 3px var(--pmz-border-dark, #16181c);
   }
   .pmz-chronicle-entry-head {
     display: flex;
@@ -2955,7 +2649,7 @@
     color: #ffffff;
     background: #1b1d21;
     border: 1px solid #353840;
-    border-left: 3px solid var(--lore-accent, #137342);
+    border-left: 3px solid var(--lore-accent, var(--pmz-green, #137342));
     padding: 3px 10px;
     letter-spacing: 0.4px;
   }
@@ -2999,8 +2693,8 @@
     color: #c7d0dc;
   }
   .pmz-chronicle-timeline.is-hide-images .pmz-chronicle-img-count:hover {
-    background: #137342;
-    border-color: #1e9658;
+    background: var(--pmz-green, #137342);
+    border-color: var(--pmz-green-focus, #2ecc71);
     color: #ffffff;
   }
   .pmz-chronicle-gallery {
@@ -3022,8 +2716,8 @@
     display: block;
     background: #1a1c20;
     border: 10px solid transparent;
-    -webkit-border-image: url("images/icons/map-frame.png?v=20261227145928") 14 fill round;
-    border-image-source: url("images/icons/map-frame.png?v=20261227145928");
+    -webkit-border-image: url("images/icons/map-frame.png?v=20270102131832") 14 fill round;
+    border-image-source: url("images/icons/map-frame.png?v=20270102131832");
     border-image-slice: 14 fill;
     border-image-repeat: round;
     image-rendering: pixelated;
@@ -3038,7 +2732,7 @@
     filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55)) brightness(1.04);
   }
   .pmz-chronicle-shot:focus-visible {
-    outline: 2px solid #4ade80;
+    outline: 2px solid var(--pmz-green-text, #6ee7a8);
     outline-offset: 3px;
   }
   .pmz-chronicle-shot img {
@@ -3064,25 +2758,10 @@
   .pmz-chronicle-shot:focus-visible .pmz-mc-map-zoom-badge {
     opacity: 1;
   }
+  /* .pmz-gallery-expand-btn & .pmz-lore-pager-btn use pmz_design.css 3D button template */
   .pmz-gallery-expand-btn {
     margin-top: 10px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 14px;
-    background: #2d3036;
-    border: 2px solid #1b1c1f;
-    color: #e6ebf2;
-    font-family: 'MinecraftSeven', sans-serif;
-    font-size: 13px;
-    cursor: pointer;
-    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.08), inset -2px -2px rgba(0, 0, 0, 0.35);
-    transition: background-color 0.12s ease, border-color 0.12s ease;
-  }
-  .pmz-gallery-expand-btn:hover {
-    background: #137342;
-    border-color: #0e522f;
-    color: #ffffff;
+    --btn-px: 14px;
   }
   .pmz-lore-pager {
     display: flex;
@@ -3092,32 +2771,17 @@
     gap: 10px;
     margin-top: 24px;
     padding-top: 16px;
-    border-top: 2px solid #202125;
+    border-top: 2px solid var(--pmz-border-dark, #16181c);
   }
   .pmz-lore-pager-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 14px;
-    background: #2b2d31;
-    border: 2px solid #1b1c1f;
-    color: #e6ebf2 !important;
-    font-family: 'MinecraftSeven', sans-serif;
-    font-size: 13.5px;
-    text-decoration: none !important;
-    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.07), inset -2px -2px rgba(0, 0, 0, 0.35);
-    transition: background-color 0.12s ease, border-color 0.12s ease;
-  }
-  .pmz-lore-pager-btn:hover {
-    background: #137342;
-    border-color: #0e522f;
-    color: #ffffff !important;
+    --btn-px: 14px;
+    --btn-font: 13.5px;
   }
   .pmz-lore-empty-state {
     text-align: center;
     padding: 28px 16px;
     color: #9ba3ad;
-    background: #202226;
+    background: var(--pmz-bg-panel, #222428);
     border: 2px solid #191b1f;
   }
 
@@ -3223,29 +2887,12 @@
     color: #a3aab4;
     max-width: 520px;
   }
+  /* .pmz-spoiler-open-btn uses pmz_design.css 3D button template */
   .pmz-spoiler-open-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 16px;
-    background: #8f2922;
-    border: 2px solid #2b0f0d;
-    color: #ffffff;
-    font-family: 'MinecraftSeven', sans-serif;
-    font-size: 13px;
-    cursor: pointer;
-    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.16), inset -2px -2px rgba(0, 0, 0, 0.35);
-    transition: background-color 0.12s ease;
-  }
-  .pmz-spoiler-open-btn:hover {
-    background: #b1332a;
+    --btn-px: 16px;
   }
   .pmz-chronicle-entry.is-spoiler:not(.is-terakt) .pmz-spoiler-open-btn {
     background: #8a6420;
-    border-color: #2c200a;
-  }
-  .pmz-chronicle-entry.is-spoiler:not(.is-terakt) .pmz-spoiler-open-btn:hover {
-    background: #a87b29;
   }
   .pmz-chronicle-entry.is-spoiler.is-revealed .pmz-spoiler-gate {
     display: none;
@@ -3420,7 +3067,7 @@
       gap: 10px;
       padding: 8px 12px;
       background: #17191d;
-      border-bottom: 2px solid #137342;
+      border-bottom: 2px solid var(--pmz-green, #137342);
     }
     .pmz-mobile-brand {
       display: inline-flex;
@@ -3453,7 +3100,7 @@
       cursor: pointer;
     }
     .pmz-mobile-menu-btn:active {
-      background: #137342;
+      background: var(--pmz-green, #137342);
     }
 
     /* Slide-out mobile sidebar drawer (higher specificity than style.css #mw-navigation div#mw-panel) */
@@ -3466,7 +3113,7 @@
       max-width: 82vw !important;
       padding: 12px 10px 24px !important;
       background: #1b1d21 !important;
-      border-right: 2px solid #137342 !important;
+      border-right: 2px solid var(--pmz-green, #137342) !important;
       z-index: 9500 !important;
       overflow-y: auto !important;
       transform: translateX(-105%);
@@ -3763,7 +3410,7 @@
       width: auto;
       max-width: none;
       max-height: 52%;
-      border-top: 3px solid #22c55e;
+      border-top: 3px solid var(--pmz-green-focus, #2ecc71);
     }
     .pmz-evo-stats-pop {
       top: 8px;
@@ -3881,9 +3528,9 @@
     }
   }
 </style>
-<link rel="stylesheet" href="wiki_common.css">
-<link rel="stylesheet" href="minecraft_fonts.css?v=20261227145928" id="pmz-minecraft-fonts">
-<script>try{if(localStorage.getItem('pmz_font_mode')==='default'){var l=document.getElementById('pmz-minecraft-fonts');if(l)l.disabled=true;}}catch(e){}</script>
+<link rel="stylesheet" href="wiki_common.css?v=20270102131832">
+<link rel="stylesheet" href="minecraft_fonts.css?v=20270102131832" id="pmz-minecraft-fonts">
+<script>try{if(localStorage.getItem('pmz_font_mode')==='default'){document.documentElement.setAttribute('data-pmz-font','default');var l=document.getElementById('pmz-minecraft-fonts');if(l)l.disabled=true;}}catch(e){}</script>
 </head>
 <body class="skin-vector-legacy mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Minecraft_Wiki page-Main_Page rootpage-Minecraft_Wiki skin-vector action-view wgl-darkmode wgl-theme-dark"><div id="mw-page-base" class="noprint"></div>
 <div id="mw-head-base" class="noprint"></div>
@@ -4048,7 +3695,7 @@
   </ul>
 </footer>
 
-<script src="wiki_common.js"></script>
+<script src="wiki_common.js?v=20270102131832"></script>
 <script>
   (function() {
     var params = new URLSearchParams(window.location.search);
@@ -4692,6 +4339,169 @@
         return (defaultDir || 'images/logos/') + p;
       }
       return p;
+    }
+
+    // Feature flag: toggle Discord roles display on player profiles (all data & parsing remain intact)
+    var PMZ_SHOW_DISCORD_ROLES = false;
+
+    // Helper: Official PMZ Discord server role colors (longest keys first so "мега олд" matches before "олд")
+    var PMZ_DISCORD_ROLE_ENTRIES = [
+      ['imperator caesar plato augustus', '#f1c40f'],
+      ['білий європеєць ( ліцуха )', '#2563eb'],
+      ['надзвичайно крута людина', '#3498db'],
+      ['the greatest artist', '#e91e63'],
+      ['супер письменник', '#f472b6'],
+      ['супер письменик', '#f472b6'],
+      ['ресурсо добувач', '#95a5a6'],
+      ['білий європеєць', '#2563eb'],
+      ['великий брокуль', '#2ecc71'],
+      ['content creator', '#b91c1c'],
+      ['family friendly', '#3498db'],
+      ['family frendly', '#3498db'],
+      ['говно сервера', '#3b2314'],
+      ['буст сервера', '#a855f7'],
+      ['будівельник', '#e67e22'],
+      ['рижа мавпа', '#f39c12'],
+      ['чорножопий', '#78350f'],
+      ['письменник', '#3498db'],
+      ['письменик', '#3498db'],
+      ['skibidiot', '#94a3b8'],
+      ['φιλοκύβος', '#1abc9c'],
+      ['мега олд', '#c026d3'],
+      ['легенда', '#f1c40f'],
+      ['бобер', '#e11d48'],
+      ['чітер', '#606870'],
+      ['позор', '#b45309'],
+      ['sigma', '#e67e22'],
+      ['олд', '#7c3aed'],
+      ['kid', '#1abc9c']
+    ];
+
+    function extractTitleColorSuffix(raw) {
+      if (typeof window.PMZLocationMap !== 'undefined' && window.PMZLocationMap.extractColorSuffix) {
+        return window.PMZLocationMap.extractColorSuffix(raw);
+      }
+      var s = String(raw || '').trim();
+      var m = s.match(/^(.*?)\s*\|\s*(#[0-9a-f]{3}|#[0-9a-f]{6})\s*$/i);
+      return m ? { text: m[1].trim(), color: m[2] } : { text: s, color: '' };
+    }
+
+    function resolveDiscordRoleColor(roleName, explicitColor) {
+      if (explicitColor) return explicitColor;
+      var low = String(roleName || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      for (var i = 0; i < PMZ_DISCORD_ROLE_ENTRIES.length; i++) {
+        if (low.indexOf(PMZ_DISCORD_ROLE_ENTRIES[i][0]) !== -1) {
+          return PMZ_DISCORD_ROLE_ENTRIES[i][1];
+        }
+      }
+      return '#5865f2';
+    }
+
+    function parsePlayerDiscordRoles(meta) {
+      meta = meta || {};
+      var raw = (
+        meta.discord_roles || meta.discord_role || meta.discordRoles ||
+        meta['ролі_дискорд'] || meta['ролі discord'] || meta['титули_дискорд'] || meta['титули discord'] || ''
+      ).trim();
+      if (!raw) return [];
+      var out = [];
+      var seen = {};
+      raw.split(/[,;\r\n]+/).forEach(function(item) {
+        var parsed = extractTitleColorSuffix(item);
+        if (!parsed.text) return;
+        var key = parsed.text.toLowerCase();
+        if (seen[key]) return;
+        seen[key] = true;
+        out.push({
+          title: parsed.text,
+          color: resolveDiscordRoleColor(parsed.text, parsed.color)
+        });
+      });
+      return out;
+    }
+
+    function renderTitlePlate(label, color, extraClasses) {
+      if (typeof window.PMZLocationMap !== 'undefined' && window.PMZLocationMap.buildTitlePlateHtml) {
+        return window.PMZLocationMap.buildTitlePlateHtml(label, color, extraClasses);
+      }
+      var safe = escapeHtml(String(label || '').trim());
+      if (!safe) return '';
+      var bg = color || '#c9971c';
+      var cls = 'pmz-title-plate' + (extraClasses ? (' ' + extraClasses) : '');
+      return '<span class="' + cls + '" style="--plate-bg:' + escapeHtml(bg) + ';" title="' + safe + '"><span class="pmz-title-plate-text">' + safe + '</span></span>';
+    }
+
+    function getPlayerAllMinecraftTitles(playerArticle, allArticles) {
+      var pMeta = (playerArticle && playerArticle.metadata) || {};
+      var list = [];
+      var seen = {};
+
+      if (typeof window.PMZLocationMap !== 'undefined' && window.PMZLocationMap.getPlayerTitlesFromLocations) {
+        var locTitles = window.PMZLocationMap.getPlayerTitlesFromLocations(playerArticle.title, allArticles);
+        locTitles.forEach(function(lt) {
+          var key = (lt.title.toLowerCase() + '|' + lt.locationTitle.toLowerCase());
+          if (!seen[key]) {
+            seen[key] = true;
+            list.push(lt);
+          }
+        });
+      }
+
+      var personalColor = (pMeta.title_color || pMeta.titleColor || pMeta['колір_титулу'] || pMeta['колір титулу'] || '').trim();
+      var personalRaw = (pMeta.title || pMeta['титул'] || pMeta.titles || pMeta['титули'] || '').trim();
+      if (personalRaw) {
+        personalRaw.split(/[,;\r\n]+/).forEach(function(pt) {
+          var parsed = extractTitleColorSuffix(pt);
+          if (!parsed.text) return;
+          var key = (parsed.text.toLowerCase() + '|');
+          if (!seen[key]) {
+            seen[key] = true;
+            list.push({
+              title: parsed.text,
+              locationTitle: '',
+              color: parsed.color || personalColor || '#c9971c',
+              isPrimary: true,
+              rank: 3
+            });
+          }
+        });
+      }
+
+      list.sort(function(a, b) {
+        var ra = (a.rank !== undefined && a.rank !== null) ? a.rank : 9;
+        var rb = (b.rank !== undefined && b.rank !== null) ? b.rank : 9;
+        if (ra !== rb) return ra - rb;
+        return (a.locationTitle || a.title).localeCompare((b.locationTitle || b.title), 'uk');
+      });
+
+      var mainTitle = list.length > 0 ? list[0] : null;
+      var explicitMainRaw = (pMeta.main_title || pMeta.mainTitle || pMeta['головний_титул'] || pMeta['головний титул'] || '').trim();
+      if (explicitMainRaw) {
+        var parsedMain = extractTitleColorSuffix(explicitMainRaw);
+        var matched = null;
+        var lowMain = parsedMain.text.toLowerCase();
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].title.toLowerCase() === lowMain || list[i].title.toLowerCase().indexOf(lowMain) !== -1) {
+            matched = list[i];
+            break;
+          }
+        }
+        if (matched) {
+          mainTitle = {
+            title: matched.title,
+            locationTitle: matched.locationTitle,
+            color: parsedMain.color || matched.color
+          };
+        } else if (parsedMain.text) {
+          mainTitle = {
+            title: parsedMain.text,
+            locationTitle: '',
+            color: parsedMain.color || personalColor || '#c9971c'
+          };
+        }
+      }
+
+      return { all: list, mainTitle: mainTitle };
     }
 
     // Helper: Resolve player skin sources in priority order (local embedded -> local file -> mc-heads -> minotar -> default Alex/Steve by model)
@@ -5378,7 +5188,7 @@
         html += '        <button type="button" class="pmz-pill-btn" data-list-mode="head3d">3D Голова</button>';
         html += '        <button type="button" class="pmz-pill-btn" data-list-mode="head2d">2D Голова</button>';
         html += '      </div>';
-        html += '      <input type="search" id="player-search-box" class="player-filter-input" style="margin: 0; max-width: 240px;" placeholder="Пошук гравця або ніку...">';
+        html += '      <input type="search" id="player-search-box" class="player-filter-input" style="margin: 0; max-width: 240px;" placeholder="Пошук гравця, ніку, титулу...">';
         html += '    </div>';
         html += '  </div>';
 
@@ -5410,14 +5220,18 @@
           matchingItems.forEach(function(item, idx) {
             var meta = item.metadata || {};
             var nick = (meta.nick || meta.nickname || meta.username || '').trim();
-            var role = (meta.role || meta['роль'] || meta.status || meta['статус'] || '').trim();
             var yearVal = extractPlayerYear(meta);
+            var titlesInfo = getPlayerAllMinecraftTitles(item, articles);
+            var mainMcTitle = titlesInfo.mainTitle;
+            var discordRoles = PMZ_SHOW_DISCORD_ROLES ? parsePlayerDiscordRoles(meta) : [];
+            var titlesSearchText = titlesInfo.all.map(function(t) { return t.title; }).join(' ');
+            var discordSearchText = discordRoles.map(function(r) { return r.title; }).join(' ');
             var listOrder = listOrderMap[(item.title || '').trim().toLowerCase()];
             if (listOrder === undefined) listOrder = 999999;
             var infoPreview = getPlayerSkinInfo(item);
             var hasCustomSkin = !infoPreview.usingDefaultSkin;
             var pageUrl = 'empty.html?page=' + encodeURIComponent(item.title);
-            var searchIndex = (item.title + ' ' + nick + ' ' + role + ' ' + (yearVal || '') + ' ' + (item.tags || []).join(' ')).toLowerCase();
+            var searchIndex = (item.title + ' ' + nick + ' ' + titlesSearchText + ' ' + discordSearchText + ' ' + (yearVal || '') + ' ' + (item.tags || []).join(' ')).toLowerCase();
 
             html += '    <a class="pmz-player-card" href="' + pageUrl + '" data-search="' + escapeHtml(searchIndex) + '" data-player-idx="' + idx + '" data-title="' + escapeHtml(item.title) + '" data-year="' + (yearVal !== null ? yearVal : '') + '" data-list-order="' + listOrder + '" data-has-skin="' + (hasCustomSkin ? '1' : '0') + '" title="Відкрити профіль гравця ' + escapeHtml(item.title) + '">';
             html += '      <div class="pmz-player-card-head">';
@@ -5430,14 +5244,15 @@
             html += '        </div>';
             html += '      </div>';
             html += '      <div class="pmz-player-card-stage">';
-            html += '        <span class="pmz-stage-badge">' + escapeHtml(role || 'ГРАВЕЦЬ') + '</span>';
             if (yearVal !== null) {
               html += '        <span class="pmz-year-badge">' + yearVal + '</span>';
             }
             html += '        <canvas class="pmz-card-preview-canvas" width="160" height="192" data-role="preview" aria-label="Скін ' + escapeHtml(item.title) + '"></canvas>';
             html += '      </div>';
             html += '      <div class="pmz-player-card-footer">';
-            html += '        <span class="pmz-player-card-status"><span class="pmz-status-dot"></span>' + escapeHtml(role || (yearVal !== null ? ('З ' + yearVal) : 'PMZ Craft')) + '</span>';
+            if (mainMcTitle) {
+              html += '        <span class="pmz-player-card-title-slot">' + renderTitlePlate(mainMcTitle.title, mainMcTitle.color, 'pmz-title-plate--sm') + '</span>';
+            }
             html += '        <span class="pmz-player-card-cta">Профіль →</span>';
             html += '      </div>';
             html += '    </a>';
@@ -5674,6 +5489,18 @@
           ? window.PMZLocationMap.buildUnifiedLocationsModel(articles, { includeMapOnly: false })
           : null;
 
+        var locCatCounts = { all: matchingItems.length, state: 0, settlement: 0, structure: 0 };
+        var locPrepared = matchingItems.map(function(item) {
+          var mapMatch = (typeof window.PMZLocationMap !== 'undefined') ? window.PMZLocationMap.findLocationOnMap(item) : null;
+          var meta = item.metadata || {};
+          var typeInfo = (typeof window.PMZLocationMap !== 'undefined' && window.PMZLocationMap.getLocationTypeInfo)
+            ? window.PMZLocationMap.getLocationTypeInfo(meta, mapMatch)
+            : { shortLabel: (mapMatch ? mapMatch.tierShort : 'Локація'), label: (mapMatch ? mapMatch.tierLabel : 'PMZ Craft'), category: 'settlement' };
+          var catKey = (typeInfo.category === 'region') ? 'settlement' : (typeInfo.category || 'settlement');
+          if (locCatCounts[catKey] !== undefined) locCatCounts[catKey]++;
+          return { item: item, mapMatch: mapMatch, meta: meta, typeInfo: typeInfo };
+        });
+
         html += '<div class="mp-section" style="width: 100%;">';
         html += '  <div class="pmz-players-toolbar">';
         html += '    <div class="pmz-players-title-group">';
@@ -5683,10 +5510,10 @@
         html += '    </div>';
         html += '    <div class="pmz-players-controls">';
         html += '      <div class="pmz-mode-pills" role="group" aria-label="Фільтр за категорією локацій">';
-        html += '        <button type="button" class="pmz-pill-btn active" data-loc-cat="all">Усі</button>';
-        html += '        <button type="button" class="pmz-pill-btn" data-loc-cat="state">Держави</button>';
-        html += '        <button type="button" class="pmz-pill-btn" data-loc-cat="settlement">Поселення</button>';
-        html += '        <button type="button" class="pmz-pill-btn" data-loc-cat="structure">Споруди</button>';
+        html += '        <button type="button" class="pmz-pill-btn active" data-loc-cat="all">Усі <span class="pmz-seg-count">' + locCatCounts.all + '</span></button>';
+        html += '        <button type="button" class="pmz-pill-btn" data-loc-cat="state">Держави <span class="pmz-seg-count">' + locCatCounts.state + '</span></button>';
+        html += '        <button type="button" class="pmz-pill-btn" data-loc-cat="settlement">Поселення <span class="pmz-seg-count">' + locCatCounts.settlement + '</span></button>';
+        html += '        <button type="button" class="pmz-pill-btn" data-loc-cat="structure">Споруди <span class="pmz-seg-count">' + locCatCounts.structure + '</span></button>';
         html += '      </div>';
         html += '      <input type="search" id="location-search-box" class="player-filter-input" style="margin: 0; max-width: 240px;" placeholder="Пошук локації, типу, титулу...">';
         html += '    </div>';
@@ -5696,12 +5523,11 @@
           html += '  <p style="text-align: center; color: #888; width: 100%; padding: 24px;">Поки що немає доданих локацій.</p>';
         } else {
           html += '  <div class="pmz-locations-grid" id="locations-roster-grid">';
-          matchingItems.forEach(function(item) {
-            var mapMatch = (typeof window.PMZLocationMap !== 'undefined') ? window.PMZLocationMap.findLocationOnMap(item) : null;
-            var meta = item.metadata || {};
-            var typeInfo = (typeof window.PMZLocationMap !== 'undefined' && window.PMZLocationMap.getLocationTypeInfo)
-              ? window.PMZLocationMap.getLocationTypeInfo(meta, mapMatch)
-              : { shortLabel: (mapMatch ? mapMatch.tierShort : 'Локація'), label: (mapMatch ? mapMatch.tierLabel : 'PMZ Craft'), category: 'settlement' };
+          locPrepared.forEach(function(prep) {
+            var item = prep.item;
+            var mapMatch = prep.mapMatch;
+            var meta = prep.meta;
+            var typeInfo = prep.typeInfo;
             var media = getLocationMedia(item, mapMatch);
             var pageUrl = 'empty.html?page=' + encodeURIComponent(item.title);
             var accentColor = (mapMatch && mapMatch.fillColor) ? mapMatch.fillColor : (typeInfo.category === 'state' ? '#d6bf2e' : '#137342');
@@ -6056,7 +5882,8 @@
         var pMeta = article.metadata || {};
         var pSkinInfo = getPlayerSkinInfo(article);
         var pNick = pSkinInfo.nick;
-        var pRole = (pMeta.role || pMeta['роль'] || pMeta.rank || pMeta['ранг'] || 'ГРАВЕЦЬ').trim();
+        var pTitlesInfo = getPlayerAllMinecraftTitles(article, articles);
+        var pDiscordRoles = parsePlayerDiscordRoles(pMeta);
 
         // Build metadata dossier rows
         var labelMap = {
@@ -6099,7 +5926,11 @@
           'skin': true, 'head': true, 'image': true, 'avatar': true,
           'model': true, 'slim': true, 'role': true, 'роль': true,
           'rank': true, 'ранг': true, 'nick': true, 'nickname': true, 'username': true,
-          'title': true, 'титул': true, 'titles': true, 'титули': true
+          'title': true, 'титул': true, 'titles': true, 'титули': true,
+          'main_title': true, 'maintitle': true, 'головний_титул': true, 'головний титул': true,
+          'title_color': true, 'titlecolor': true, 'колір_титулу': true, 'колір титулу': true,
+          'discord_roles': true, 'discord_role': true, 'discordroles': true,
+          'ролі_дискорд': true, 'ролі discord': true, 'титули_дискорд': true, 'титули discord': true
         };
 
         var dossierRowsHtml = '';
@@ -6111,27 +5942,28 @@
         }
 
         // Automatically collect territorial titles from Locations + optional personal player title
-        var playerTitleBadges = [];
-        var personalTitleRaw = (pMeta.title || pMeta['титул'] || pMeta.titles || pMeta['титули'] || '').trim();
-        if (personalTitleRaw) {
-          personalTitleRaw.split(/[,;\r\n]+/).forEach(function(pt) {
-            var cleanPt = pt.trim();
-            if (cleanPt) playerTitleBadges.push('<span class="pmz-loc-evo-title-badge">' + formatMetaValue(cleanPt) + '</span>');
+        if (pTitlesInfo.all.length > 0) {
+          var playerTitleRows = pTitlesInfo.all.map(function(lt) {
+            var plate = renderTitlePlate(lt.title, lt.color);
+            if (lt.locationTitle) {
+              return '<div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">' + plate + '<span>— ' + buildWikilinkHtml(lt.locationTitle, lt.locationTitle) + '</span></div>';
+            }
+            return '<div>' + plate + '</div>';
           });
-        }
-        if (typeof window.PMZLocationMap !== 'undefined' && window.PMZLocationMap.getPlayerTitlesFromLocations) {
-          var locTitlesForPlayer = window.PMZLocationMap.getPlayerTitlesFromLocations(article.title, articles);
-          locTitlesForPlayer.forEach(function(lt) {
-            playerTitleBadges.push(
-              '<span class="pmz-loc-evo-title-badge">' + escapeHtml(lt.title) + '</span> — ' +
-              buildWikilinkHtml(lt.locationTitle, lt.locationTitle)
-            );
-          });
-        }
-        if (playerTitleBadges.length > 0) {
           dossierRowsHtml += '<div class="pmz-dossier-row">';
           dossierRowsHtml += '  <span class="pmz-dossier-key">Титули:</span>';
-          dossierRowsHtml += '  <span class="pmz-dossier-val" style="display:flex; flex-direction:column; gap:5px;">' + playerTitleBadges.map(function(b) { return '<div>' + b + '</div>'; }).join('') + '</span>';
+          dossierRowsHtml += '  <span class="pmz-dossier-val" style="display:flex; flex-direction:column; gap:6px;">' + playerTitleRows.join('') + '</span>';
+          dossierRowsHtml += '</div>';
+        }
+
+        // Separate Discord roles / titles row (controlled by PMZ_SHOW_DISCORD_ROLES flag)
+        if (PMZ_SHOW_DISCORD_ROLES && pDiscordRoles.length > 0) {
+          var dcPlatesHtml = pDiscordRoles.map(function(dr) {
+            return renderTitlePlate(dr.title, dr.color);
+          }).join('');
+          dossierRowsHtml += '<div class="pmz-dossier-row">';
+          dossierRowsHtml += '  <span class="pmz-dossier-key">Ролі Discord:</span>';
+          dossierRowsHtml += '  <span class="pmz-dossier-val"><div class="pmz-title-plates-wrap">' + dcPlatesHtml + '</div></span>';
           dossierRowsHtml += '</div>';
         }
         for (var mk in pMeta) {
@@ -6209,7 +6041,9 @@
         artHtml += '    <div>';
         artHtml += '      <div class="pmz-dossier-label">КАРТКА ГРАВЦЯ</div>';
         artHtml += '      <h2 class="pmz-dossier-name">' + escapeHtml(article.title) + '</h2>';
-        artHtml += '      <div class="pmz-dossier-rank">[' + escapeHtml(pRole.toUpperCase()) + ']</div>';
+        if (pTitlesInfo.mainTitle) {
+          artHtml += '      <div class="pmz-dossier-hero-title">' + renderTitlePlate(pTitlesInfo.mainTitle.title, pTitlesInfo.mainTitle.color, 'pmz-title-plate--hero') + '</div>';
+        }
         artHtml += '      <div class="pmz-dossier-facts">' + dossierRowsHtml + '</div>';
         artHtml += '    </div>';
         artHtml += '    <div class="pmz-dossier-actions">';
@@ -6482,7 +6316,7 @@
           : { label: (lMeta.type || lMeta['тип'] || (mapMatch ? mapMatch.tierLabel : '')).trim(), shortLabel: 'Локація', category: 'settlement' };
         var lType = lTypeInfo.label;
         var lTitles = (typeof window.PMZLocationMap !== 'undefined' && window.PMZLocationMap.parseLocationTitles)
-          ? window.PMZLocationMap.parseLocationTitles(lMeta)
+          ? window.PMZLocationMap.parseLocationTitles(lMeta, locAccent)
           : [];
         var lChildren = (typeof window.PMZLocationMap !== 'undefined' && window.PMZLocationMap.getLocationChildren)
           ? window.PMZLocationMap.getLocationChildren(article.title, articles)
@@ -6510,12 +6344,12 @@
           }
         });
 
-        // Map player title overrides for owner cards (so Platon's card on Sigma Plato's Empire shows "Імператор")
+        // Map player title overrides for owner cards (so Platon's card on Sigma Plato's Empire shows "Emperor (лат. Imperator)")
         var ownerTitleByPlayer = {};
         lTitles.forEach(function(lt) {
           if (lt.holderTarget && lt.title) {
             var hk = lt.holderTarget.toLowerCase();
-            if (!ownerTitleByPlayer[hk]) ownerTitleByPlayer[hk] = lt.title;
+            if (!ownerTitleByPlayer[hk]) ownerTitleByPlayer[hk] = { title: lt.title, color: lt.color || locAccent };
           }
         });
 
@@ -6575,7 +6409,7 @@
             var pArt = lt.holderTarget ? findPlayerArticle(lt.holderTarget) : null;
             titlesHtml += '<div class="pmz-loc-evo-drawer-title-item">';
             if (lt.title) {
-              titlesHtml += '<span class="pmz-loc-evo-title-badge">' + escapeHtml(lt.title) + '</span>';
+              titlesHtml += renderTitlePlate(lt.title, lt.color || locAccent);
             }
             if (pArt) {
               titleHolderCanvases.push({ idx: tIdx, playerArticle: pArt });
@@ -6707,6 +6541,7 @@
           'years': true, 'era': true, 'period': true, 'період': true,
           'type': true, 'тип': true, 'характеристика': true, 'government': true, 'форма правління': true,
           'title': true, 'титул': true, 'title_holder': true, 'titleholder': true, 'титулований': true, 'хто титулований': true, 'ruler': true, 'правитель': true, 'titles': true, 'титули': true,
+          'title_color': true, 'titlecolor': true, 'колір_титулу': true, 'колір титулу': true,
           'parent': true, 'state': true, 'держава': true, 'належить до': true,
           'coords': true, 'coordinates': true, 'координати': true,
           'residents': true, 'мешканці': true
@@ -6800,8 +6635,7 @@
             if (oe.playerArticle) {
               var oMeta = oe.playerArticle.metadata || {};
               var oNick = (oMeta.nick || oMeta.nickname || oMeta.username || '').trim();
-              var oTitleBadge = ownerTitleByPlayer[oe.playerArticle.title.toLowerCase()] || '';
-              var oRole = oTitleBadge || (oMeta.role || oMeta['роль'] || oMeta.status || oMeta['статус'] || '').trim();
+              var oTitleObj = ownerTitleByPlayer[oe.playerArticle.title.toLowerCase()] || null;
               var oUrl = 'empty.html?page=' + encodeURIComponent(oe.playerArticle.title);
               artHtml += '        <a class="pmz-owner-mini-card" href="' + oUrl + '" data-loc-owner-idx="' + oIdx + '" title="Відкрити профіль ' + escapeHtml(oe.playerArticle.title) + '">';
               artHtml += '          <div class="pmz-owner-mini-head">';
@@ -6810,17 +6644,18 @@
               artHtml += '            </div>';
               artHtml += '            <div class="pmz-owner-mini-meta">';
               artHtml += '              <div class="pmz-owner-mini-name">' + escapeHtml(oe.playerArticle.title) + '</div>';
-              artHtml += '              <div class="pmz-owner-mini-sub">' + escapeHtml(oNick || oRole || 'Гравець') + '</div>';
+              artHtml += '              <div class="pmz-owner-mini-sub">' + escapeHtml(oNick || 'Власник') + '</div>';
               artHtml += '            </div>';
               artHtml += '          </div>';
               artHtml += '          <div class="pmz-owner-mini-stage">';
-              if (oRole) {
-                artHtml += '            <span class="pmz-stage-badge">' + escapeHtml(oRole) + '</span>';
-              }
               artHtml += '            <canvas class="pmz-owner-body-canvas" width="140" height="168" data-owner-role="body" aria-label="Скін ' + escapeHtml(oe.playerArticle.title) + '"></canvas>';
               artHtml += '          </div>';
               artHtml += '          <div class="pmz-owner-mini-footer">';
-              artHtml += '            <span class="pmz-player-card-status"><span class="pmz-status-dot"></span>' + escapeHtml(oRole || 'Власник') + '</span>';
+              if (oTitleObj) {
+                artHtml += '            <span class="pmz-player-card-title-slot">' + renderTitlePlate(oTitleObj.title, oTitleObj.color, 'pmz-title-plate--sm') + '</span>';
+              } else {
+                artHtml += '            <span class="pmz-player-card-status"><span class="pmz-status-dot"></span>Власник</span>';
+              }
               artHtml += '            <span class="pmz-player-card-cta">Профіль →</span>';
               artHtml += '          </div>';
               artHtml += '        </a>';
@@ -6964,13 +6799,17 @@
           var monthNames = ['', 'Січ', 'Лют', 'Бер', 'Кві', 'Тра', 'Чер', 'Лип', 'Сер', 'Вер', 'Жов', 'Лис', 'Гру'];
           var presentMonths = [];
           var seenMonths = {};
+          var monthCounts = {};
           var hasNoTextEntries = false;
           var yearPlayersMap = {};
           var yearLocationsMap = {};
           chronicle.entries.forEach(function(en) {
-            if (en.month >= 1 && en.month <= 12 && !seenMonths[en.month]) {
-              seenMonths[en.month] = true;
-              presentMonths.push(en.month);
+            if (en.month >= 1 && en.month <= 12) {
+              monthCounts[en.month] = (monthCounts[en.month] || 0) + 1;
+              if (!seenMonths[en.month]) {
+                seenMonths[en.month] = true;
+                presentMonths.push(en.month);
+              }
             }
             if (!en.hasText) hasNoTextEntries = true;
             en.mentions = extractEntryMentions(en.textMd);
@@ -6986,9 +6825,9 @@
           // Controls bar: Month pills + Player/Location filter + switches + search
           artHtml += '<div class="pmz-lore-controls">';
           artHtml += '  <div class="pmz-lore-months" role="group" aria-label="Фільтр за місяцем">';
-          artHtml += '    <button type="button" class="pmz-lore-month-btn active" data-lore-month="all">Усі</button>';
+          artHtml += '    <button type="button" class="pmz-lore-month-btn active" data-lore-month="all">Усі <span class="pmz-seg-count">' + chronicle.entries.length + '</span></button>';
           presentMonths.forEach(function(mNum) {
-            artHtml += '    <button type="button" class="pmz-lore-month-btn" data-lore-month="' + mNum + '">' + monthNames[mNum] + '</button>';
+            artHtml += '    <button type="button" class="pmz-lore-month-btn" data-lore-month="' + mNum + '">' + monthNames[mNum] + ' <span class="pmz-seg-count">' + (monthCounts[mNum] || 0) + '</span></button>';
           });
           artHtml += '  </div>';
           artHtml += '  <div class="pmz-lore-controls-right">';
@@ -7449,7 +7288,7 @@
       ph += '    <div style="font-size: 54px; margin-bottom: 16px; line-height: 1;">⛏️</div>';
       ph += '    <h2 id="empty-title" style="font-size: 26px; font-weight: bold; margin: 0 0 12px; border: none; padding: 0;">Поки що нічого немає</h2>';
       ph += '    <p id="empty-desc" style="font-size: 15px; color: var(--color-subtle, #a0a0a0); max-width: 500px; margin: 0 auto 24px; line-height: 1.6;">' + descHtml + '</p>';
-      ph += '    <div style="margin-bottom: 24px; font-size: 13px; color: #7f858a; background: #222325; display: inline-block; padding: 8px 16px; border-radius: 6px; border: 1px solid #333538;">';
+      ph += '    <div style="margin-bottom: 24px; font-size: 13px; color: var(--pmz-text-muted, #9da4b0); background: var(--pmz-bg-slot, #181a1e); display: inline-block; padding: 8px 16px; border-radius: 0; border: 2px solid var(--pmz-border-dark, #16181c);">';
       ph += '      💡 <i>Підказка: створіть файл <code>pages/' + escapeHtml(title) + '.md</code> у своєму Obsidian і запустіть <code>update_wiki.bat</code></i>';
       ph += '    </div>';
       ph += '    <div class="mp-button-wrapper" style="justify-content: center; max-width: 260px; margin: 0 auto;">';

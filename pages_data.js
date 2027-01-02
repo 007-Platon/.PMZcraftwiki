@@ -1,5 +1,5 @@
 ﻿// Auto-generated from Obsidian files in pages/
-window.WIKI_BUILD_VERSION = "20261227145928";
+window.WIKI_BUILD_VERSION = "20270102131832";
 window.WIKI_DATABASES = {
     "Гравці":  {
                    "filterTag":  "Player",
@@ -99,6 +99,7 @@ window.WIKI_ARTICLES = {
                   "metadata":  {
                                    "nick":  "",
                                    "invited_by":  "[[Валерія]]",
+                                   "discord_roles":  "Kid",
                                    "base":  "",
                                    "role":  "",
                                    "joined":  "2025",
@@ -239,6 +240,7 @@ window.WIKI_ARTICLES = {
                   "metadata":  {
                                    "nick":  "",
                                    "invited_by":  "[[Матвій]]",
+                                   "discord_roles":  "Говно сервера, Рижа мавпа, Чорножопий, Олд",
                                    "base":  "",
                                    "role":  "",
                                    "joined":  "2022",
@@ -295,6 +297,7 @@ window.WIKI_ARTICLES = {
                             "metadata":  {
                                              "nick":  "",
                                              "invited_by":  "[[Матвій]]",
+                                             "discord_roles":  "Φιλοκύβος",
                                              "base":  "",
                                              "role":  "",
                                              "joined":  "2025",
@@ -391,6 +394,7 @@ window.WIKI_ARTICLES = {
                     "metadata":  {
                                      "nick":  "",
                                      "invited_by":  "[[Платон]]",
+                                     "discord_roles":  "Говно сервера, Рижа мавпа, Чорножопий, Позор, Skibidiot",
                                      "base":  "",
                                      "role":  "",
                                      "joined":  "2024",
@@ -564,6 +568,7 @@ window.WIKI_ARTICLES = {
                   "metadata":  {
                                    "nick":  "",
                                    "invited_by":  "",
+                                   "discord_roles":  "Будівельник, Говно сервера, Рижа мавпа, Чорножопий, Позор, Мега олд, Білий Європеєць ( Ліцуха ), Φιλοκύβος",
                                    "base":  "",
                                    "role":  "",
                                    "joined":  "2021",
@@ -677,6 +682,7 @@ window.WIKI_ARTICLES = {
                   "metadata":  {
                                    "nick":  "",
                                    "invited_by":  "[[Зорян]]",
+                                   "discord_roles":  "Φιλοκύβος",
                                    "base":  "",
                                    "role":  "",
                                    "joined":  "2026",
@@ -751,6 +757,7 @@ window.WIKI_ARTICLES = {
                    "metadata":  {
                                     "nick":  "",
                                     "invited_by":  "",
+                                    "discord_roles":  "Надзвичайно крута людина, Легенда, Мега олд, Sigma, Φιλοκύβος",
                                     "base":  "",
                                     "role":  "",
                                     "joined":  "2021",
@@ -809,6 +816,7 @@ window.WIKI_ARTICLES = {
                  "metadata":  {
                                   "nick":  "",
                                   "invited_by":  "[[Платон]]",
+                                  "discord_roles":  "Легенда, Чітер, Письменик, Sigma",
                                   "base":  "",
                                   "role":  "",
                                   "joined":  "2022",
@@ -829,6 +837,7 @@ window.WIKI_ARTICLES = {
                  "metadata":  {
                                   "nick":  "",
                                   "invited_by":  "[[Платон]]",
+                                  "discord_roles":  "Бобер, Письменик",
                                   "base":  "",
                                   "role":  "",
                                   "joined":  "2022",
@@ -849,6 +858,7 @@ window.WIKI_ARTICLES = {
                 "metadata":  {
                                  "nick":  "",
                                  "invited_by":  "[[Зорян]]",
+                                 "discord_roles":  "Будівельник, Говно сервера, Рижа мавпа, Легенда, Чорножопий, Позор, Олд, Білий Європеєць ( Ліцуха ), Skibidiot",
                                  "base":  "",
                                  "role":  "",
                                  "joined":  "2022",
@@ -1055,6 +1065,7 @@ window.WIKI_ARTICLES = {
                                        "metadata":  {
                                                         "nick":  "",
                                                         "invited_by":  "[[Міша]]",
+                                                        "discord_roles":  "Великий Брокуль, Легенда, Чітер, Sigma, Білий Європеєць ( Ліцуха ), Супер Письменик",
                                                         "base":  "",
                                                         "role":  "",
                                                         "joined":  "2022",
@@ -1169,6 +1180,7 @@ window.WIKI_ARTICLES = {
                    "metadata":  {
                                     "nick":  "",
                                     "invited_by":  "",
+                                    "discord_roles":  "Imperator Caesar Plato Augustus, Будівельник, Надзвичайно крута людина, Легенда, Мега олд, Sigma, Білий Європеєць ( Ліцуха ), Φιλοκύβος",
                                     "base":  "[[Magic Village]], [[MudChester]], [[Honeyby]]",
                                     "role":  "Адмін",
                                     "joined":  "2021",
@@ -1335,6 +1347,7 @@ window.WIKI_ARTICLES = {
                     "metadata":  {
                                      "nick":  "",
                                      "invited_by":  "[[Платон]]",
+                                     "discord_roles":  "The Greatest Artist, Письменик, Білий Європеєць ( Ліцуха ), Family Frendly",
                                      "base":  "",
                                      "role":  "",
                                      "joined":  "2023",
@@ -1398,6 +1411,7 @@ window.WIKI_ARTICLES = {
                  "metadata":  {
                                   "nick":  "",
                                   "invited_by":  "[[Валерія]]",
+                                  "discord_roles":  "Family Frendly",
                                   "base":  "",
                                   "role":  "",
                                   "joined":  "2026",
@@ -1458,7 +1472,7 @@ window.WIKI_ARTICLES = {
                                                                 "residents":  "[[Валерія]], [[Платон]], [[Ліза]], [[Зорян]], [[Матвій]]",
                                                                 "parent":  "",
                                                                 "owner":  "[[Валерія]]",
-                                                                "titles":  "Майстер води: [[Валерія]], Майстер блискавки: [[Платон]], Майстер янтаря: [[Ліза]], Майстер вогню: [[Зорян]], Майстер льоду: [[Матвій]]",
+                                                                "titles":  "Майстер води | #72abc2: [[Валерія]], Майстер блискавки | #2a2e6b: [[Платон]], Майстер янтаря | #c26546: [[Ліза]], Майстер вогню | #d1271b: [[Зорян]], Майстер льоду | #e6f1fc: [[Матвій]]",
                                                                 "banner":  "",
                                                                 "title":  "Головний Спінджицу Майстер",
                                                                 "built":  "2026",

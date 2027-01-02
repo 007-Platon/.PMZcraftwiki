@@ -1,0 +1,1277 @@
+/* ==========================================================================
+   PMZ Craft Wiki — Unified Design System & Component Templates
+   (Bedrock Ore UI Dark + PMZ Emerald #137342)
+
+   SINGLE SOURCE OF TRUTH FOR ALL SHARED UI TEMPLATES:
+     1. Tokens & Bedrock Rectangular Scrollbars
+     2. Template: On/Off Toggle Switch (.pmz-mc-switch-*)
+     3. Template: 3D Beveled Button (.pmz-btn + all page button classes)
+     4. Template: Bedrock Dual / Segmented Toggle (.pmz-seg + all switchers)
+     5. Template: Recessed Input & Dark Select (.pmz-input, .pmz-select)
+
+   Pages should ONLY override size/layout variables (--btn-px, --btn-py,
+   --btn-font, --seg-px, --seg-py, --seg-font, width, margin) — never
+   re-implement borders, bevels, hover/active states, or accent colors.
+   See DESIGN_SYSTEM.md for usage rules.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces (dark grey hierarchy) */
+  --pmz-bg-canvas: #121315;
+  --pmz-bg-slot: #181a1e;
+  --pmz-bg-panel: #222428;
+  --pmz-bg-card: #282a2f;
+  --pmz-bg-card-hover: #30333a;
+
+  /* Homepage translucent surfaces (harmonized over MediaWiki #content) */
+  --pmz-section-wiki: #4c4e522e;
+  --pmz-slot-wiki: #ffffff10;
+  --pmz-slot-wiki-hover: #ffffff20;
+
+  /* Base 3D Buttons & Tabs (identical to Main Page .mp-button hard-light engine) */
+  --pmz-btn-bg: #48494a;
+  --pmz-btn-bg-hover: #56585a;
+  --pmz-border-btn: #242424;
+  --pmz-btn-bevel-bottom: #2f3032;
+  --pmz-btn-bevel-light: rgba(255, 255, 255, 0.22);
+  --pmz-btn-bevel-dark: rgba(0, 0, 0, 0.28);
+  --pmz-bevel-raised: 0 -4px 0 0 rgb(104, 104, 104) inset, 2px 2px 0 0 rgba(178, 178, 178, 0.5) inset, -2px -6px 0 0 rgba(153, 153, 153, 0.5) inset;
+  --pmz-bevel-raised-lg: 0 -6px 0 0 rgb(104, 104, 104) inset, 2px 2px 0 0 rgba(178, 178, 178, 0.5) inset, -2px -8px 0 0 rgba(153, 153, 153, 0.5) inset;
+  --pmz-bevel-pressed: 2px 2px 0 0 rgba(178, 178, 178, 0.5) inset, -2px -2px 0 0 rgba(153, 153, 153, 0.5) inset;
+
+  /* Borders & Dividers */
+  --pmz-border-dark: #16181c;
+  --pmz-border-subtle: #343840;
+  --pmz-border-mid: #454952;
+  --pmz-radius: 0px;
+
+  /* Text & Links */
+  --pmz-text-bright: #ffffff;
+  --pmz-text: #eef1f5;
+  --pmz-text-muted: #9da4b0;
+  --pmz-link: #8bb3f8;
+  --pmz-link-hover: #b7d1ff;
+
+  /* Primary Accent — PMZ Emerald Green (classic Map & dark Wiki green) */
+  --pmz-green: #137342;
+  --pmz-green-hover: #178a4f;
+  --pmz-green-bevel-bottom: #0d4a2b;
+  --pmz-green-bevel-light: rgba(80, 220, 140, 0.5);
+  --pmz-green-focus: #2ecc71;
+  --pmz-green-soft-bg: rgba(19, 115, 66, 0.25);
+  --pmz-green-text: #6ee7a8;
+
+  /* Secondary Accent — Discord / Edit Mode */
+  --pmz-discord: #5865f2;
+  --pmz-discord-dark: #4752c4;
+  --pmz-discord-hover: #6773f5;
+  --pmz-discord-bevel-bottom: #313a96;
+  --pmz-discord-bevel-light: rgba(145, 156, 255, 0.42);
+
+  /* Special Accent — Bedrock Realm / Enchantments Purple */
+  --pmz-purple: #7345e5;
+  --pmz-purple-hover: #855af0;
+  --pmz-purple-bevel-bottom: #4b29a3;
+  --pmz-purple-bevel-light: rgba(176, 145, 255, 0.42);
+  --pmz-purple-soft-bg: rgba(115, 69, 229, 0.2);
+
+  /* Danger Accent — Delete / Reset / Sensitive Spoiler */
+  --pmz-danger: #9e2a2b;
+  --pmz-danger-hover: #b83233;
+  --pmz-danger-bevel-bottom: #63191a;
+  --pmz-danger-bevel-light: rgba(255, 135, 135, 0.36);
+
+  /* Warning / Gold */
+  --pmz-gold: #f1c40f;
+  --pmz-gold-bright: #facc15;
+  --pmz-warning: #d99e3b;
+
+  /* Reusable Bevel Shadows */
+  --pmz-inset-panel: inset 2px 2px 0 rgba(255, 255, 255, 0.05), inset -2px -2px 0 rgba(0, 0, 0, 0.35);
+  --pmz-inset-card: inset 2px 2px 0 rgba(255, 255, 255, 0.06), inset -2px -2px 0 rgba(0, 0, 0, 0.35);
+  --pmz-inset-slot: inset 0 2px 0 rgba(0, 0, 0, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+
+  /* Typography */
+  --pmz-font-body: 'MinecraftSeven', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --pmz-font-display: 'MinecraftTen', 'MinecraftSeven', sans-serif;
+  --pmz-font-mono: Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* ==========================================================================
+   1. Bedrock Ore UI Rectangular Scrollbars (Zero Border-Radius)
+   ========================================================================== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b4b7bd var(--pmz-bg-slot);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pmz-bg-slot);
+  border-left: 2px solid var(--pmz-border-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c6c8cc;
+  border: 2px solid var(--pmz-border-dark);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e2e4e8;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--pmz-bg-slot);
+}
+
+/* ==========================================================================
+   2. TEMPLATE: On/Off Toggle Switch (.pmz-mc-switch-*)
+   ========================================================================== */
+.pmz-mc-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  padding-top: 4px;
+}
+
+.pmz-mc-switch-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pmz-text);
+  white-space: nowrap;
+}
+
+.pmz-mc-switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.pmz-mc-switch-track {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 24px;
+  box-sizing: border-box;
+  background: #8c8d8f;
+  border: 2px solid var(--pmz-border-dark);
+  box-shadow: inset 0 2px 0 #a3a4a6, inset -2px 0 0 #9a9b9d;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease;
+  flex-shrink: 0;
+}
+
+.pmz-mc-switch-input:checked + .pmz-mc-switch-track {
+  background: var(--pmz-green);
+  box-shadow: inset 2px 2px 0 rgba(80, 220, 140, 0.32), inset 0 -2px 0 var(--pmz-green-bevel-bottom);
+}
+
+.pmz-mc-switch-input:focus-visible + .pmz-mc-switch-track {
+  outline: 2px solid var(--pmz-green-focus);
+  outline-offset: 3px;
+}
+
+.pmz-mc-switch-icon-on,
+.pmz-mc-switch-icon-off {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pmz-mc-switch-icon-on {
+  left: 11px;
+  width: 2px;
+  height: 10px;
+  background: #ffffff;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-icon-on {
+  opacity: 1;
+}
+
+.pmz-mc-switch-icon-off {
+  right: 7px;
+  width: 10px;
+  height: 10px;
+  opacity: 1;
+  transition: opacity 0.12s ease;
+}
+
+.pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-icon-off {
+  opacity: 0;
+}
+
+.pmz-mc-switch-thumb {
+  position: absolute;
+  bottom: -2px;
+  left: -2px;
+  width: 27px;
+  height: 28px;
+  box-sizing: border-box;
+  background: #d0d1d4;
+  border: 2px solid var(--pmz-border-dark);
+  box-shadow: inset 2px 2px 0 #f2f2f3, inset -2px 0 0 #e2e3e5, inset 0 -5px 0 #58585a;
+  transform: translateX(0);
+  transition: transform 0.14s ease, background-color 0.12s ease;
+}
+
+.pmz-mc-switch-label:hover .pmz-mc-switch-thumb {
+  background: #e1e2e5;
+}
+
+.pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-thumb {
+  transform: translateX(25px);
+}
+
+.pmz-mc-switch-label.is-compact {
+  gap: 8px;
+  padding-top: 3px;
+}
+
+.pmz-mc-switch-label.is-compact .pmz-mc-switch-text {
+  font-size: 12px;
+}
+
+.pmz-mc-switch-label.is-compact .pmz-mc-switch-track {
+  width: 42px;
+  height: 20px;
+}
+
+.pmz-mc-switch-label.is-compact .pmz-mc-switch-icon-on {
+  left: 9px;
+  height: 8px;
+}
+
+.pmz-mc-switch-label.is-compact .pmz-mc-switch-icon-off {
+  right: 5px;
+  width: 8px;
+  height: 8px;
+}
+
+.pmz-mc-switch-label.is-compact .pmz-mc-switch-thumb {
+  width: 22px;
+  height: 23px;
+  box-shadow: inset 2px 2px 0 #f2f2f3, inset -2px 0 0 #e2e3e5, inset 0 -4px 0 #58585a;
+}
+
+.pmz-mc-switch-label.is-compact .pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-thumb {
+  transform: translateX(20px);
+}
+
+/* ==========================================================================
+   3. TEMPLATE: 3D Beveled Button (Single Source for ALL Site Buttons)
+   Size hooks: --btn-py, --btn-px, --btn-lip, --btn-font, --btn-gap
+   ========================================================================== */
+.pmz-btn,
+.pmz-modal-ok,
+.pmz-search-page-btn,
+.pmz-mobile-menu-btn,
+.pmz-lore-mentions-more-btn,
+.pmz-open-full-map-btn,
+.pmz-sort-dir-btn,
+.pmz-list-doc-btn,
+.pmz-action-btn,
+.pmz-gallery-expand-btn,
+.pmz-lore-pager-btn,
+.pmz-spoiler-open-btn,
+.pmz-ench-btn,
+.pmz-ib-btn,
+.tool-btn,
+.hud-btn {
+  --btn-py: 7px;
+  --btn-px: 13px;
+  --btn-lip: 4px;
+  --btn-font: 13px;
+  --btn-gap: 6px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-gap);
+  padding: var(--btn-py) var(--btn-px) calc(var(--btn-py) + var(--btn-lip));
+  background-color: var(--pmz-btn-bg);
+  color: var(--pmz-text-bright) !important;
+  border: 2px solid var(--pmz-border-btn);
+  border-radius: 0;
+  font-family: inherit;
+  font-size: var(--btn-font);
+  font-weight: normal;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none !important;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: background-color 0.1s ease, margin-top 0.08s ease, padding 0.08s ease;
+}
+
+.pmz-btn::after,
+.pmz-modal-ok::after,
+.pmz-search-page-btn::after,
+.pmz-mobile-menu-btn::after,
+.pmz-lore-mentions-more-btn::after,
+.pmz-open-full-map-btn::after,
+.pmz-sort-dir-btn::after,
+.pmz-list-doc-btn::after,
+.pmz-action-btn::after,
+.pmz-gallery-expand-btn::after,
+.pmz-lore-pager-btn::after,
+.pmz-spoiler-open-btn::after,
+.pmz-ench-btn::after,
+.pmz-ib-btn::after,
+.tool-btn::after,
+.hud-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-shadow: var(--pmz-bevel-raised);
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+  transition: background-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.pmz-btn:hover:not(:disabled)::after,
+.pmz-modal-ok:hover:not(:disabled)::after,
+.pmz-search-page-btn:hover:not(:disabled)::after,
+.pmz-mobile-menu-btn:hover:not(:disabled)::after,
+.pmz-lore-mentions-more-btn:hover:not(:disabled)::after,
+.pmz-open-full-map-btn:hover:not(:disabled)::after,
+.pmz-sort-dir-btn:hover:not(:disabled)::after,
+.pmz-list-doc-btn:hover:not(:disabled)::after,
+.pmz-action-btn:hover:not(:disabled)::after,
+.pmz-gallery-expand-btn:hover:not(:disabled)::after,
+.pmz-lore-pager-btn:hover:not(:disabled)::after,
+.pmz-spoiler-open-btn:hover:not(:disabled)::after,
+.pmz-ench-btn:hover:not(:disabled)::after,
+.pmz-ib-btn:hover:not(:disabled)::after,
+.tool-btn:hover:not(:disabled)::after,
+.hud-btn:hover:not(:disabled)::after {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.pmz-btn:active:not(:disabled),
+.pmz-modal-ok:active:not(:disabled),
+.pmz-search-page-btn:active:not(:disabled),
+.pmz-mobile-menu-btn:active:not(:disabled),
+.pmz-lore-mentions-more-btn:active:not(:disabled),
+.pmz-open-full-map-btn:active:not(:disabled),
+.pmz-sort-dir-btn:active:not(:disabled),
+.pmz-list-doc-btn:active:not(:disabled),
+.pmz-action-btn:active:not(:disabled),
+.pmz-gallery-expand-btn:active:not(:disabled),
+.pmz-lore-pager-btn:active:not(:disabled),
+.pmz-spoiler-open-btn:active:not(:disabled),
+.pmz-ench-btn:active:not(:disabled),
+.pmz-ib-btn:active:not(:disabled),
+.tool-btn:active:not(:disabled),
+.hud-btn:active:not(:disabled) {
+  padding: calc(var(--btn-py) + var(--btn-lip) - 1px) var(--btn-px) calc(var(--btn-py) + 1px);
+}
+
+.pmz-btn:active:not(:disabled)::after,
+.pmz-modal-ok:active:not(:disabled)::after,
+.pmz-search-page-btn:active:not(:disabled)::after,
+.pmz-mobile-menu-btn:active:not(:disabled)::after,
+.pmz-lore-mentions-more-btn:active:not(:disabled)::after,
+.pmz-open-full-map-btn:active:not(:disabled)::after,
+.pmz-sort-dir-btn:active:not(:disabled)::after,
+.pmz-list-doc-btn:active:not(:disabled)::after,
+.pmz-action-btn:active:not(:disabled)::after,
+.pmz-gallery-expand-btn:active:not(:disabled)::after,
+.pmz-lore-pager-btn:active:not(:disabled)::after,
+.pmz-spoiler-open-btn:active:not(:disabled)::after,
+.pmz-ench-btn:active:not(:disabled)::after,
+.pmz-ib-btn:active:not(:disabled)::after,
+.tool-btn:active:not(:disabled)::after,
+.hud-btn:active:not(:disabled)::after {
+  box-shadow: var(--pmz-bevel-pressed);
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.pmz-btn:focus-visible,
+.pmz-modal-ok:focus-visible,
+.pmz-search-page-btn:focus-visible,
+.pmz-ench-btn:focus-visible,
+.pmz-ib-btn:focus-visible,
+.tool-btn:focus-visible {
+  outline: 2px solid var(--pmz-green-focus);
+  outline-offset: 2px;
+}
+
+.pmz-btn:disabled,
+.pmz-ench-btn:disabled,
+.pmz-ib-btn:disabled,
+.tool-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Compact button size modifier */
+.pmz-btn--sm,
+.pmz-ench-btn.sm,
+.pmz-ib-btn.sm,
+.pmz-open-full-map-btn,
+.pmz-sort-dir-btn,
+.pmz-list-doc-btn {
+  --btn-py: 5px;
+  --btn-px: 10px;
+  --btn-font: 12px;
+  --btn-gap: 5px;
+}
+
+/* Semantic Color Modifiers (shared across all button classes) */
+.pmz-btn--primary,
+.pmz-modal-ok,
+.pmz-search-page-btn,
+.pmz-open-full-map-btn,
+.pmz-action-btn,
+.pmz-ench-btn.primary,
+.pmz-ench-btn.is-active,
+.pmz-ib-btn.primary,
+.pmz-ib-btn.is-active,
+.tool-btn.btn-primary {
+  background-color: var(--pmz-green);
+}
+
+.pmz-action-btn.secondary {
+  background-color: var(--pmz-btn-bg);
+}
+
+.pmz-btn--discord,
+.pmz-ib-btn.discord {
+  background-color: var(--pmz-discord-dark);
+}
+
+.pmz-btn--purple,
+.pmz-ench-btn.accent-blue.is-active {
+  background-color: var(--pmz-purple);
+}
+
+.pmz-btn--danger,
+.pmz-ench-btn.danger,
+.pmz-ib-btn.danger,
+.pmz-spoiler-open-btn,
+.tool-btn.btn-danger {
+  background-color: var(--pmz-danger);
+}
+
+/* Green hover shift for neutral navigation buttons */
+.pmz-list-doc-btn:hover,
+.pmz-gallery-expand-btn:hover,
+.pmz-lore-pager-btn:hover {
+  background-color: var(--pmz-green);
+}
+
+/* ==========================================================================
+   3b. TEMPLATE: Quiet / Secondary Control Button (.pmz-ctrl-btn)
+   Low-emphasis flat dark control for secondary toolbars (Evolution, 3D skin)
+   ========================================================================== */
+.pmz-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #23262b;
+  color: #c5cbd3;
+  border: 1px solid #363a42;
+  border-radius: 0;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  cursor: pointer;
+  font-family: inherit;
+  user-select: none;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.pmz-ctrl-btn:hover {
+  background: #2f333a;
+  color: var(--pmz-text-bright);
+}
+
+.pmz-ctrl-btn.active,
+.pmz-ctrl-btn.is-active {
+  background: #1c3d2d;
+  color: var(--pmz-green-text);
+  border-color: #267a50;
+}
+
+/* ==========================================================================
+   4. TEMPLATE: Bedrock Dual / Segmented Toggle & Section Tabs
+   Size hooks: --seg-py, --seg-px, --seg-lip, --seg-font, --seg-gap
+   Inactive: elevated dark 3D plate.
+   Active: pressed down emerald #137342 + flush bottom 2px white bar.
+   ========================================================================== */
+.pmz-seg,
+.pmz-mode-pills,
+.pmz-ench-segmented,
+.pmz-ib-mode-switch,
+.pmz-ib-zoom-group,
+.pmz-map-hud-modes,
+.mode-switcher {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.pmz-seg-btn,
+.pmz-pill-btn,
+.pmz-ench-seg-btn,
+.pmz-ib-mode-btn,
+.pmz-ib-zoom-btn,
+.pmz-map-hud-pill,
+.pmz-lore-month-btn,
+.mode-btn,
+.pmz-lore-year-pill {
+  --seg-py: 6px;
+  --seg-px: 11px;
+  --seg-lip: 4px;
+  --seg-font: 12px;
+  --seg-gap: 6px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--seg-gap);
+  margin-left: -2px;
+  padding: var(--seg-py) var(--seg-px) calc(var(--seg-py) + var(--seg-lip) + 1px);
+  background-color: var(--pmz-btn-bg);
+  color: var(--pmz-text-bright) !important;
+  border: 2px solid var(--pmz-border-btn);
+  border-radius: 0;
+  font-family: inherit;
+  font-size: var(--seg-font);
+  font-weight: normal;
+  line-height: 1.2;
+  text-decoration: none !important;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: background-color 0.1s ease, margin-top 0.08s ease, padding 0.08s ease;
+}
+
+.pmz-seg-btn::after,
+.pmz-pill-btn::after,
+.pmz-ench-seg-btn::after,
+.pmz-ib-mode-btn::after,
+.pmz-ib-zoom-btn::after,
+.pmz-map-hud-pill::after,
+.pmz-lore-month-btn::after,
+.mode-btn::after,
+.pmz-lore-year-pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-shadow: var(--pmz-bevel-raised);
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+  transition: background-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.pmz-seg-btn:first-child,
+.pmz-pill-btn:first-child,
+.pmz-ench-seg-btn:first-child,
+.pmz-ib-mode-btn:first-child,
+.pmz-ib-zoom-btn:first-child,
+.pmz-map-hud-pill:first-child,
+.pmz-lore-month-btn:first-child,
+.mode-btn:first-child,
+.pmz-lore-year-pill:first-child {
+  margin-left: 0;
+}
+
+.pmz-seg-btn:hover:not(.is-active):not(.active),
+.pmz-pill-btn:hover:not(.is-active):not(.active),
+.pmz-ench-seg-btn:hover:not(.is-active):not(.active),
+.pmz-ib-mode-btn:hover:not(.is-active):not(.active),
+.pmz-ib-zoom-btn:hover:not(.is-active):not(.active),
+.pmz-map-hud-pill:hover:not(.is-active):not(.active),
+.pmz-lore-month-btn:hover:not(.is-active):not(.active),
+.mode-btn:hover:not(.is-active):not(.active),
+.pmz-lore-year-pill:hover:not(.is-active):not(.active) {
+  z-index: 1;
+}
+
+.pmz-seg-btn:hover:not(.is-active):not(.active)::after,
+.pmz-pill-btn:hover:not(.is-active):not(.active)::after,
+.pmz-ench-seg-btn:hover:not(.is-active):not(.active)::after,
+.pmz-ib-mode-btn:hover:not(.is-active):not(.active)::after,
+.pmz-ib-zoom-btn:hover:not(.is-active):not(.active)::after,
+.pmz-map-hud-pill:hover:not(.is-active):not(.active)::after,
+.pmz-lore-month-btn:hover:not(.is-active):not(.active)::after,
+.mode-btn:hover:not(.is-active):not(.active)::after,
+.pmz-lore-year-pill:hover:not(.is-active):not(.active)::after {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Active state: pressed down, emerald fill, pressed bevel + flush 2px white bar */
+.pmz-seg-btn.is-active,
+.pmz-seg-btn.active,
+.pmz-pill-btn.active,
+.pmz-ench-seg-btn.is-active,
+.pmz-ib-mode-btn.is-active,
+.pmz-ib-zoom-btn.is-active,
+.pmz-map-hud-pill.active,
+.pmz-lore-month-btn.active,
+.mode-btn.active,
+.pmz-lore-year-pill.active,
+.pmz-ench-tabs .pmz-ench-btn.is-active {
+  margin-top: 3px;
+  padding: var(--seg-py, 6px) var(--seg-px, 11px) calc(var(--seg-py, 6px) + 2px);
+  background-color: var(--pmz-green);
+  color: var(--pmz-text-bright) !important;
+  z-index: 2;
+}
+
+/* Inline numeric count badge inside segmented filter tabs */
+.pmz-seg-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 1.35;
+  background: rgba(0, 0, 0, 0.28);
+  color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0;
+  text-shadow: none;
+}
+
+.is-active .pmz-seg-count,
+.active .pmz-seg-count {
+  background: rgba(0, 0, 0, 0.34);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.pmz-seg-btn.is-active::after,
+.pmz-seg-btn.active::after,
+.pmz-pill-btn.active::after,
+.pmz-ench-seg-btn.is-active::after,
+.pmz-ib-mode-btn.is-active::after,
+.pmz-ib-zoom-btn.is-active::after,
+.pmz-map-hud-pill.active::after,
+.pmz-lore-month-btn.active::after,
+.mode-btn.active::after,
+.pmz-lore-year-pill.active::after,
+.pmz-ench-tabs .pmz-ench-btn.is-active::after {
+  box-shadow: var(--pmz-bevel-pressed);
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.pmz-seg-btn.is-active::before,
+.pmz-seg-btn.active::before,
+.pmz-pill-btn.active::before,
+.pmz-ench-seg-btn.is-active::before,
+.pmz-ib-mode-btn.is-active::before,
+.pmz-ib-zoom-btn.is-active::before,
+.pmz-map-hud-pill.active::before,
+.pmz-lore-month-btn.active::before,
+.mode-btn.active::before,
+.pmz-lore-year-pill.active::before,
+.pmz-ench-tabs .pmz-ench-btn.is-active::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 30%;
+  min-width: 14px;
+  height: 2px;
+  background-color: #ffffff;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Edit mode Discord accent on Iceberg switcher */
+.pmz-ib-mode-btn[data-ib-mode="edit"].is-active {
+  background-color: var(--pmz-discord-dark);
+}
+
+/* ==========================================================================
+   4b. TEMPLATE: Sidebar / Inspector Panel Tabs (hard-light 3D bevel + white bar)
+   Used by Map Inspector (.panel-tabs) & Iceberg Sidebar (.pmz-ib-tabs)
+   ========================================================================== */
+.pmz-panel-tabs,
+.panel-tabs,
+.pmz-ib-tabs {
+  display: flex;
+  align-items: flex-end;
+  background: var(--pmz-bg-slot);
+  border-bottom: 2px solid var(--pmz-border-dark);
+}
+
+.pmz-panel-tab-btn,
+.panel-tab-btn,
+.pmz-ib-tab-btn {
+  position: relative;
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 6px 11px;
+  background-color: var(--pmz-btn-bg);
+  color: var(--pmz-text);
+  border: none;
+  border-right: 2px solid var(--pmz-border-btn);
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: normal;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.1s ease, color 0.1s ease, padding 0.08s ease;
+}
+
+.pmz-panel-tab-btn:last-child,
+.panel-tab-btn:last-child,
+.pmz-ib-tab-btn:last-child {
+  border-right: none;
+}
+
+.pmz-panel-tab-btn::after,
+.panel-tab-btn::after,
+.pmz-ib-tab-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-shadow: var(--pmz-bevel-raised);
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+  transition: background-color 0.1s ease, box-shadow 0.1s ease;
+}
+
+.pmz-panel-tab-btn:hover:not(.active):not(.is-active),
+.panel-tab-btn:hover:not(.active):not(.is-active),
+.pmz-ib-tab-btn:hover:not(.active):not(.is-active) {
+  color: var(--pmz-text-bright);
+}
+
+.pmz-panel-tab-btn:hover:not(.active):not(.is-active)::after,
+.panel-tab-btn:hover:not(.active):not(.is-active)::after,
+.pmz-ib-tab-btn:hover:not(.active):not(.is-active)::after {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.pmz-panel-tab-btn.active,
+.pmz-panel-tab-btn.is-active,
+.panel-tab-btn.active,
+.pmz-ib-tab-btn.is-active {
+  padding: 9px 6px 10px;
+  background-color: var(--pmz-bg-panel);
+  color: var(--pmz-text-bright);
+}
+
+.pmz-panel-tab-btn.active::after,
+.pmz-panel-tab-btn.is-active::after,
+.panel-tab-btn.active::after,
+.pmz-ib-tab-btn.is-active::after {
+  box-shadow: var(--pmz-bevel-pressed);
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.pmz-panel-tab-btn.active::before,
+.pmz-panel-tab-btn.is-active::before,
+.panel-tab-btn.active::before,
+.pmz-ib-tab-btn.is-active::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 36%;
+  min-width: 18px;
+  height: 2px;
+  background-color: #ffffff;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   5. TEMPLATE: Recessed Text Inputs & Dark 3D Selects
+   ========================================================================== */
+.pmz-input,
+.player-filter-input,
+.pmz-search-page-input,
+.pmz-ench-input,
+.pmz-ib-input,
+.pmz-form-field input,
+.pmz-trade-edit-row input,
+.form-input,
+.form-textarea,
+#search-input {
+  background-color: var(--pmz-bg-slot);
+  color: var(--pmz-text-bright);
+  border: 2px solid var(--pmz-border-dark);
+  border-radius: 0;
+  box-shadow: var(--pmz-inset-slot);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.pmz-select,
+.pmz-lore-entity-select,
+.pmz-ib-select,
+.pmz-form-field select,
+.pmz-trade-edit-row select,
+.form-select {
+  background-color: var(--pmz-bg-panel);
+  color: var(--pmz-text-bright);
+  border: 2px solid var(--pmz-border-dark);
+  border-radius: 0;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35), inset 2px 2px 0 rgba(255, 255, 255, 0.08);
+  outline: none;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.pmz-input:focus,
+.player-filter-input:focus,
+.pmz-search-page-input:focus,
+.pmz-ench-input:focus,
+.pmz-ib-input:focus,
+.pmz-form-field input:focus,
+.pmz-trade-edit-row input:focus,
+.form-input:focus,
+.form-textarea:focus,
+#search-input:focus,
+.pmz-select:focus,
+.pmz-lore-entity-select:focus,
+.pmz-ib-select:focus,
+.pmz-form-field select:focus,
+.pmz-trade-edit-row select:focus,
+.form-select:focus {
+  border-color: var(--pmz-green-focus);
+}
+
+/* ==========================================================================
+   6. TEMPLATE: Collapsible Block / Sidebar Accordion (.pmz-collapse)
+   Matches Minecraft Wiki's smooth 200ms slide + raised-when-collapsed /
+   pressed-when-expanded 3D header bevel. Also powers #p-useful-pages.
+   ========================================================================== */
+.pmz-collapse {
+  background-color: var(--pmz-bg-panel);
+  border: 2px solid var(--pmz-border-dark);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.pmz-collapse-head {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 10px;
+  background:
+    conic-gradient(from 180deg at 2px calc(100% - 2px), #6a6b6c 90deg, transparent 0),
+    conic-gradient(from 0deg at calc(100% - 2px) 2px, #6a6b6c 90deg, transparent 0),
+    linear-gradient(to top, #464747 2px, transparent 0),
+    linear-gradient(to bottom, #5a5b5c 2px, transparent 0),
+    linear-gradient(to left, #464747 2px, transparent 0),
+    linear-gradient(to right, #5a5b5c 2px, transparent 0),
+    #313233;
+  color: var(--pmz-text-bright);
+  border: none;
+  border-bottom: 2px solid #000000;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.14s ease, border-bottom-width 0.14s ease, padding 0.14s ease;
+}
+
+.pmz-collapse-head::before {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 0;
+  flex-shrink: 0;
+  border-style: solid;
+  border-color: #b4b7bd transparent transparent transparent;
+  border-width: 6px 5px 0 5px;
+  transform: rotate(0deg);
+  transition: transform 200ms ease-in-out, border-color 140ms ease;
+}
+
+.pmz-collapse-head:hover::before {
+  border-top-color: #ffffff;
+}
+
+.pmz-collapse-head:focus-visible {
+  outline: 2px solid var(--pmz-green-focus);
+  outline-offset: -2px;
+}
+
+.pmz-collapse.collapsed > .pmz-collapse-head,
+.pmz-collapse.is-collapsed > .pmz-collapse-head {
+  background:
+    conic-gradient(from 180deg at 2px calc(100% - 2px), #7c7c7d 90deg, transparent 0),
+    conic-gradient(from 0deg at calc(100% - 2px) 2px, #7c7c7d 90deg, transparent 0),
+    linear-gradient(to top, #5a5b5c 2px, transparent 0),
+    linear-gradient(to bottom, #6d6d6e 2px, transparent 0),
+    linear-gradient(to left, #5a5b5c 2px, transparent 0),
+    linear-gradient(to right, #6d6d6e 2px, transparent 0),
+    var(--pmz-btn-bg);
+  padding-top: 7px;
+  padding-bottom: 6px;
+  border-bottom: 5px solid #313233;
+}
+
+.pmz-collapse.collapsed > .pmz-collapse-head::before,
+.pmz-collapse.is-collapsed > .pmz-collapse-head::before {
+  transform: rotate(-90deg);
+}
+
+/* Smooth 200ms slide body (CSS Grid 1fr <-> 0fr, matches Minecraft Wiki slideToggle) */
+.pmz-collapse-body,
+#mw-panel nav.vector-menu-portal.pmz-collapsible .vector-menu-content,
+#p-useful-pages .vector-menu-content {
+  display: grid !important;
+  grid-template-rows: 1fr;
+  overflow: hidden;
+  transition: grid-template-rows 200ms ease-in-out, border-width 200ms ease-in-out;
+}
+
+.pmz-collapse-body > .pmz-collapse-inner,
+#mw-panel nav.vector-menu-portal.pmz-collapsible .vector-menu-content > .vector-menu-content-list,
+#p-useful-pages .vector-menu-content > .vector-menu-content-list {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 1;
+  transition: padding-top 200ms ease-in-out, padding-bottom 200ms ease-in-out, opacity 180ms ease-in-out;
+}
+
+.pmz-collapse-inner {
+  padding: 10px 12px;
+}
+
+.pmz-collapse.collapsed > .pmz-collapse-body,
+.pmz-collapse.is-collapsed > .pmz-collapse-body,
+#mw-panel nav.vector-menu-portal.pmz-collapsible.collapsed .vector-menu-content,
+#p-useful-pages.collapsed .vector-menu-content {
+  grid-template-rows: 0fr;
+  border-top-width: 0 !important;
+  border-bottom-width: 0 !important;
+}
+
+.pmz-collapse.collapsed > .pmz-collapse-body > .pmz-collapse-inner,
+.pmz-collapse.is-collapsed > .pmz-collapse-body > .pmz-collapse-inner,
+#mw-panel nav.vector-menu-portal.pmz-collapsible.collapsed .vector-menu-content > .vector-menu-content-list,
+#p-useful-pages.collapsed .vector-menu-content > .vector-menu-content-list {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  opacity: 0;
+}
+
+/* Sidebar portal header chevron smooth rotation & Minecraft Wiki raised/pressed bevel */
+#mw-panel nav.vector-menu-portal.pmz-collapsible h3,
+#p-useful-pages h3 {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.14s ease, border-bottom-width 0.14s ease, padding 0.14s ease;
+}
+
+#mw-panel nav.vector-menu-portal.pmz-collapsible h3::before,
+#p-useful-pages h3::before {
+  transition: transform 200ms ease-in-out !important;
+}
+
+#mw-panel nav.vector-menu-portal.pmz-collapsible.collapsed h3::before,
+#p-useful-pages.collapsed h3::before {
+  transform: rotate(-90deg);
+}
+
+/* Disable animation on initial state restoration so closed panels never flash */
+.pmz-no-anim,
+.pmz-no-anim *,
+.pmz-no-anim *::before {
+  transition: none !important;
+}
+
+/* ==========================================================================
+   7. TEMPLATE: Close Button (×) — Square Dark Slot with Red Danger Hover
+   Size hook: --close-size (default 30px)
+   ========================================================================== */
+.pmz-close-btn,
+.pmz-modal-close,
+.pmz-dlg-close,
+.panel-close-btn,
+.pmz-evo-drawer-close {
+  --close-size: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--close-size);
+  height: var(--close-size);
+  padding: 0;
+  background-color: var(--pmz-bg-slot);
+  border: 1px solid var(--pmz-border-subtle);
+  border-radius: 0;
+  color: var(--pmz-text-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.pmz-close-btn:hover,
+.pmz-modal-close:hover,
+.pmz-dlg-close:hover,
+.panel-close-btn:hover,
+.pmz-evo-drawer-close:hover {
+  background-color: var(--pmz-danger);
+  border-color: #ef4444;
+  color: var(--pmz-text-bright);
+}
+
+.pmz-close-btn:focus-visible,
+.pmz-modal-close:focus-visible,
+.pmz-dlg-close:focus-visible,
+.panel-close-btn:focus-visible,
+.pmz-evo-drawer-close:focus-visible {
+  outline: 2px solid var(--pmz-green-focus);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   8. TEMPLATE: Unified Modal Dialog (.pmz-dialog)
+   Powers Discord modal, Enchantments dialogs, and Map modals
+   ========================================================================== */
+dialog.pmz-dialog,
+dialog.pmz-modal,
+dialog.pmz-ench-dialog,
+.modal-box {
+  padding: 0;
+  background-color: var(--pmz-bg-card);
+  color: var(--pmz-text);
+  border: 2px solid var(--pmz-border-dark);
+  border-radius: 0;
+  box-shadow: var(--pmz-inset-card), 0 18px 48px rgba(0, 0, 0, 0.78);
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+dialog.pmz-dialog::backdrop,
+dialog.pmz-modal::backdrop,
+dialog.pmz-ench-dialog::backdrop {
+  background-color: rgba(6, 8, 12, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+.pmz-dialog-head,
+.pmz-modal-header,
+.pmz-dlg-head,
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background-color: var(--pmz-bg-panel);
+  border-bottom: 2px solid var(--pmz-border-dark);
+}
+
+.pmz-dialog-title,
+.pmz-modal-title,
+.pmz-dlg-title,
+.modal-title {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--pmz-text-bright);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pmz-dialog-foot,
+.pmz-dlg-foot,
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: var(--pmz-bg-panel);
+  border-top: 2px solid var(--pmz-border-dark);
+}
+
+/* ==========================================================================
+   8b. TEMPLATE: Pixel Title & Discord Role Plate (.pmz-title-plate)
+   Minecraft Bedrock server-style beveled rectangular badge (0px radius).
+   Color hook: --plate-bg (defaults to gold #c9971c)
+   Size hooks: --plate-py, --plate-px, --plate-font
+   ========================================================================== */
+.pmz-title-plate {
+  --plate-bg: #c9971c;
+  --plate-fg: #ffffff;
+  --plate-py: 3px;
+  --plate-px: 9px;
+  --plate-font: 11.5px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: var(--plate-py) var(--plate-px) calc(var(--plate-py) + 2px);
+  background-color: var(--plate-bg);
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(0, 0, 0, 0.14) 50%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+  color: var(--plate-fg) !important;
+  border: 2px solid #16181c;
+  border-radius: 0;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    inset 2px 0 0 rgba(255, 255, 255, 0.14),
+    inset -2px 0 0 rgba(0, 0, 0, 0.2),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.38);
+  font-family: 'MinecraftSeven', sans-serif;
+  font-size: var(--plate-font);
+  font-weight: normal;
+  line-height: 1.25;
+  letter-spacing: 0.3px;
+  text-shadow:
+    1px 2px 0 rgba(0, 0, 0, 0.85),
+    -1px 0 0 rgba(0, 0, 0, 0.45),
+    1px 0 0 rgba(0, 0, 0, 0.45),
+    0 -1px 0 rgba(0, 0, 0, 0.4);
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+.pmz-title-plate.is-light-bg {
+  --plate-fg: #181a1e;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    inset 2px 0 0 rgba(255, 255, 255, 0.25),
+    inset -2px 0 0 rgba(0, 0, 0, 0.18),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.32);
+}
+
+.pmz-title-plate.is-dark-bg {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.22),
+    inset 2px 0 0 rgba(255, 255, 255, 0.12),
+    inset -2px 0 0 rgba(0, 0, 0, 0.35),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.52);
+}
+
+.pmz-title-plate-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Compact plate for player cards & compact lists */
+.pmz-title-plate--sm {
+  --plate-py: 2px;
+  --plate-px: 7px;
+  --plate-font: 10.5px;
+  min-width: 0;
+}
+
+/* Hero plate under player name on Player Profile page */
+.pmz-title-plate--hero {
+  --plate-py: 4px;
+  --plate-px: 12px;
+  --plate-font: 13.5px;
+  letter-spacing: 0.45px;
+}
+
+.pmz-title-plates-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   9. Global Font Toggle Override (when Minecraft font is switched OFF)
+   Overrides hardcoded 'MinecraftSeven'/'MinecraftFive' rules across all pages
+   ========================================================================== */
+html[data-pmz-font="default"] body,
+html[data-pmz-font="default"] body *:not(code):not(pre) {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  letter-spacing: normal !important;
+}
+
+html[data-pmz-font="default"] code,
+html[data-pmz-font="default"] pre {
+  font-family: var(--pmz-font-mono) !important;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .pmz-mc-switch-track,
+  .pmz-mc-switch-thumb,
+  .pmz-mc-switch-icon-on,
+  .pmz-mc-switch-icon-off,
+  .pmz-btn,
+  .pmz-seg-btn,
+  .pmz-pill-btn,
+  .pmz-ench-btn,
+  .pmz-ench-seg-btn,
+  .pmz-ib-btn,
+  .pmz-ib-mode-btn,
+  .tool-btn,
+  .mode-btn,
+  .pmz-collapse-head,
+  .pmz-collapse-head::before,
+  .pmz-collapse-body,
+  .pmz-collapse-body > .pmz-collapse-inner,
+  #p-useful-pages h3,
+  #p-useful-pages h3::before,
+  #p-useful-pages .vector-menu-content,
+  #p-useful-pages .vector-menu-content > .vector-menu-content-list {
+    transition: none !important;
+  }
+}

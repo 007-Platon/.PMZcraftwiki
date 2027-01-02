@@ -1081,28 +1081,92 @@
     };
   }
 
+  function normalizeHexColor(raw) {
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    if (/^#[0-9a-f]{6}$/i.test(s)) return s;
+    if (/^#[0-9a-f]{3}$/i.test(s)) {
+      return '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
+    }
+    return '';
+  }
+
+  function extractColorSuffix(str) {
+    var raw = String(str || '').trim();
+    var m = raw.match(/^(.*?)\s*\|\s*(#[0-9a-f]{3}|#[0-9a-f]{6})\s*$/i);
+    if (m) {
+      return { text: m[1].trim(), color: normalizeHexColor(m[2]) };
+    }
+    return { text: raw, color: '' };
+  }
+
+  function getPlateToneClass(hexColor) {
+    var hex = normalizeHexColor(hexColor);
+    if (!hex) return '';
+    var r = parseInt(hex.slice(1, 3), 16) / 255;
+    var g = parseInt(hex.slice(3, 5), 16) / 255;
+    var b = parseInt(hex.slice(5, 7), 16) / 255;
+    var lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    if (lum > 0.76) return 'is-light-bg';
+    if (lum < 0.22) return 'is-dark-bg';
+    return '';
+  }
+
+  function buildTitlePlateHtml(label, hexColor, extraClasses) {
+    var text = String(label || '').trim();
+    if (!text) return '';
+    var bg = normalizeHexColor(hexColor) || '#c9971c';
+    var tone = getPlateToneClass(bg);
+    var cls = 'pmz-title-plate' + (tone ? (' ' + tone) : '') + (extraClasses ? (' ' + extraClasses) : '');
+    var safeText = text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+    return '<span class="' + cls + '" style="--plate-bg:' + bg + ';" title="' + safeText + '"><span class="pmz-title-plate-text">' + safeText + '</span></span>';
+  }
+
+  function computeTitleRank(titleStr, isPrimary, category) {
+    var low = String(titleStr || '').toLowerCase();
+    if (isPrimary) {
+      if (/(імператор|император|imperator|emperor|цар|tsar)/i.test(low)) return 0;
+      if (/(король|king|rex|könig|konig|вождь|президент|канцлер|княз|герцог|султан)/i.test(low) || category === 'state') return 1;
+      return 2;
+    }
+    return 4;
+  }
+
   /**
    * Parse territorial titles & title holders from Location frontmatter.
    * Supports:
    *  - Simple pair: `title` (or `титул`) + `title_holder` (or `титулований`, `хто титулований`, `ruler`, `правитель`)
-   *  - Multi-title list: `titles` (or `титули`) with items like `"Імператор: [[Платон]]"` or `"Імператор — [[Платон]]"`
+   *  - Multi-title list: `titles` (or `титули`) with items like `"Імператор: [[Платон]]"` or `"Майстер вогню | #e74c3c: [[Зорян]]"`
+   *  - Optional color override: `title_color` / `колір_титулу` on the location, or `| #hex` suffix on any title entry
    */
-  function parseLocationTitles(meta) {
+  function parseLocationTitles(meta, defaultColor) {
     meta = meta || {};
     var results = [];
     var seen = {};
+    var baseColor = normalizeHexColor(
+      meta.title_color || meta.titleColor || meta['колір_титулу'] || meta['колір титулу'] || defaultColor || ''
+    ) || '#c9971c';
 
-    function addEntry(titleStr, holderRaw) {
-      var t = String(titleStr || '').trim();
-      var ref = parseWikiLinkRef(holderRaw);
+    function addEntry(titleStr, holderRaw, isPrimary, explicitColor) {
+      var parsedTitle = extractColorSuffix(titleStr);
+      var parsedHolder = extractColorSuffix(holderRaw);
+      var t = parsedTitle.text;
+      var ref = parseWikiLinkRef(parsedHolder.text);
       if (!t && !ref.target) return;
+      var color = normalizeHexColor(explicitColor || parsedTitle.color || parsedHolder.color || baseColor) || '#c9971c';
       var key = (t.toLowerCase() + '|' + ref.target.toLowerCase());
       if (seen[key]) return;
       seen[key] = true;
       results.push({
         title: t,
         holderTarget: ref.target,
-        holderLabel: ref.label
+        holderLabel: ref.label,
+        color: color,
+        isPrimary: !!isPrimary
       });
     }
 
@@ -1114,20 +1178,21 @@
     if (singleTitle || singleHoldersRaw) {
       var holders = splitMetaList(singleHoldersRaw);
       if (holders.length > 0) {
-        holders.forEach(function (h) { addEntry(singleTitle, h); });
+        holders.forEach(function (h) { addEntry(singleTitle, h, true); });
       } else if (singleTitle) {
-        addEntry(singleTitle, '');
+        addEntry(singleTitle, '', true);
       }
     }
 
     var multiRaw = String(meta.titles || meta['титули'] || '').trim();
     if (multiRaw) {
       splitMetaList(multiRaw).forEach(function (entry) {
-        var sepMatch = entry.match(/^([^:—\-]+?)\s*(?::|—|–|\s-\s)\s*(.+)$/);
+        var wholeColor = extractColorSuffix(entry);
+        var sepMatch = wholeColor.text.match(/^([^:—\-]+?)\s*(?::|—|–|\s-\s)\s*(.+)$/);
         if (sepMatch) {
-          addEntry(sepMatch[1], sepMatch[2]);
+          addEntry(sepMatch[1], sepMatch[2], false, wholeColor.color);
         } else {
-          addEntry(entry, '');
+          addEntry(wholeColor.text, '', false, wholeColor.color);
         }
       });
     }
@@ -1152,7 +1217,11 @@
       if (!Object.prototype.hasOwnProperty.call(articles, k)) continue;
       var art = articles[k];
       if (!isLocationArticleObj(art)) continue;
-      var titles = parseLocationTitles(art.metadata || {});
+      var meta = art.metadata || {};
+      var mapMatch = findLocationOnMap(art);
+      var typeInfo = getLocationTypeInfo(meta, mapMatch);
+      var locColor = (mapMatch && mapMatch.fillColor) ? mapMatch.fillColor : '';
+      var titles = parseLocationTitles(meta, locColor);
       titles.forEach(function (entry) {
         if (!entry.holderTarget) return;
         if (normKey(entry.holderTarget) === target || normKey(entry.holderLabel) === target) {
@@ -1161,13 +1230,20 @@
             seen[key] = true;
             out.push({
               title: entry.title || 'Правитель',
-              locationTitle: art.title
+              locationTitle: art.title,
+              color: entry.color || locColor || '#c9971c',
+              isPrimary: !!entry.isPrimary,
+              category: typeInfo.category,
+              rank: computeTitleRank(entry.title, !!entry.isPrimary, typeInfo.category)
             });
           }
         }
       });
     }
-    out.sort(function (a, b) { return a.locationTitle.localeCompare(b.locationTitle, 'uk'); });
+    out.sort(function (a, b) {
+      if (a.rank !== b.rank) return a.rank - b.rank;
+      return a.locationTitle.localeCompare(b.locationTitle, 'uk');
+    });
     return out;
   }
 
@@ -1218,7 +1294,8 @@
         var meta = art.metadata || {};
         var mapMatch = findLocationOnMap(art);
         var typeInfo = getLocationTypeInfo(meta, mapMatch);
-        var titles = parseLocationTitles(meta);
+        var nodeFillColor = (mapMatch && mapMatch.fillColor) ? mapMatch.fillColor : (typeInfo.category === 'state' ? '#d6bf2e' : '#137342');
+        var titles = parseLocationTitles(meta, nodeFillColor);
         var media = resolveRawLocationMedia(meta, mapMatch);
         var owners = splitMetaList(meta.owner || meta.owners || meta['власник'] || meta['власники'] || meta['кому належить'] || '').map(parseWikiLinkRef).filter(function (r) { return !!r.target; });
         var residents = splitMetaList(meta.residents || meta['мешканці'] || '').map(parseWikiLinkRef).filter(function (r) { return !!r.target; });
@@ -1243,7 +1320,7 @@
           oldName: String(meta.old_name || meta.former_name || meta.previous_name || meta['стара назва'] || meta['колишня назва'] || '').trim(),
           logo: media.logo,
           banner: media.banner,
-          fillColor: (mapMatch && mapMatch.fillColor) ? mapMatch.fillColor : (typeInfo.category === 'state' ? '#d6bf2e' : '#137342'),
+          fillColor: nodeFillColor,
           mcCoords: (mapMatch && mapMatch.mcCoords) ? mapMatch.mcCoords : null,
           areaBlocks: (mapMatch && mapMatch.areaBlocks) ? mapMatch.areaBlocks : 0,
           areaChunks: (mapMatch && mapMatch.areaChunks) ? mapMatch.areaChunks : 0,
@@ -1431,6 +1508,9 @@
     parseLocationTitles: parseLocationTitles,
     getPlayerTitlesFromLocations: getPlayerTitlesFromLocations,
     buildUnifiedLocationsModel: buildUnifiedLocationsModel,
-    getLocationChildren: getLocationChildren
+    getLocationChildren: getLocationChildren,
+    buildTitlePlateHtml: buildTitlePlateHtml,
+    extractColorSuffix: extractColorSuffix,
+    normalizeHexColor: normalizeHexColor
   };
 })(window);

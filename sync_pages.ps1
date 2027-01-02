@@ -518,6 +518,9 @@ window.WIKI_IMAGES = $jsonWikiImages;
 $versionedAssets = @(
     'style.css',
     'template_styles.css',
+    'pmz_design.css',
+    'wiki_common.css',
+    'wiki_common.js',
     'minecraft_fonts.css',
     'marked.min.js',
     'pages_data.js',
@@ -553,6 +556,7 @@ foreach ($htmlName in @('empty.html', 'index.html')) {
 }
 
 $mapVersionedAssets = @(
+    '../pmz_design.css',
     'map.css',
     '../pages_data.js',
     'map_assets.js',

@@ -1,6 +1,8 @@
 /* ==========================================================================
-   PMZ Craft Wiki — Shared UI Styles
-   (Live Search, Font Switcher, Discord Modal, Wiki Stats, Mobile Drawer)
+   PMZ Craft Wiki — Shared UI Styles (Bedrock Ore UI Dark)
+   (Wiki Shell Polish, Homepage Overrides, Live Search, Discord Modal,
+    Wiki Stats, Mobile Drawer, Lore Mentions & Anchors)
+   Requires pmz_design.css loaded first.
    ========================================================================== */
 
 /* --- Top-right Minecraft Bedrock Ore-UI Font Switch in #p-personal --- */
@@ -16,158 +18,153 @@
   line-height: normal !important;
 }
 
-/* Minecraft Bedrock Ore-UI Toggle Switch (shared across index.html & empty.html) */
-.pmz-mc-switch-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  user-select: none;
-  padding-top: 4px;
-}
-.pmz-mc-switch-text {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #dce1e7;
-  white-space: nowrap;
-}
-.pmz-mc-switch-input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-}
-.pmz-mc-switch-track {
-  position: relative;
-  display: inline-block;
-  width: 52px;
-  height: 24px;
-  box-sizing: border-box;
-  background: #8c8d8f;
-  border: 2px solid #1b1c1d;
-  box-shadow: inset 0 2px 0 #a3a4a6, inset -2px 0 0 #9a9b9d;
-  transition: background-color 0.14s ease, box-shadow 0.14s ease;
-  flex-shrink: 0;
-}
-.pmz-mc-switch-input:checked + .pmz-mc-switch-track {
-  background: #3c8527;
-  box-shadow: inset 2px 2px 0 #52a535, inset 0 -2px 0 #2e6b1d;
-}
-.pmz-mc-switch-input:focus-visible + .pmz-mc-switch-track {
-  outline: 2px solid #4ade80;
-  outline-offset: 3px;
-}
-.pmz-mc-switch-icon-on,
-.pmz-mc-switch-icon-off {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.pmz-mc-switch-icon-on {
-  left: 11px;
-  width: 2px;
-  height: 10px;
-  background: #ffffff;
-  opacity: 0;
-  transition: opacity 0.12s ease;
-}
-.pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-icon-on {
-  opacity: 1;
-}
-.pmz-mc-switch-icon-off {
-  right: 7px;
-  width: 10px;
-  height: 10px;
-  opacity: 1;
-  transition: opacity 0.12s ease;
-}
-.pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-icon-off {
-  opacity: 0;
-}
-.pmz-mc-switch-thumb {
-  position: absolute;
-  bottom: -2px;
-  left: -2px;
-  width: 27px;
-  height: 28px;
-  box-sizing: border-box;
-  background: #d0d1d4;
-  border: 2px solid #1b1c1d;
-  box-shadow: inset 2px 2px 0 #f2f2f3, inset -2px 0 0 #e2e3e5, inset 0 -5px 0 #58585a;
-  transform: translateX(0);
-  transition: transform 0.14s ease, background-color 0.12s ease;
-}
-.pmz-mc-switch-label:hover .pmz-mc-switch-thumb {
-  background: #dedfe2;
-}
-.pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-thumb {
-  transform: translateX(25px);
-}
-.pmz-mc-switch-label.is-compact {
-  gap: 8px;
-  padding-top: 3px;
-}
-.pmz-mc-switch-label.is-compact .pmz-mc-switch-text {
-  font-size: 12px;
-}
-.pmz-mc-switch-label.is-compact .pmz-mc-switch-track {
-  width: 42px;
-  height: 20px;
-}
-.pmz-mc-switch-label.is-compact .pmz-mc-switch-icon-on {
-  left: 9px;
-  height: 8px;
-}
-.pmz-mc-switch-label.is-compact .pmz-mc-switch-icon-off {
-  right: 5px;
-  width: 8px;
-  height: 8px;
-}
-.pmz-mc-switch-label.is-compact .pmz-mc-switch-thumb {
-  width: 22px;
-  height: 23px;
-  box-shadow: inset 2px 2px 0 #f2f2f3, inset -2px 0 0 #e2e3e5, inset 0 -4px 0 #58585a;
-}
-.pmz-mc-switch-label.is-compact .pmz-mc-switch-input:checked + .pmz-mc-switch-track .pmz-mc-switch-thumb {
-  transform: translateX(20px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .pmz-mc-switch-track,
-  .pmz-mc-switch-thumb,
-  .pmz-mc-switch-icon-on,
-  .pmz-mc-switch-icon-off {
-    transition: none !important;
-  }
+/* --- Global Wiki Shell: Bedrock Ore UI Polish (Zero Radius & PMZ Emerald) --- */
+body.wgl-theme-dark.mediawiki .mw-parser-output .mp-wrapper {
+  --button-color: var(--pmz-btn-bg, #48494a);
+  --button-color-progressive: var(--pmz-green, #137342);
+  --button-text-color: var(--pmz-text-bright, #ffffff);
+  --button-border-color: var(--pmz-border-btn, #242424);
 }
 
-/* --- Collapsible sidebar portal ("Розділи") --- */
-#p-useful-pages h3 {
-  cursor: pointer;
-  user-select: none;
-}
-#p-useful-pages h3:before {
-  transition: transform 0.15s ease;
-}
-#p-useful-pages.collapsed .vector-menu-content {
-  display: none;
+body.wgl-theme-dark.mediawiki .mw-parser-output .mp-portal-minecraft {
+  --button-color-progressive: var(--pmz-green, #137342);
+  --button-text-color: var(--pmz-text-bright, #ffffff);
+  --button-border-color: var(--pmz-border-btn, #242424);
 }
 
-/* --- Discord Modal Dialog --- */
-dialog.pmz-modal {
-  padding: 0;
+body.wgl-theme-dark.mediawiki .mw-parser-output .mp-portal-wrapper .mp-button.mp-portal-active,
+body.wgl-theme-dark.mediawiki .mw-parser-output .mp-portal-wrapper .mp-button.mp-portal:hover,
+body.wgl-theme-dark.mediawiki .mw-parser-output .mp-portal-wrapper .mp-button.mp-portal:active {
+  --button-color: var(--button-color-progressive);
+}
+
+body.wgl-theme-dark.mediawiki .mw-parser-output .mp-icon-wrapper.mp-main-icons {
+  --icon-base-width: 100px;
+  --icon-max-width: 132px;
+}
+
+/* Original balanced translucent shading over MediaWiki #content (no sunken dark holes) */
+body.wgl-theme-dark.mediawiki .mw-parser-output .mp-section {
+  background-color: var(--pmz-section-wiki, #4c4e522e);
   border: 2px solid #202125;
-  background-color: #2b2d31;
-  color: #e6e6e6;
-  box-shadow: inset -2px -2px rgba(0, 0, 0, 0.35), inset 2px 2px rgba(255, 255, 255, 0.08), 0 16px 40px rgba(0, 0, 0, 0.65);
+  box-shadow: inset -2px -2px #0000000f, inset 2px 2px #ffffff0d;
+  border-radius: 0;
+}
+
+body.wgl-theme-dark.mediawiki .mw-parser-output .mp-icon-img {
+  background-color: var(--pmz-slot-wiki, #ffffff10);
+  border: 2px solid #242424;
+  box-shadow: inset 0 4px #00000030, inset 0 -4px #ffffff20;
+  border-radius: 0;
+}
+
+body.wgl-theme-dark.mediawiki .mw-parser-output .mp-icon:hover .mp-icon-img {
+  background-color: var(--pmz-slot-wiki-hover, #ffffff20);
+}
+
+/* Global Search Bar (Recessed Bedrock Ore UI Input, 0px radius)
+   Clears legacy MediaWiki Vector isometric grey bevel & corner triangles */
+#p-search #searchform {
+  height: 30px !important;
+  margin-top: 3px !important;
+  padding: 0 4px 0 5px !important;
+}
+
+#p-search #searchform #simpleSearch,
+#p-search #searchform .cdx-search-input__input-wrapper {
+  top: 0 !important;
+  height: 100% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#p-search #searchform #simpleSearch::before,
+#p-search #searchform #simpleSearch::after,
+#p-search #searchform .cdx-search-input__input-wrapper::before,
+#p-search #searchform .cdx-search-input__input-wrapper::after {
+  content: none !important;
+  display: none !important;
+}
+
+#p-search #searchform .cdx-text-input {
+  height: 100% !important;
+  border-radius: 0 !important;
+}
+
+#p-search #searchform .cdx-text-input__input,
+#searchInput {
+  box-sizing: border-box !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 4px 32px 4px 9px !important;
+  background-color: var(--pmz-bg-slot, #181a1e) !important;
+  color: var(--pmz-text-bright, #ffffff) !important;
+  border: 2px solid var(--pmz-border-dark, #16181c) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--pmz-inset-slot) !important;
+  outline: none !important;
+  transition: border-color 0.12s ease !important;
+}
+
+#p-search #searchform .cdx-text-input__input::placeholder,
+#searchInput::placeholder {
+  color: var(--pmz-text-muted, #9da4b0) !important;
+  opacity: 1 !important;
+}
+
+#p-search #searchform .cdx-text-input__input:hover:not(:focus),
+#searchInput:hover:not(:focus) {
+  border-color: var(--pmz-border-light, #4b4f58) !important;
+}
+
+#p-search #searchform .cdx-text-input__input:focus,
+#searchInput:focus {
+  border-color: var(--pmz-green-focus, #2ecc71) !important;
+  box-shadow: var(--pmz-inset-slot) !important;
+}
+
+#p-search #searchform .cdx-text-input__input::-webkit-search-cancel-button,
+#searchInput::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#p-search #searchform > .cdx-search-input__end-button,
+#p-search #searchform .cdx-search-input__end-button {
+  top: 2px !important;
+  bottom: 2px !important;
+  right: 6px !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  opacity: 0.72;
+  transition: opacity 0.12s ease;
+}
+
+#p-search #searchform > .cdx-search-input__end-button:hover,
+#p-search #searchform .cdx-search-input__end-button:hover {
+  opacity: 1;
+  background-color: transparent !important;
+}
+
+/* Sidebar polish */
+#mw-panel .vector-menu-portal .vector-menu-content li a {
+  transition: color 0.12s ease;
+}
+
+#mw-panel .vector-menu-portal .vector-menu-content li a:hover {
+  color: var(--pmz-text-bright, #ffffff) !important;
+}
+
+/* Collapsible sidebar portal ("Розділи") uses unified .pmz-collapse animation in pmz_design.css */
+
+/* --- Discord Modal Dialog (chrome & close button inherit from pmz_design.css) --- */
+dialog.pmz-modal {
   max-width: 440px;
   width: calc(100% - 32px);
-  box-sizing: border-box;
-  font-family: inherit;
   opacity: 0;
   transform: translateY(8px) scale(0.97);
   transition: opacity 0.18s ease, transform 0.18s ease, display 0.18s allow-discrete, overlay 0.18s allow-discrete;
@@ -183,8 +180,6 @@ dialog.pmz-modal[open] {
   }
 }
 dialog.pmz-modal::backdrop {
-  background-color: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(2px);
   opacity: 0;
   transition: opacity 0.18s ease, display 0.18s allow-discrete, overlay 0.18s allow-discrete;
 }
@@ -196,69 +191,22 @@ dialog.pmz-modal[open]::backdrop {
     opacity: 0;
   }
 }
-.pmz-modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  background-color: #232529;
-  border-bottom: 2px solid #202125;
-}
-.pmz-modal-title {
-  margin: 0;
-  font-size: 17px;
-  font-weight: bold;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border: none;
-  padding: 0;
-}
-.pmz-modal-close {
-  background: transparent;
-  border: 1px solid transparent;
-  color: #a8adb5;
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 2px 7px;
-  transition: color 0.15s, background-color 0.15s;
-}
-.pmz-modal-close:hover {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.08);
-}
 .pmz-modal-body {
   padding: 20px 18px 18px;
   text-align: center;
   font-size: 14.5px;
   line-height: 1.55;
-  color: #e2e4e8;
+  color: var(--pmz-text, #eef1f5);
 }
 .pmz-modal-body p {
   margin: 0 0 18px;
 }
+/* Button sizing overrides (base 3D button template lives in pmz_design.css) */
 .pmz-modal-ok {
-  display: inline-block;
   min-width: 140px;
-  padding: 8px 20px 12px;
-  background-color: #137342;
-  color: #ffffff;
-  border: 2px solid #242424;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
-  box-shadow: 0 -4px 0 0 rgba(0, 0, 0, 0.3) inset, 2px 2px 0 0 rgba(255, 255, 255, 0.2) inset, -2px -6px 0 0 rgba(0, 0, 0, 0.18) inset;
-  transition: background-color 0.1s;
-}
-.pmz-modal-ok:hover {
-  background-color: #178a4f;
-}
-.pmz-modal-ok:active {
-  padding: 11px 20px 9px;
-  box-shadow: 2px 2px 0 0 rgba(255, 255, 255, 0.18) inset, -2px -2px 0 0 rgba(0, 0, 0, 0.2) inset;
+  --btn-py: 8px;
+  --btn-px: 20px;
+  --btn-font: 14px;
 }
 
 /* --- Live Search Autocomplete Dropdown --- */
@@ -273,9 +221,10 @@ dialog.pmz-modal[open]::backdrop {
   max-width: calc(100vw - 20px);
   max-height: 390px;
   overflow-y: auto;
-  background: #1d1f24;
-  border: 2px solid #141518;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: var(--pmz-bg-panel, #222428);
+  border: 2px solid var(--pmz-border-dark, #16181c);
+  border-radius: 0;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72), var(--pmz-inset-panel);
   z-index: 9800;
   display: none;
   box-sizing: border-box;
@@ -288,16 +237,16 @@ dialog.pmz-modal[open]::backdrop {
   flex-direction: column;
   gap: 2px;
   padding: 8px 12px;
-  border-bottom: 1px solid #2b2e35;
+  border-bottom: 1px solid var(--pmz-border-subtle, #343840);
   text-decoration: none !important;
-  color: #e6eaef !important;
+  color: var(--pmz-text, #eef1f5) !important;
   cursor: pointer;
-  transition: background-color 0.1s;
+  transition: background-color 0.1s ease;
 }
 .pmz-search-item:hover,
 .pmz-search-item.is-active {
-  background: #27342e;
-  color: #ffffff !important;
+  background: var(--pmz-green-soft-bg, rgba(19, 115, 66, 0.24));
+  color: var(--pmz-text-bright, #ffffff) !important;
 }
 .pmz-search-item-head {
   display: flex;
@@ -308,7 +257,7 @@ dialog.pmz-modal[open]::backdrop {
 .pmz-search-item-title {
   font-size: 13.5px;
   font-weight: bold;
-  color: #ffffff;
+  color: var(--pmz-text-bright, #ffffff);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -316,44 +265,45 @@ dialog.pmz-modal[open]::backdrop {
 .pmz-search-item-badge {
   font-size: 11px;
   padding: 1px 6px;
-  background: #2b3038;
-  color: #9ec5fe;
-  border: 1px solid #3c434f;
+  background: var(--pmz-bg-slot, #181a1e);
+  color: var(--pmz-link, #8bb3f8);
+  border: 1px solid var(--pmz-border-subtle, #343840);
+  border-radius: 0;
   flex-shrink: 0;
 }
 .pmz-search-item-sub {
   font-size: 12px;
-  color: #9aa1ab;
+  color: var(--pmz-text-muted, #9da4b0);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .pmz-search-item mark,
 .pmz-search-card mark {
-  background: rgba(46, 204, 113, 0.25);
-  color: #b7ffd3;
+  background: rgba(19, 115, 66, 0.36);
+  color: var(--pmz-green-text, #6ee7a8);
   padding: 0 2px;
 }
 .pmz-search-footer {
   display: block;
   padding: 8px 12px;
   font-size: 12.5px;
-  color: #8bb3f8 !important;
-  background: #17191d;
+  color: var(--pmz-link, #8bb3f8) !important;
+  background: var(--pmz-bg-slot, #181a1e);
   text-decoration: none !important;
   text-align: center;
   cursor: pointer;
 }
 .pmz-search-footer:hover,
 .pmz-search-footer.is-active {
-  background: #22262e;
-  color: #ffffff !important;
+  background: var(--pmz-bg-card-hover, #30333a);
+  color: var(--pmz-text-bright, #ffffff) !important;
 }
 .pmz-search-empty {
   padding: 12px;
   text-align: center;
   font-size: 12.5px;
-  color: #8e96a0;
+  color: var(--pmz-text-muted, #9da4b0);
 }
 
 /* --- Full Search Results Page (empty.html?search=...) --- */
@@ -363,52 +313,42 @@ dialog.pmz-modal[open]::backdrop {
   margin-bottom: 14px;
   flex-wrap: wrap;
 }
+/* Input & button layout overrides (templates live in pmz_design.css) */
 .pmz-search-page-input {
   flex: 1 1 240px;
-  background: #181a1e;
-  border: 2px solid #2c2f36;
-  color: #ffffff;
   padding: 8px 12px;
   font-size: 14px;
-  outline: none;
-  box-sizing: border-box;
-}
-.pmz-search-page-input:focus {
-  border-color: #137342;
 }
 .pmz-search-page-btn {
-  padding: 8px 18px;
-  background: #137342;
-  color: #ffffff;
-  border: 2px solid #1e1f22;
-  cursor: pointer;
-  font-size: 14px;
-}
-.pmz-search-page-btn:hover {
-  background: #178a4f;
+  --btn-px: 18px;
+  --btn-font: 14px;
 }
 .pmz-search-count {
   font-size: 13px;
-  color: #9aa1ab;
+  color: var(--pmz-text-muted, #9da4b0);
   margin-bottom: 12px;
 }
 .pmz-search-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 .pmz-search-card {
   display: block;
-  padding: 11px 14px;
-  background: #23252a;
-  border: 2px solid #1b1d21;
+  padding: 12px 14px;
+  background: var(--pmz-bg-card, #282a2f);
+  border: 2px solid var(--pmz-border-dark, #16181c);
+  border-radius: 0;
+  box-shadow: var(--pmz-inset-card);
   text-decoration: none !important;
-  color: #e0e3e8 !important;
-  transition: border-color 0.12s, background-color 0.12s;
+  color: var(--pmz-text, #eef1f5) !important;
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
 }
 .pmz-search-card:hover {
-  background: #2a2d33;
-  border-color: #137342;
+  transform: translateY(-2px);
+  background: var(--pmz-bg-card-hover, #30333a);
+  border-color: var(--pmz-green-focus, #2ecc71);
+  box-shadow: var(--pmz-inset-card), 0 8px 18px rgba(0, 0, 0, 0.38);
 }
 .pmz-search-card-top {
   display: flex;
@@ -421,11 +361,11 @@ dialog.pmz-modal[open]::backdrop {
 .pmz-search-card-title {
   font-size: 16px;
   font-weight: bold;
-  color: #8bb3f8;
+  color: var(--pmz-link, #8bb3f8);
 }
 .pmz-search-card-snippet {
   font-size: 13px;
-  color: #b5bcc6;
+  color: var(--pmz-text-muted, #9da4b0);
   line-height: 1.5;
 }
 
@@ -443,21 +383,22 @@ dialog.pmz-modal[open]::backdrop {
   align-items: center;
   gap: 5px;
   padding: 4px 10px;
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid #353840;
-  color: #d7dce3 !important;
+  background: var(--pmz-bg-slot, #181a1e);
+  border: 2px solid var(--pmz-border-dark, #16181c);
+  border-radius: 0;
+  color: var(--pmz-text, #eef1f5) !important;
   font-size: 12.5px;
   text-decoration: none !important;
-  transition: border-color 0.15s, background-color 0.15s;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 a.pmz-stat-pill:hover {
-  border-color: #137342;
-  background: rgba(19, 115, 66, 0.2);
-  color: #ffffff !important;
+  border-color: var(--pmz-green-focus, #2ecc71);
+  background: var(--pmz-green-soft-bg, rgba(19, 115, 66, 0.24));
+  color: var(--pmz-text-bright, #ffffff) !important;
 }
 .pmz-stat-num {
   font-weight: bold;
-  color: #ffffff;
+  color: var(--pmz-text-bright, #ffffff);
 }
 
 /* --- Mobile Nav Bar & Drawer (Hidden on Desktop, Shared on index.html & empty.html) --- */
@@ -527,8 +468,8 @@ a.pmz-stat-pill:hover {
     gap: 6px;
     padding: 8px 10px 6px;
     box-sizing: border-box;
-    background: #1d1f23;
-    border-bottom: 2px solid #2b2f36;
+    background: var(--pmz-bg-panel, #222428);
+    border-bottom: 2px solid var(--pmz-border-dark, #16181c);
   }
   #left-navigation,
   #right-navigation {
@@ -609,15 +550,15 @@ a.pmz-stat-pill:hover {
     justify-content: space-between;
     gap: 8px;
     padding: 8px 12px;
-    background: #17191d;
-    border-bottom: 2px solid #137342;
+    background: var(--pmz-bg-slot, #181a1e);
+    border-bottom: 2px solid var(--pmz-green, #137342);
   }
   .pmz-mobile-brand {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     text-decoration: none !important;
-    color: #ffffff !important;
+    color: var(--pmz-text-bright, #ffffff) !important;
     font-size: 15px;
     font-weight: bold;
     min-width: 0;
@@ -626,22 +567,13 @@ a.pmz-stat-pill:hover {
     width: 28px;
     height: 28px;
     object-fit: contain;
+    image-rendering: pixelated;
   }
   .pmz-mobile-menu-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 11px;
     min-height: 36px;
-    background: #272a30;
-    color: #ffffff;
-    border: 2px solid #121316;
-    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.08), inset -2px -2px 0 rgba(0, 0, 0, 0.35);
-    font-size: 13px;
-    cursor: pointer;
-  }
-  .pmz-mobile-menu-btn:active {
-    background: #137342;
+    --btn-py: 5px;
+    --btn-px: 11px;
+    --btn-font: 13px;
   }
   .pmz-mobile-nav-actions {
     gap: 10px;
@@ -656,8 +588,8 @@ a.pmz-stat-pill:hover {
     width: 250px !important;
     max-width: 82vw !important;
     padding: 12px 10px 24px !important;
-    background: #1b1d21 !important;
-    border-right: 2px solid #137342 !important;
+    background: var(--pmz-bg-panel, #222428) !important;
+    border-right: 2px solid var(--pmz-green, #137342) !important;
     z-index: 9500 !important;
     overflow-y: auto !important;
     transform: translateX(-105%);
@@ -715,45 +647,42 @@ a.pmz-stat-pill:hover {
   min-width: 24px;
   height: 24px;
   padding: 0 6px;
-  background: #23262c;
-  color: #9ba3ae;
-  border: 1px solid #353942;
+  background: var(--pmz-bg-slot, #181a1e);
+  color: var(--pmz-text-muted, #9da4b0);
+  border: 2px solid var(--pmz-border-dark, #16181c);
+  border-radius: 0;
   font-size: 12px;
   line-height: 1;
   cursor: pointer;
   transition: background-color 0.12s, color 0.12s, border-color 0.12s;
 }
 .pmz-chronicle-anchor-btn:hover {
-  background: #2d323a;
-  color: #ffffff;
-  border-color: var(--lore-accent, #137342);
+  background: var(--pmz-bg-card-hover, #30333a);
+  color: var(--pmz-text-bright, #ffffff);
+  border-color: var(--lore-accent, var(--pmz-green-focus, #2ecc71));
 }
 .pmz-chronicle-anchor-btn.is-copied {
-  background: #137342;
-  color: #ffffff;
-  border-color: #2ecc71;
+  background: var(--pmz-green, #137342);
+  color: var(--pmz-text-bright, #ffffff);
+  border-color: var(--pmz-green-focus, #2ecc71);
 }
 .pmz-chronicle-entry.is-targeted {
   animation: pmzChroniclePulse 2.4s ease-out;
-  box-shadow: 0 0 0 2px var(--lore-accent, #2ecc71), 0 0 18px rgba(46, 204, 113, 0.35);
+  box-shadow: 0 0 0 2px var(--lore-accent, var(--pmz-green-focus, #2ecc71)), 0 0 18px rgba(19, 115, 66, 0.4);
 }
 @keyframes pmzChroniclePulse {
-  0% { box-shadow: 0 0 0 3px #4ade80, 0 0 24px rgba(74, 222, 128, 0.55); }
+  0% { box-shadow: 0 0 0 3px #2ecc71, 0 0 24px rgba(46, 204, 113, 0.55); }
   100% { box-shadow: 0 0 0 0 transparent; }
 }
 
+/* Select sizing override (template lives in pmz_design.css) */
 .pmz-lore-entity-select {
-  background: #181a1e;
-  color: #e6e8ec;
-  border: 2px solid #2c2f36;
-  padding: 5px 10px;
+  padding: 5px 10px 7px;
   font-size: 13px;
   max-width: 220px;
-  cursor: pointer;
-  outline: none;
 }
 .pmz-lore-entity-select:focus {
-  border-color: var(--lore-accent, #137342);
+  border-color: var(--lore-accent, var(--pmz-green-focus, #2ecc71));
 }
 
 .pmz-lore-pager-mid {
@@ -772,10 +701,10 @@ a.pmz-stat-pill:hover {
   gap: 8px;
   margin: 18px 0 10px;
   padding-bottom: 6px;
-  border-bottom: 2px solid #2b2e35;
+  border-bottom: 2px solid var(--pmz-border-subtle, #343840);
   font-size: 15px;
   font-weight: bold;
-  color: #e9edf2;
+  color: var(--pmz-text-bright, #ffffff);
 }
 .pmz-lore-section-heading:first-of-type {
   margin-top: 6px;
@@ -783,16 +712,17 @@ a.pmz-stat-pill:hover {
 .pmz-lore-section-count {
   font-size: 12px;
   font-weight: normal;
-  color: #9aa1ab;
+  color: var(--pmz-text-muted, #9da4b0);
 }
 
 /* "Згадки в літописі" block on Player & Location pages */
 .pmz-lore-mentions-box {
   margin-top: 22px;
   padding: 14px 16px;
-  background: #202227;
-  border: 2px solid #17181c;
-  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.04), inset -2px -2px 0 rgba(0, 0, 0, 0.25);
+  background: var(--pmz-bg-panel, #222428);
+  border: 2px solid var(--pmz-border-dark, #16181c);
+  border-radius: 0;
+  box-shadow: var(--pmz-inset-panel);
 }
 .pmz-lore-mentions-header {
   display: flex;
@@ -801,7 +731,7 @@ a.pmz-stat-pill:hover {
   gap: 10px;
   margin-bottom: 12px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #30343c;
+  border-bottom: 2px solid var(--pmz-border-dark, #16181c);
   flex-wrap: wrap;
 }
 .pmz-lore-mentions-title {
@@ -810,14 +740,15 @@ a.pmz-stat-pill:hover {
   border: none !important;
   font-size: 16px;
   font-weight: bold;
-  color: #ffffff;
+  color: var(--pmz-text-bright, #ffffff);
 }
 .pmz-lore-mentions-badge {
   font-size: 12px;
   padding: 2px 8px;
-  background: #2a2e36;
-  color: #b7c0cc;
-  border: 1px solid #3b404b;
+  background: var(--pmz-bg-slot, #181a1e);
+  color: var(--pmz-text-muted, #9da4b0);
+  border: 1px solid var(--pmz-border-subtle, #343840);
+  border-radius: 0;
 }
 .pmz-lore-mentions-list {
   display: flex;
@@ -828,19 +759,21 @@ a.pmz-stat-pill:hover {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 9px 11px;
-  background: #262930;
-  border: 1px solid #323640;
-  border-left: 4px solid var(--lore-accent, #137342);
+  padding: 10px 12px;
+  background: var(--pmz-bg-card, #282a2f);
+  border: 2px solid var(--pmz-border-dark, #16181c);
+  border-left: 4px solid var(--lore-accent, var(--pmz-green, #137342));
+  border-radius: 0;
+  box-shadow: var(--pmz-inset-card);
   text-decoration: none !important;
-  color: #dce1e8 !important;
-  transition: background-color 0.12s, border-color 0.12s, transform 0.1s;
+  color: var(--pmz-text, #eef1f5) !important;
+  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
 }
 .pmz-lore-mention-row:hover {
-  background: #2e323b;
-  border-color: #4b5262;
-  border-left-color: var(--lore-accent, #2ecc71);
-  color: #ffffff !important;
+  transform: translateY(-2px);
+  background: var(--pmz-bg-card-hover, #30333a);
+  border-color: var(--lore-accent, var(--pmz-green-focus, #2ecc71));
+  color: var(--pmz-text-bright, #ffffff) !important;
 }
 .pmz-lore-mention-row.is-hidden-extra {
   display: none;
@@ -849,10 +782,10 @@ a.pmz-stat-pill:hover {
   flex-shrink: 0;
   font-size: 12.5px;
   font-weight: bold;
-  color: #ffffff;
-  background: rgba(0, 0, 0, 0.28);
+  color: var(--pmz-text-bright, #ffffff);
+  background: var(--pmz-bg-slot, #181a1e);
   padding: 2px 7px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--pmz-border-subtle, #343840);
   white-space: nowrap;
 }
 .pmz-lore-mention-body {
@@ -860,28 +793,20 @@ a.pmz-stat-pill:hover {
   min-width: 0;
   font-size: 13px;
   line-height: 1.48;
-  color: #c9d0da;
+  color: var(--pmz-text, #eef1f5);
 }
 .pmz-lore-mention-meta {
   display: inline-block;
   margin-left: 6px;
   font-size: 11.5px;
-  color: #8f98a6;
+  color: var(--pmz-text-muted, #9da4b0);
 }
+/* Button layout override (template lives in pmz_design.css) */
 .pmz-lore-mentions-more-btn {
   margin-top: 10px;
   width: 100%;
-  padding: 7px 12px;
-  background: #282c34;
-  color: #d7dce4;
-  border: 1px solid #3c424f;
-  cursor: pointer;
-  font-size: 13px;
-  transition: background-color 0.12s, color 0.12s;
-}
-.pmz-lore-mentions-more-btn:hover {
-  background: #333844;
-  color: #ffffff;
+  --btn-px: 12px;
+  --btn-font: 13px;
 }
 @media screen and (max-width: 600px) {
   .pmz-lore-mention-row {
@@ -889,4 +814,3 @@ a.pmz-stat-pill:hover {
     gap: 5px;
   }
 }
-

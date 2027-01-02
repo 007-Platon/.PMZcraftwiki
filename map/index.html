@@ -5,7 +5,9 @@
   <title>Мапа сервера ПМЗ</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <link rel="icon" href="../images/logo.png">
-  <link rel="stylesheet" href="map.css?v=20261227151500">
+  <link rel="stylesheet" href="../pmz_design.css?v=20270102131832">
+  <link rel="stylesheet" href="map.css?v=20270102131832">
+  <script>try{document.documentElement.setAttribute('data-pmz-font',localStorage.getItem('pmz_font_mode')==='default'?'default':'minecraft');}catch(e){}</script>
 </head>
 <body>
   <div id="app-container">
@@ -128,7 +130,7 @@
             <span style="font-size: 8px; margin-left: 2px;">▼</span>
           </button>
           <div class="dropdown-menu" id="layers-dropdown-menu" style="min-width: 280px; padding: 10px 14px;">
-            <div style="font-size: 11px; font-weight: bold; color: var(--accent-gold); text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">
+            <div style="font-size: 11px; font-weight: bold; color: var(--text-main); text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">
               Рівні відображення (LoD)
             </div>
 
@@ -188,7 +190,7 @@
 
             <!-- Quick Action Buttons -->
             <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px;">
-              <button class="tool-btn" id="btn-layers-hide-provinces" style="width: 100%; justify-content: center; font-size: 11px; padding: 3px 8px 7px; background: rgba(231, 76, 60, 0.18); border-color: #e74c3c; color: #ff7675;">
+              <button class="tool-btn btn-danger" id="btn-layers-hide-provinces" style="width: 100%; --btn-font: 11px; --btn-py: 4px; --btn-px: 8px;">
                 <img src="icons/mc/barrier.png" class="mc-icon" alt="">
                 <span>Вимкнути всі області</span>
               </button>
@@ -207,12 +209,48 @@
           </div>
         </div>
 
+        <!-- Font Mode Toggle (synced with Wiki pmz_font_mode) -->
+        <label class="pmz-mc-switch-label is-compact map-font-switch" for="pmz-map-font-switch" title="Увімкнути або вимкнути шрифт Minecraft">
+          <span class="pmz-mc-switch-text">MC</span>
+          <input type="checkbox" id="pmz-map-font-switch" class="pmz-mc-switch-input" role="switch" aria-checked="true" checked>
+          <span class="pmz-mc-switch-track" aria-hidden="true">
+            <span class="pmz-mc-switch-icon-on"></span>
+            <span class="pmz-mc-switch-icon-off"><svg width="8" height="8" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#1b1c1d" d="M1 0h5v1H1zM1 6h5v1H1zM0 1h1v5H0zM6 1h1v5H6z"/></svg></span>
+            <span class="pmz-mc-switch-thumb"></span>
+          </span>
+        </label>
+
         <!-- Help Button -->
         <button id="btn-help" class="tool-btn" title="Довідка та гарячі клавіші (H)">
           <img src="icons/mc/knowledge_book.png" class="mc-icon" alt="" style="margin: 0;">
         </button>
       </div>
     </header>
+    <script>
+      (function () {
+        var KEY = 'pmz_font_mode';
+        var sw = document.getElementById('pmz-map-font-switch');
+        function sync(mode) {
+          var isMc = mode !== 'default';
+          document.documentElement.setAttribute('data-pmz-font', isMc ? 'minecraft' : 'default');
+          if (sw) {
+            sw.checked = isMc;
+            sw.setAttribute('aria-checked', isMc ? 'true' : 'false');
+          }
+        }
+        try { sync(localStorage.getItem(KEY) || 'minecraft'); } catch (e) { sync('minecraft'); }
+        if (sw) {
+          sw.addEventListener('change', function () {
+            var next = sw.checked ? 'minecraft' : 'default';
+            try { localStorage.setItem(KEY, next); } catch (e) {}
+            sync(next);
+          });
+        }
+        window.addEventListener('storage', function (e) {
+          if (e.key === KEY) sync(e.newValue || 'minecraft');
+        });
+      })();
+    </script>
 
     <!-- Main Viewport -->
     <main id="viewport-container">
@@ -989,16 +1027,16 @@
   </div>
 
   <!-- Load Wiki pages dynamically if available -->
-  <script src="../pages_data.js?v=20261227145928"></script>
+  <script src="../pages_data.js?v=20270102131832"></script>
   <!-- Load Embedded Offline Assets (Prevents Canvas Tainting on file://) -->
-  <script src="map_assets.js?v=20261227151500"></script>
+  <script src="map_assets.js?v=20270102131832"></script>
   <!-- Load Saved Base Map Data (Auto-loaded on startup & reload) -->
-  <script src="base_map_data.js?v=20261227151500"></script>
+  <script src="base_map_data.js?v=20270102131832"></script>
   <!-- Load Base Tiles Manifest (Dynamic map dimensions & tile size) -->
-  <script src="tiles_manifest.js?v=20261227151500"></script>
+  <script src="tiles_manifest.js?v=20270102131832"></script>
   <!-- Load Pre-baked Pixel Font Bitmaps (Guarantees identical MinecraftSeven on iOS/Android/PC) -->
   <script src="mc_font_data.js?v=20261227151500"></script>
   <!-- Load Main Map Engine -->
-  <script src="map.js?v=20261227151500"></script>
+  <script src="map.js?v=20270102131832"></script>
 </body>
 </html>

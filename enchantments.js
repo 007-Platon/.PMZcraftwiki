@@ -600,8 +600,8 @@
       html +=
         '<svg class="pmz-cmap-svg-bg" viewBox="0 0 ' + STAGE_W + ' ' + STAGE_H + '" aria-hidden="true">' +
         '  <!-- Armor connectors -->' +
-        '  <path d="M132 300 L132 324" stroke="rgba(99,102,241,0.55)" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>' +
-        '  <path d="M368 300 L368 324" stroke="rgba(45,212,191,0.55)" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>' +
+        '  <path d="M117 300 L117 324" stroke="rgba(99,102,241,0.55)" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>' +
+        '  <path d="M352 300 L352 324" stroke="rgba(45,212,191,0.55)" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>' +
         '  <path d="M132 694 L132 718" stroke="rgba(56,189,248,0.55)" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>' +
         '  <!-- Axe -> Sharpness/Smite/Bane -->' +
         '  <path d="M812 316 L812 340" stroke="rgba(234,179,8,0.7)" stroke-width="2.5" fill="none"/>' +
@@ -658,21 +658,21 @@
         '  </div>' +
         '</div>';
 
-      // ==================== LEFT COLUMN: ARMOR (x: 20..480) ====================
+      // ==================== LEFT COLUMN: ARMOR (x: 20..482) ====================
       // Helmet cap
       html +=
-        '<div class="pmz-cmap-zone" style="left:20px;top:174px;width:226px;height:126px;--zone-bg:rgba(59,130,246,0.13);--zone-border:rgba(96,165,250,0.45);--zone-title:#93c5fd;">' +
+        '<div class="pmz-cmap-zone" style="left:20px;top:174px;width:194px;height:126px;--zone-bg:rgba(59,130,246,0.13);--zone-border:rgba(96,165,250,0.45);--zone-title:#93c5fd;">' +
         '  <span class="pmz-cmap-zone-title">Шолом</span>' +
         '</div>';
-      html += renderEnchChipHtml('respiration', { x: 30, y: 206 });
-      html += renderEnchChipHtml('aqua_affinity', { x: 30, y: 250 });
+      html += renderEnchChipHtml('respiration', { x: 28, y: 206 });
+      html += renderEnchChipHtml('aqua_affinity', { x: 28, y: 250 });
 
-      // Leggings cap
+      // Leggings cap (extra width for Bedrock "Швидке прокрадання III Скарб")
       html +=
-        '<div class="pmz-cmap-zone" style="left:256px;top:174px;width:226px;height:126px;--zone-bg:rgba(45,212,191,0.1);--zone-border:rgba(45,212,191,0.42);--zone-title:#5eead4;">' +
+        '<div class="pmz-cmap-zone" style="left:222px;top:174px;width:260px;height:126px;--zone-bg:rgba(45,212,191,0.1);--zone-border:rgba(45,212,191,0.42);--zone-title:#5eead4;">' +
         '  <span class="pmz-cmap-zone-title">Наголінники</span>' +
         '</div>';
-      html += renderEnchChipHtml('swift_sneak', { x: 266, y: 220 });
+      html += renderEnchChipHtml('swift_sneak', { x: 230, y: 220 });
 
       // Main Armor Zone
       html +=
